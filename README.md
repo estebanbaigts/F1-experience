@@ -9,4 +9,6 @@ Expérience web cinématographique, pilotée par le scroll, autour de la saison 
 
 Phase 1 — Recherche : [docs/01-research.md](docs/01-research.md) · [docs/asset-inventory.md](docs/asset-inventory.md) · [docs/02-architecture.md](docs/02-architecture.md)
 
+Phase 2 — Direction artistique : [docs/03-art-direction.md](docs/03-art-direction.md)
+
 Crédits et licences des assets : [CREDITS.md](CREDITS.md)
