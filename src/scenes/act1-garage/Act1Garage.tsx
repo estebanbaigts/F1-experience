@@ -8,8 +8,10 @@ import { TeamCar } from '../../cars/TeamCar'
 import { getTeam } from '../../data/teams'
 import { directorFrame, directorStore, locateAct } from '../../director/director'
 import { useReducedMotion } from '../../lib/useMediaQuery'
+import { Ambience } from './box/Ambience'
 import { PitBox } from './box/PitBox'
 import { GARAGE } from './config'
+import { Crew } from './crew/Crew'
 import { GarageSet } from './GarageSet'
 import { createLightRig, playIntro } from './intro'
 import { ACT1_CAPTIONS, ACT1_SHOTS } from './shots'
@@ -52,6 +54,8 @@ export function Act1Garage() {
     <>
       <GarageSet rig={rig} />
       <PitBox accent={hero.livery.accent} rig={rig} />
+      <Ambience accent={hero.livery.accent} rig={rig} />
+      <Crew accent={hero.livery.accent} />
       <TeamCar teamId={GARAGE.heroTeam} />
     </>
   )

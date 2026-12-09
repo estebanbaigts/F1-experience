@@ -1,10 +1,10 @@
 import { ContactShadows, Environment, Lightformer, MeshReflectorMaterial } from '@react-three/drei'
 import { useFrame } from '@react-three/fiber'
 import { useEffect, useMemo, useRef } from 'react'
-import { MeshBasicMaterial, type HemisphereLight, type RectAreaLight, type SpotLight } from 'three'
+import { MeshBasicMaterial, type HemisphereLight, type PointLight, type RectAreaLight, type SpotLight } from 'three'
 import { RectAreaLightUniformsLib } from 'three/examples/jsm/lights/RectAreaLightUniformsLib.js'
 import { useQuality } from '../../app/quality-store'
-import { BOX } from './box/layout'
+import { BOX, CABINETS } from './box/layout'
 import { GARAGE } from './config'
 import type { LightRig } from './intro'
 
@@ -23,6 +23,7 @@ export function GarageSet({ rig }: { rig: LightRig }) {
   const areaLights = useRef<(RectAreaLight | null)[]>([])
   const spot = useRef<SpotLight>(null)
   const fill = useRef<HemisphereLight>(null)
+  const taskLights = useRef<(PointLight | null)[]>([])
 
   const panelMaterial = useMemo(() => new MeshBasicMaterial({ color: 0x000000, toneMapped: false }), [])
   useEffect(() => () => panelMaterial.dispose(), [panelMaterial])
@@ -46,6 +47,7 @@ export function GarageSet({ rig }: { rig: LightRig }) {
     // The rest of the garage: dimmer panels and a soft fill so walls and equipment stay readable.
     panelMaterial.color.setRGB(STRIP_COLOR[0] * mean * 3, STRIP_COLOR[1] * mean * 3, STRIP_COLOR[2] * mean * 3)
     if (fill.current) fill.current.intensity = mean * 0.3
+    for (const light of taskLights.current) if (light) light.intensity = rig.env * rig.master * 5
   })
 
   return (
@@ -89,6 +91,20 @@ export function GarageSet({ rig }: { rig: LightRig }) {
         </mesh>
       ))}
       <hemisphereLight ref={fill} args={['#cfd8ea', '#0a0b0d', 0]} />
+      {/* Task strips above the side cabinets: they light the worktops and the wall panels. */}
+      {CABINETS.map((cab, i) => (
+        <pointLight
+          key={i}
+          ref={(l) => {
+            taskLights.current[i] = l
+          }}
+          position={[cab.side * (BOX.halfWidth - 0.7), 1.75, (cab.from + cab.to) / 2]}
+          color="#e6edf8"
+          intensity={0}
+          distance={7.5}
+          decay={1.4}
+        />
+      ))}
 
       {GARAGE.strips.map((s, i) => (
         <group key={i} position={[s.x, GARAGE.stripHeight, s.z]}>

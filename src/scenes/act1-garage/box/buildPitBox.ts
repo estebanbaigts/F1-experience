@@ -1,7 +1,7 @@
 import { CylinderGeometry, type BufferGeometry } from 'three'
 import { box, tube, tyre, type Vec3 } from '../../../cars/geometry/shapes'
 import { mergeAll } from '../../../lib/geometry'
-import { BOX, TROLLEYS, TYRE_STACKS, WHEEL_GUNS } from './layout'
+import { BLOWER, BOX, CABINETS, CHAIRS, DESK, SCREENS, TROLLEYS, TYRE_STACKS, WHEEL_GUNS } from './layout'
 
 /** Upright cylinder (axis Y), centred on `center`. */
 function cylinderY(radius: number, height: number, center: Vec3, segments = 32): BufferGeometry {
@@ -32,6 +32,10 @@ export interface PitBoxGeometry {
   readonly concrete: BufferGeometry
   /** Outside: small white lights along the pit wall and on the far side (emissive). */
   readonly lamps: BufferGeometry
+  /** Safety red: fire extinguishers. */
+  readonly signal: BufferGeometry
+  /** White task-light strips above the wall cabinets (emissive). */
+  readonly task: BufferGeometry
 }
 
 function walls() {
@@ -164,24 +168,119 @@ function outside() {
   return { concrete, lamps }
 }
 
+/** A frame behind every screen, set back along the direction it faces. */
 function bezels(): BufferGeometry[] {
-  return [-2.3, 0, 2.3].map((x) => box([1.78, 1.04, 0.05], [x, 2.05, BOX.back + 0.085]))
+  return SCREENS.map((s) => {
+    const frame = box([s.width + 0.08, s.height + 0.08, 0.05], [0, 0, -0.035])
+    frame.rotateY(s.facing)
+    frame.translate(s.x, s.y, s.z)
+    return frame
+  })
+}
+
+/** Engineers' desk, chairs, monitor stands, wall cabinets, cooling blower, extinguishers, cables. */
+function furniture() {
+  const panels: BufferGeometry[] = []
+  const structure: BufferGeometry[] = []
+  const metal: BufferGeometry[] = []
+  const rubber: BufferGeometry[] = []
+  const signal: BufferGeometry[] = []
+  const task: BufferGeometry[] = []
+
+  // Desk: top, modesty panel, legs.
+  panels.push(box([DESK.width, 0.04, DESK.depth], [0, DESK.height, DESK.z]))
+  structure.push(box([DESK.width - 0.1, 0.5, 0.03], [0, DESK.height - 0.3, DESK.z - DESK.depth / 2 + 0.05]))
+  for (const x of [-1, 1]) structure.push(box([0.05, DESK.height, DESK.depth - 0.1], [(x * (DESK.width - 0.1)) / 2, DESK.height / 2, DESK.z]))
+  // Monitor stands on the desk.
+  for (const s of SCREENS.filter((spot) => spot.z > BOX.back + 0.2 && spot.y < 1.5)) {
+    metal.push(box([0.05, s.y - DESK.height - 0.1, 0.04], [s.x, (s.y + DESK.height) / 2 - 0.05, s.z - 0.06]))
+    metal.push(box([0.22, 0.015, 0.16], [s.x, DESK.height + 0.028, s.z - 0.04]))
+  }
+  // Hanging TVs: two rods up to the overhead rail.
+  for (const s of SCREENS.filter((spot) => spot.y > 3)) {
+    const top = s.y + s.height / 2
+    for (const dx of [-0.3, 0.3]) metal.push(box([0.03, BOX.height - 0.4 - top, 0.03], [s.x + dx, (top + BOX.height - 0.4) / 2, s.z]))
+  }
+  // Keyboards.
+  for (const c of CHAIRS) structure.push(box([0.42, 0.02, 0.14], [c.x, DESK.height + 0.03, DESK.z + 0.16]))
+
+  // Office chairs: seat, backrest behind the engineer (they face the wall), gas lift, five-star base.
+  for (const c of CHAIRS) {
+    structure.push(box([0.48, 0.07, 0.46], [c.x, 0.44, c.z - 0.1]))
+    structure.push(box([0.44, 0.52, 0.06], [c.x, 0.78, c.z + 0.17]))
+    metal.push(cylinderY(0.025, 0.36, [c.x, 0.23, c.z - 0.08], 10))
+    for (let k = 0; k < 5; k++) {
+      const a = (k / 5) * Math.PI * 2
+      metal.push(tube([[c.x, 0.06, c.z - 0.08], [c.x + Math.sin(a) * 0.3, 0.05, c.z - 0.08 + Math.cos(a) * 0.3]], 0.015, 4))
+    }
+  }
+
+  // Lower cabinets along the side walls: body, drawer handles, metal worktop.
+  for (const cab of CABINETS) {
+    const x = cab.side * (BOX.halfWidth - 0.36)
+    const length = cab.to - cab.from
+    panels.push(box([0.58, 0.9, length], [x, 0.47, (cab.from + cab.to) / 2]))
+    metal.push(box([0.62, 0.035, length + 0.02], [x, 0.935, (cab.from + cab.to) / 2]))
+    for (let z = cab.from + 0.3; z < cab.to - 0.1; z += 0.6) {
+      for (const y of [0.3, 0.58, 0.8]) metal.push(box([0.02, 0.02, 0.3], [x - cab.side * 0.3, y, z]))
+    }
+    // Shelf above the worktop, with a light strip underneath it.
+    const wallX = cab.side * (BOX.halfWidth - 0.2)
+    structure.push(box([0.34, 0.04, length], [wallX, 1.9, (cab.from + cab.to) / 2]))
+    task.push(box([0.06, 0.012, length - 0.2], [wallX - cab.side * 0.08, 1.874, (cab.from + cab.to) / 2]))
+  }
+
+  // Cooling blower on castors, its flexible duct plugged into the left sidepod.
+  structure.push(box([0.55, 0.62, 0.5], [BLOWER.x, 0.4, BLOWER.z]))
+  metal.push(cylinderY(0.2, 0.02, [BLOWER.x, 0.72, BLOWER.z], 24))
+  for (const dx of [-0.2, 0.2]) for (const dz of [-0.17, 0.17]) rubber.push(cylinderY(0.04, 0.06, [BLOWER.x + dx, 0.04, BLOWER.z + dz], 10))
+  const [ix, iy, iz] = BLOWER.inlet
+  rubber.push(
+    tube(
+      [
+        [BLOWER.x + 0.3, 0.45, BLOWER.z],
+        [BLOWER.x + 0.9, 0.25, BLOWER.z + 0.2],
+        [ix - 0.7, 0.3, iz - 0.1],
+        [ix - 0.12, iy - 0.02, iz],
+        [ix, iy, iz],
+      ],
+      0.085,
+      48,
+    ),
+  )
+
+  // Fire extinguishers by the door.
+  for (const side of [-1, 1]) {
+    const x = side * (BOX.halfWidth - 0.4)
+    signal.push(cylinderY(0.085, 0.5, [x, 0.3, BOX.front - 0.7], 20))
+    metal.push(cylinderY(0.03, 0.08, [x, 0.59, BOX.front - 0.7], 10))
+    metal.push(box([0.2, 0.03, 0.04], [x, 0.03, BOX.front - 0.7]))
+  }
+
+  // Power and data cables across the floor, from the desk to the wall.
+  rubber.push(tube([[-1.5, 0.014, DESK.z + 0.3], [-2.6, 0.014, DESK.z + 1.0], [-4.2, 0.014, DESK.z + 1.1], [-6.9, 0.014, DESK.z + 0.8]], 0.014, 32))
+  rubber.push(tube([[1.4, 0.014, DESK.z + 0.35], [2.9, 0.014, DESK.z + 1.3], [5.4, 0.014, DESK.z + 1.0], [6.9, 0.014, DESK.z + 1.2]], 0.014, 32))
+
+  return { panels, structure, metal, rubber, signal, task }
 }
 
 export function buildPitBox(): PitBoxGeometry {
   const w = walls()
   const t = tyreStacks()
   const o = outside()
+  const f = furniture()
   return {
-    panels: mergeAll(w.panels),
-    structure: mergeAll(w.structure),
+    panels: mergeAll([...w.panels, ...f.panels]),
+    structure: mergeAll([...w.structure, ...f.structure]),
     led: mergeAll(w.led),
     paint: mergeAll(floorPaint()),
-    metal: mergeAll([...trolleys(), ...jacksAndGuns()]),
-    rubber: mergeAll(t.rubber),
+    metal: mergeAll([...trolleys(), ...jacksAndGuns(), ...f.metal]),
+    rubber: mergeAll([...t.rubber, ...f.rubber]),
     blankets: mergeAll(t.blankets),
     bezels: mergeAll(bezels()),
     concrete: mergeAll(o.concrete),
     lamps: mergeAll(o.lamps),
+    signal: mergeAll(f.signal),
+    task: mergeAll(f.task),
   }
 }

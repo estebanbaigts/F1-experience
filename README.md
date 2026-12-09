@@ -25,6 +25,6 @@ Phase 1 — Recherche : [docs/01-research.md](docs/01-research.md) · [docs/asse
 
 Phase 2 — Direction artistique : [docs/03-art-direction.md](docs/03-art-direction.md)
 
-Phase 3 — Prototype : acte I jouable dans un box d'écurie (garage, équipements, écrans de télémétrie, pit lane de nuit), caméra pilotée par le scroll, HUD façon retransmission.
+Phase 3 — Prototype : acte I jouable dans un box d'écurie animé (équipe au travail, écrans de télémétrie en direct, équipements, pit lane de nuit), caméra pilotée par le scroll, HUD façon retransmission, chapitres en bas d'écran.
 
 Crédits et licences des assets : [CREDITS.md](CREDITS.md)

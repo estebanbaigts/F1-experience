@@ -3,8 +3,8 @@ import { useEffect, useMemo } from 'react'
 import { Color, MeshBasicMaterial, MeshStandardMaterial } from 'three'
 import type { LightRig } from '../intro'
 import { buildPitBox } from './buildPitBox'
-import { SCREENS } from './layout'
-import { createTelemetryTexture, type ScreenKind } from './telemetryTexture'
+import { SCREENS, type ScreenKind } from './layout'
+import { createTelemetryScreen } from './telemetryTexture'
 
 const KINDS: readonly ScreenKind[] = ['traces', 'timing', 'tyres']
 
@@ -39,15 +39,18 @@ export function PitBox({ accent, rig }: { accent: string; rig: LightRig }) {
       concrete: new MeshStandardMaterial({ color: '#1b1c1f', roughness: 0.92 }),
       // Far away and outside: not fogged, so the circuit lights read through the opening at night.
       lamps: new MeshBasicMaterial({ color: new Color('#fff3e0').multiplyScalar(6), toneMapped: false, fog: false }),
+      signal: new MeshStandardMaterial({ color: '#b3170f', roughness: 0.4, metalness: 0.1 }),
+      task: new MeshBasicMaterial({ color: 0x000000, toneMapped: false }),
     }
   }, [])
 
+  // One live screen per kind, shown on every display of that kind.
   const screens = useMemo(
     () =>
-      KINDS.map((kind) => {
-        const map = createTelemetryTexture(kind, accent)
+      KINDS.map((kind, i) => {
+        const screen = createTelemetryScreen(kind, accent, 17 + i * 31)
         // Screens emit their own light: unaffected by the garage lighting, slightly hot for bloom.
-        return new MeshBasicMaterial({ map, color: 0x000000, toneMapped: false })
+        return { kind, screen, material: new MeshBasicMaterial({ map: screen.texture, color: 0x000000, toneMapped: false }) }
       }),
     [accent],
   )
@@ -55,20 +58,24 @@ export function PitBox({ accent, rig }: { accent: string; rig: LightRig }) {
   useEffect(
     () => () => {
       Object.values(materials).forEach((m) => m.dispose())
-      screens.forEach((m) => {
-        m.map?.dispose()
-        m.dispose()
+      screens.forEach(({ material }) => {
+        material.map?.dispose()
+        material.dispose()
       })
     },
     [materials, screens],
   )
 
-  useFrame(() => {
+  useFrame(({ clock }) => {
     const on = rig.env * rig.master
     materials.led.color.copy(accentColor).multiplyScalar(LED_GAIN * on)
+    materials.task.color.setRGB(3.2 * on, 3.3 * on, 3.5 * on)
     // Screens flicker on slightly after the LEDs, as if waking from standby.
     const screen = SCREEN_GAIN * Math.min(1, Math.max(0, rig.env * 1.4 - 0.4)) * rig.master
-    screens.forEach((m) => m.color.setScalar(screen))
+    screens.forEach(({ material, screen: live }) => {
+      material.color.setScalar(screen)
+      if (screen > 0) live.update(clock.elapsedTime)
+    })
   })
 
   return (
@@ -83,8 +90,10 @@ export function PitBox({ accent, rig }: { accent: string; rig: LightRig }) {
       <mesh geometry={geo.bezels} material={materials.bezels} />
       <mesh geometry={geo.concrete} material={materials.concrete} receiveShadow />
       <mesh geometry={geo.lamps} material={materials.lamps} />
+      <mesh geometry={geo.signal} material={materials.signal} />
+      <mesh geometry={geo.task} material={materials.task} />
       {SCREENS.map((s, i) => (
-        <mesh key={i} position={[s.x, s.y, s.z]} material={screens[i % screens.length]}>
+        <mesh key={i} position={[s.x, s.y, s.z]} rotation-y={s.facing} material={screens.find((x) => x.kind === s.kind)?.material}>
           <planeGeometry args={[s.width, s.height]} />
         </mesh>
       ))}
