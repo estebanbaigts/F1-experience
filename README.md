@@ -15,6 +15,7 @@ npm run dev
 ```
 
 Puis ouvrir http://localhost:5173. Paramètre `?quality=low|medium|high` pour forcer un niveau de qualité.
+En développement, `?cam=px,py,pz,tx,ty,tz[,fov]` fixe la caméra sur un point de vue (inspection d'un décor).
 
 Validation complète : `npm run check` (typecheck, lint, tests, build).
 

@@ -2,6 +2,7 @@ import { useFrame } from '@react-three/fiber'
 import { PerspectiveCamera } from 'three'
 import { directorFrame, locateAct } from '../director/director'
 import { useReducedMotion } from '../lib/useMediaQuery'
+import { debugCamera } from './debugCamera'
 import { fitFov } from './lens'
 import { createPose, type CameraPath } from './shots'
 
@@ -17,6 +18,11 @@ export function useCameraPath(path: CameraPath, handheld = 1): void {
   useFrame(({ clock, camera }) => {
     const { local } = locateAct(directorFrame.progress)
     path.sample(local, pose)
+    if (debugCamera) {
+      pose.position.set(...debugCamera.position)
+      pose.target.set(...debugCamera.target)
+      pose.fov = debugCamera.fov
+    }
 
     const t = reducedMotion ? 0 : clock.elapsedTime
     const a = reducedMotion ? 0 : handheld
