@@ -1,7 +1,8 @@
 .root {
   position: fixed;
   left: var(--edge);
-  bottom: var(--edge);
+  /* Above the chapter strip. */
+  bottom: calc(var(--edge) + 56px);
   z-index: 2;
   pointer-events: none;
   max-width: min(420px, calc(100vw - 2 * var(--edge)));

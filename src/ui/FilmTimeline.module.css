@@ -1,0 +1,166 @@
+.root {
+  --timeline-height: 40px;
+  position: fixed;
+  left: var(--edge);
+  right: var(--edge);
+  bottom: calc(var(--edge) * 0.55);
+  z-index: 3;
+  display: flex;
+  align-items: flex-end;
+  gap: 20px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  pointer-events: none;
+  opacity: 0;
+  transform: translateY(8px);
+  transition:
+    opacity 1.2s var(--ease-out) 1.4s,
+    transform 1.2s var(--ease-out) 1.4s;
+}
+
+/* Darkens the bottom edge of the frame: the strip stays readable over a bright floor. */
+.root::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  left: calc(-1 * var(--edge));
+  right: calc(-1 * var(--edge));
+  bottom: calc(-0.55 * var(--edge));
+  height: calc(var(--timeline-height) + var(--edge) * 2);
+  background: linear-gradient(to top, rgb(5 5 6 / 0.85), rgb(5 5 6 / 0));
+}
+
+.root[data-revealed='true'] {
+  opacity: 1;
+  transform: none;
+}
+
+.acts {
+  flex: 1;
+  display: flex;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.act {
+  flex: 1 1 0;
+  min-width: 0;
+  transition: flex-grow 0.9s var(--ease-out);
+}
+
+/* The current act opens up: its slides need room. */
+.act[data-state='current'] {
+  flex-grow: 7;
+}
+
+.head {
+  display: flex;
+  gap: 10px;
+  margin: 0 0 9px;
+  white-space: nowrap;
+  color: var(--steel);
+}
+
+.act:is([data-state='current'], [data-state='done'], [data-state='ready']) .head {
+  color: var(--mute);
+}
+
+.act[data-state='current'] .numeral {
+  color: var(--signal);
+}
+
+.title {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  /* Only the current act is named; the others are numbered chapters. */
+  display: none;
+}
+
+.act[data-state='current'] .title {
+  display: block;
+  color: var(--white);
+}
+
+.track {
+  position: relative;
+  height: 2px;
+  background: var(--steel);
+}
+
+.act[data-state='pending'] .track {
+  opacity: 0.45;
+}
+
+.fill {
+  position: absolute;
+  inset: 0;
+  background: var(--white);
+  transform-origin: left;
+  transform: scaleX(0);
+}
+
+/* Slides: invisible hit areas over the track, each marked by a short notch above the line. */
+.slide {
+  position: absolute;
+  bottom: -9px;
+  height: 20px;
+  pointer-events: auto;
+}
+
+.slide::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 3px;
+  bottom: 9px;
+  height: 2px;
+  background: rgb(232 236 242 / 0.28);
+  transition:
+    background-color 0.4s var(--ease-out),
+    height 0.4s var(--ease-out);
+}
+
+.slide:hover::before {
+  height: 4px;
+  background: rgb(232 236 242 / 0.6);
+}
+
+.slide[data-active='true']::before {
+  height: 4px;
+  background: var(--signal);
+}
+
+.slide:focus-visible {
+  outline-offset: 2px;
+}
+
+.counter {
+  margin: 0 0 -3px;
+  color: var(--mute);
+  white-space: nowrap;
+}
+
+@media (max-width: 640px) {
+  .root {
+    gap: 12px;
+  }
+  .act[data-state='current'] {
+    flex-grow: 4;
+  }
+  .acts {
+    gap: 5px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .root,
+  .act,
+  .slide::before {
+    transition-duration: 0.3s;
+    transition-delay: 0s;
+  }
+}

@@ -4,6 +4,8 @@
   display: grid;
   grid-template-rows: 1fr auto;
   padding: var(--edge);
+  /* Above the chapter strip. */
+  padding-bottom: calc(var(--edge) + 56px);
   pointer-events: none;
   z-index: 2;
 }

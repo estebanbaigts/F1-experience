@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { ACTS, actStart, damp, locateAct } from './director'
+import { ACTS, actStart, damp, globalProgress, locateAct } from './director'
 
 describe('damp', () => {
   it('converges to the target and is independent of the frame rate', () => {
@@ -25,5 +25,17 @@ describe('locateAct', () => {
       expect(actStart(i)).toBeCloseTo(start)
       start += act.screens / ACTS.reduce((n, a) => n + a.screens, 0)
     })
+  })
+})
+
+describe('globalProgress', () => {
+  it('is the inverse of locateAct inside an act', () => {
+    for (const local of [0, 0.25, 0.5, 0.99]) {
+      expect(locateAct(globalProgress(0, local)).local).toBeCloseTo(local)
+    }
+  })
+  it('clamps the local value', () => {
+    expect(globalProgress(0, -1)).toBe(globalProgress(0, 0))
+    expect(globalProgress(0, 2)).toBe(globalProgress(0, 1))
   })
 })

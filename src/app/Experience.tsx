@@ -9,7 +9,7 @@ import { Act1Garage } from '../scenes/act1-garage/Act1Garage'
 import { ACT1_CAPTIONS } from '../scenes/act1-garage/shots'
 import { Captions } from '../ui/Captions'
 import { EndCard } from '../ui/EndCard'
-import { ProgressRail } from '../ui/ProgressRail'
+import { FilmTimeline } from '../ui/FilmTimeline'
 import { RaceHud } from '../ui/hud/RaceHud'
 import { Loader } from '../ui/Loader'
 import { TitleCard } from '../ui/TitleCard'
@@ -53,7 +53,7 @@ export default function Experience() {
         <TitleCard />
         <RaceHud />
         <Captions captions={ACT1_CAPTIONS} />
-        <ProgressRail />
+        <FilmTimeline slides={ACT1_CAPTIONS} />
         <EndCard />
         <Loader />
       </div>

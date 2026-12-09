@@ -47,6 +47,12 @@ export function actStart(act: number): number {
   return ACTS.slice(0, act).reduce((n, a) => n + a.screens, 0) / TOTAL_SCREENS
 }
 
+/** Global progress of a point `local` (0–1) inside an act. */
+export function globalProgress(act: number, local: number): number {
+  const span = (ACTS[act]?.screens ?? 0) / TOTAL_SCREENS
+  return actStart(act) + Math.min(Math.max(local, 0), 1) * span
+}
+
 /** Maps global progress to the act index and the progress inside that act. */
 export function locateAct(progress: number): { act: number; local: number } {
   for (let i = 0; i < ACTS.length; i++) {
