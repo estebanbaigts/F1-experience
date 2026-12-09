@@ -1,0 +1,47 @@
+# Inventaire des assets — saison 2026
+
+> Projet de portfolio indépendant, non officiel. Toutes les marques citées appartiennent à leurs titulaires.
+> Pilotes : composition au début de saison 2026.
+> Légende des colonnes :
+> - **Modèle 3D** : existence d'un modèle fidèle à la voiture de l'écurie, sous une licence compatible.
+> - **Fidélité visée** : avec l'option A (modèle maison conforme au règlement + étude de livrée).
+
+| # | Écurie | Monoplace 2026 | Pilotes | Références visuelles officielles | Modèle 3D | Licence | Fidélité visée |
+|---|---|---|---|---|---|---|---|
+| 1 | McLaren | MCL40 | Lando Norris, Oscar Piastri | Page écurie formula1.com, présentation de l'écurie | ❌ | — | Proportions ✅ · couleurs ✅ · carrosserie ≈ · logos ❌ |
+| 2 | Scuderia Ferrari | SF-26 | Charles Leclerc, Lewis Hamilton | idem | ❌ | — | idem |
+| 3 | Oracle Red Bull Racing | RB22 | Max Verstappen, Isack Hadjar | idem | ❌ | — | idem |
+| 4 | Mercedes-AMG PETRONAS | W17 | George Russell, Kimi Antonelli | idem | ❌ | — | idem |
+| 5 | Aston Martin | AMR26 | Fernando Alonso, Lance Stroll | idem | ❌ | — | idem |
+| 6 | TGR Haas | VF-26 | Esteban Ocon, Oliver Bearman | idem | ❌ | — | idem |
+| 7 | Visa Cash App Racing Bulls | VCARB 03 | Liam Lawson, Arvid Lindblad | idem | ❌ | — | idem |
+| 8 | Atlassian Williams | FW48 | Carlos Sainz, Alex Albon | idem | ❌ | — | idem |
+| 9 | BWT Alpine | A526 | Pierre Gasly, Franco Colapinto | idem | ❌ | — | idem |
+| 10 | Audi Revolut | R26 | Nico Hülkenberg, Gabriel Bortoleto | idem | ❌ | — | idem |
+| 11 | Cadillac | MAC-26 (en hommage à Mario Andretti) | Sergio Pérez, Valtteri Bottas | Livrée noir/blanc séparée (présentée le 8 février 2026) | ❌ | — | idem |
+
+Sources des noms de châssis et des pilotes : [The Race – entry list 2026](https://www.the-race.com/formula-1/f1-2026-entry-list-driver-numbers-chassis-engines/), [RacingNews365 – noms des voitures](https://racingnews365.com/every-car-name-for-the-2026-f1-season), [F1 – pilotes 2026](https://www.formula1.com/en/latest/article/2026-line-ups-confirmed-in-full-who-is-on-the-grid-for-next-season.3TyLfOUjOwpBKOp3KX1PiS), [Motorsport – Cadillac MAC-26](https://au.motorsport.com/f1/news/cadillac-names-first-f1-car-after-american-icon-mario-andretti/10800885/), [F1 – livrée Cadillac](https://www.formula1.com/en/latest/article/first-look-cadillac-reveal-their-debut-livery-for-2026-f1-season-during.5VOzXbVmuWE73B0e4Qvq1t).
+Liste officielle des engagés : [FIA – entry list 2026](https://www.fia.com/events/fia-formula-one-world-championship/season-2026/2026-fia-formula-one-world-championship-entry).
+
+## Modèles 3D tiers évalués
+
+| Modèle | Auteur | Licence | Verdict |
+|---|---|---|---|
+| [2026 F1 CAR EVO-1](https://sketchfab.com/3d-models/2026-f1-car-evo-1-2208ef7bd3de4e25be25efa100f27501) | Abu Saif | CC-BY 4.0 | Générique, ~1,7 M de triangles. Peut servir de **référence de proportions** ; ne pas présenter comme la voiture d'une écurie |
+| [F1 2026 concept](https://sketchfab.com/3d-models/f1-2026-concept-polygon-model-ea3bde709b1e4dc9b0ec8557d106ed42) | Qvist_designs | CC-BY 4.0 | Concept fondé sur le règlement : candidat pour une base low-poly, à inspecter |
+| [FIA F1 2026 FOM Car](https://sketchfab.com/3d-models/fia-f1-2026-fom-car-b9c3c778478d45c189f82a4732ddce1b) | Matt3Dcrap | CC BY-NC-SA | Maquette FIA générique ; NC-SA impose le partage à l'identique, à éviter |
+
+Aucun modèle tiers ne sera intégré avant une inspection de sa géométrie, de ses textures et de sa licence, consignée dans [`CREDITS.md`](../CREDITS.md).
+
+## Autres assets prévus
+
+| Asset | Source prévue | Licence |
+|---|---|---|
+| Monoplace « APEX-26 » | Modèle maison (procédural / modélisé), conforme aux cotes 2026 | Propriété du projet |
+| Livrées | Schémas de couleurs dessinés à la main d'après les couleurs publiques des écuries, sans logos | Propriété du projet, marques non reproduites |
+| HDRI de nuit | Poly Haven | CC0 |
+| Textures (asphalte, carbone, gomme) | ambientCG / Poly Haven | CC0 |
+| Moteur sonore | Synthèse Web Audio | Propriété du projet |
+| Ambiance de foule | Freesound, fichiers CC0 uniquement | CC0, vérifié par fichier |
+| Typographies | Google Fonts / Fontshare (licence OFL ou libre d'usage web) | OFL / libre |
+| Circuit | Circuit fictif « APEX Night Circuit » | Propriété du projet |
