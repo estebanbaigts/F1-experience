@@ -1,0 +1,118 @@
+import { ContactShadows, Environment, Lightformer, MeshReflectorMaterial } from '@react-three/drei'
+import { useFrame } from '@react-three/fiber'
+import { useEffect, useMemo, useRef } from 'react'
+import { MeshBasicMaterial, type RectAreaLight, type SpotLight } from 'three'
+import { RectAreaLightUniformsLib } from 'three/examples/jsm/lights/RectAreaLightUniformsLib.js'
+import { useQuality } from '../../app/quality-store'
+import { GARAGE } from './config'
+import type { LightRig } from './intro'
+
+RectAreaLightUniformsLib.init()
+
+const STRIP_COLOR = [1, 1.04, 1.1] as const // cold white, slightly blue
+
+/** The studio: reflective epoxy floor, overhead light strips, darkness everywhere else. */
+export function GarageSet({ rig }: { rig: LightRig }) {
+  const quality = useQuality()
+  const areaLights = useRef<(RectAreaLight | null)[]>([])
+  const spot = useRef<SpotLight>(null)
+
+  const stripMaterials = useMemo(
+    () => GARAGE.strips.map(() => new MeshBasicMaterial({ color: 0x000000, toneMapped: false })),
+    [],
+  )
+  useEffect(() => () => stripMaterials.forEach((m) => m.dispose()), [stripMaterials])
+
+  useFrame(({ scene }) => {
+    scene.environmentIntensity = rig.env
+    GARAGE.strips.forEach((_, i) => {
+      const level = rig.strips[i] ?? 0
+      stripMaterials[i]!.color.setRGB(STRIP_COLOR[0] * level * 6, STRIP_COLOR[1] * level * 6, STRIP_COLOR[2] * level * 6)
+      const light = areaLights.current[i]
+      if (light) light.intensity = level * (i === 0 ? 9 : 5)
+    })
+    const mean = rig.strips.reduce((a, b) => a + b, 0) / rig.strips.length
+    if (spot.current) spot.current.intensity = mean * (quality.areaLights ? 10 : 14)
+  })
+
+  return (
+    <>
+      <fog attach="fog" args={[GARAGE.fog.color, GARAGE.fog.near, GARAGE.fog.far]} />
+
+      {/* Reflections on the paint come from an environment of the same strips. */}
+      <Environment resolution={256} frames={1}>
+        {GARAGE.strips.map((s, i) => (
+          <Lightformer
+            key={i}
+            form="rect"
+            intensity={i === 0 ? 5 : 3}
+            color="#eef3ff"
+            position={[s.x, GARAGE.stripHeight, s.z]}
+            rotation-x={Math.PI / 2}
+            scale={[s.width * 2, s.length, 1]}
+          />
+        ))}
+        {/* Backlit panel: outlines the silhouette through reflections only, without lighting the floor. */}
+        <Lightformer form="rect" intensity={1.4} color="#a9c0e8" position={[0, 1.2, -8]} scale={[12, 1.2, 1]} />
+        {/* Low kicker on the camera side: draws a light line along the sidepods. */}
+        <Lightformer form="rect" intensity={2.2} color="#eef3ff" position={[7, 0.5, 5]} rotation-y={Math.PI / 3.2} scale={[9, 0.35, 1]} />
+        <Lightformer form="rect" intensity={0.35} color="#9aa4b4" position={[-8, 0.8, 0]} rotation-y={Math.PI / 2} scale={[10, 0.6, 1]} />
+      </Environment>
+
+      {GARAGE.strips.map((s, i) => (
+        <group key={i} position={[s.x, GARAGE.stripHeight, s.z]}>
+          <mesh rotation-x={Math.PI / 2} material={stripMaterials[i]}>
+            <planeGeometry args={[s.width, s.length]} />
+          </mesh>
+          {quality.areaLights && (
+            <rectAreaLight
+              ref={(l) => {
+                areaLights.current[i] = l
+              }}
+              width={s.width}
+              height={s.length}
+              color="#eef3ff"
+              intensity={0}
+              rotation-x={-Math.PI / 2}
+            />
+          )}
+        </group>
+      ))}
+
+      {/* Soft top-down fill: grounds the car; kept low so it never reads as a point highlight on the clearcoat. */}
+      <spotLight
+        ref={spot}
+        position={[0, 6, 0.4]}
+        angle={0.42}
+        penumbra={1}
+        intensity={0}
+        color="#e9efff"
+        distance={14}
+        decay={1.6}
+      />
+
+      <ContactShadows position={[0, 0.002, 0.3]} scale={[4, 7.5]} blur={2.4} far={1.2} opacity={0.85} frames={1} resolution={512} />
+
+      <mesh rotation-x={-Math.PI / 2} receiveShadow>
+        <planeGeometry args={[60, 60]} />
+        {quality.reflections ? (
+          <MeshReflectorMaterial
+            blur={[400, 120]}
+            resolution={quality.tier === 'high' ? 1024 : 512}
+            mixBlur={1}
+            mixStrength={2.2}
+            roughness={0.85}
+            depthScale={1.1}
+            minDepthThreshold={0.35}
+            maxDepthThreshold={1.4}
+            color="#08090b"
+            metalness={0.55}
+            mirror={0}
+          />
+        ) : (
+          <meshStandardMaterial color="#060708" roughness={0.6} metalness={0.2} />
+        )}
+      </mesh>
+    </>
+  )
+}
