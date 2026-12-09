@@ -10,6 +10,8 @@ import type { LightRig } from './intro'
 RectAreaLightUniformsLib.init()
 
 const STRIP_COLOR = [1, 1.04, 1.1] as const // cold white, slightly blue
+/** Environment reflections at full reveal: dark liveries need more than the default. */
+const ENV_MAX = 1.8
 
 /** The studio: reflective epoxy floor, overhead light strips, darkness everywhere else. */
 export function GarageSet({ rig }: { rig: LightRig }) {
@@ -24,12 +26,12 @@ export function GarageSet({ rig }: { rig: LightRig }) {
   useEffect(() => () => stripMaterials.forEach((m) => m.dispose()), [stripMaterials])
 
   useFrame(({ scene }) => {
-    scene.environmentIntensity = rig.env
+    scene.environmentIntensity = rig.env * ENV_MAX
     GARAGE.strips.forEach((_, i) => {
       const level = rig.strips[i] ?? 0
       stripMaterials[i]!.color.setRGB(STRIP_COLOR[0] * level * 6, STRIP_COLOR[1] * level * 6, STRIP_COLOR[2] * level * 6)
       const light = areaLights.current[i]
-      if (light) light.intensity = level * (i === 0 ? 9 : 5)
+      if (light) light.intensity = level * (i === 0 ? 18 : 10)
     })
     const mean = rig.strips.reduce((a, b) => a + b, 0) / rig.strips.length
     if (spot.current) spot.current.intensity = mean * (quality.areaLights ? 10 : 14)
@@ -55,7 +57,7 @@ export function GarageSet({ rig }: { rig: LightRig }) {
         {/* Backlit panel: outlines the silhouette through reflections only, without lighting the floor. */}
         <Lightformer form="rect" intensity={1.4} color="#a9c0e8" position={[0, 1.2, -8]} scale={[12, 1.2, 1]} />
         {/* Low kicker on the camera side: draws a light line along the sidepods. */}
-        <Lightformer form="rect" intensity={2.2} color="#eef3ff" position={[7, 0.5, 5]} rotation-y={Math.PI / 3.2} scale={[9, 0.35, 1]} />
+        <Lightformer form="rect" intensity={3.2} color="#eef3ff" position={[7, 0.5, 5]} rotation-y={Math.PI / 3.2} scale={[9, 0.35, 1]} />
         <Lightformer form="rect" intensity={0.35} color="#9aa4b4" position={[-8, 0.8, 0]} rotation-y={Math.PI / 2} scale={[10, 0.6, 1]} />
       </Environment>
 
@@ -91,7 +93,8 @@ export function GarageSet({ rig }: { rig: LightRig }) {
         decay={1.6}
       />
 
-      <ContactShadows position={[0, 0.002, 0.3]} scale={[4, 7.5]} blur={2.4} far={1.2} opacity={0.85} frames={1} resolution={512} />
+      {/* A few frames: the first one can run before the loaded model has its final transforms. */}
+      <ContactShadows position={[0, 0.002, 0]} scale={[3.2, 7]} blur={1.4} far={0.7} opacity={1} frames={4} resolution={512} color="#000000" />
 
       <mesh rotation-x={-Math.PI / 2} receiveShadow>
         <planeGeometry args={[60, 60]} />

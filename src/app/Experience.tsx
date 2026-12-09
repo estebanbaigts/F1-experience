@@ -4,6 +4,7 @@ import { Suspense } from 'react'
 import { SRGBColorSpace } from 'three'
 import { PostFX } from '../fx/PostFX'
 import { Act1Garage } from '../scenes/act1-garage/Act1Garage'
+import { Loader } from '../ui/Loader'
 import { TitleCard } from '../ui/TitleCard'
 import styles from './Experience.module.css'
 import { degradeQuality, useQuality } from './quality-store'
@@ -27,6 +28,7 @@ export default function Experience() {
         <PerformanceMonitor onDecline={degradeQuality} flipflops={2} />
       </Canvas>
       <TitleCard />
+      <Loader />
     </div>
   )
 }

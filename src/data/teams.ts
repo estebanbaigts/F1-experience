@@ -26,13 +26,28 @@ export interface Livery {
   readonly stripeWidth: number
 }
 
+/** Third-party 3D model of the actual car. Licence and credit: CREDITS.md. */
+export interface TeamModel {
+  readonly url: string
+  readonly title: string
+  readonly author: string
+  readonly source: string
+  readonly license: 'CC-BY-4.0'
+  /** Measured 2026 dimensional compliance; see docs/asset-inventory.md. */
+  readonly note?: string
+}
+
 export interface Team {
   readonly id: string
   readonly name: string
   readonly chassis: string
   readonly drivers: readonly [string, string]
+  /** Fallback livery for the procedural APEX-26 when no model is available. */
   readonly livery: Livery
+  readonly model?: TeamModel
 }
+
+const DAVE_LOVE = 'Dave Love (sketchfab.com/Tyler_Dave)'
 
 export const TEAMS: readonly Team[] = [
   {
@@ -48,6 +63,14 @@ export const TEAMS: readonly Team[] = [
     chassis: 'SF-26',
     drivers: ['Charles Leclerc', 'Lewis Hamilton'],
     livery: { primary: '#C8001E', secondary: '#C8001E', accent: '#F4F4F4', pattern: 'lower-split', splitHeight: 0.2, stripeWidth: 0.05 },
+    model: {
+      url: '/assets/cars/ferrari.glb',
+      title: '2026 Ferrari SF-26',
+      author: DAVE_LOVE,
+      source: 'https://sketchfab.com/3d-models/2026-ferrari-sf-26-e5ca6cecdc42449283f4bed27360f2a7',
+      license: 'CC-BY-4.0',
+      note: 'Measured wheelbase ≈ 3.52 m, above the 3.40 m limit of 2026.',
+    },
   },
   {
     id: 'red-bull',
@@ -55,6 +78,13 @@ export const TEAMS: readonly Team[] = [
     chassis: 'RB22',
     drivers: ['Max Verstappen', 'Isack Hadjar'],
     livery: { primary: '#1B2448', secondary: '#C4122F', accent: '#FFC400', pattern: 'lower-split', splitHeight: 0.24, stripeWidth: 0.04 },
+    model: {
+      url: '/assets/cars/red-bull.glb',
+      title: '2026 Redbull RB22',
+      author: DAVE_LOVE,
+      source: 'https://sketchfab.com/3d-models/2026-redbull-rb22-0a3d24a58e0549d591a5a48c22eec383',
+      license: 'CC-BY-4.0',
+    },
   },
   {
     id: 'mercedes',
@@ -62,6 +92,13 @@ export const TEAMS: readonly Team[] = [
     chassis: 'W17',
     drivers: ['George Russell', 'Kimi Antonelli'],
     livery: { primary: '#BFC4CA', secondary: '#0D0E10', accent: '#00D7B6', pattern: 'longitudinal-fade', splitHeight: 0.42, stripeWidth: 0.025 },
+    model: {
+      url: '/assets/cars/mercedes.glb',
+      title: '2026 Mercedes W17',
+      author: DAVE_LOVE,
+      source: 'https://sketchfab.com/3d-models/2026-mercedes-w17-b806f1e70aa343219e7158169549b97b',
+      license: 'CC-BY-4.0',
+    },
   },
   {
     id: 'aston-martin',
@@ -104,6 +141,13 @@ export const TEAMS: readonly Team[] = [
     chassis: 'R26',
     drivers: ['Nico Hülkenberg', 'Gabriel Bortoleto'],
     livery: { primary: '#C3C7CB', secondary: '#121314', accent: '#F50537', pattern: 'lower-split', splitHeight: 0.42, stripeWidth: 0.03 },
+    model: {
+      url: '/assets/cars/audi.glb',
+      title: '2026 Audi R26',
+      author: DAVE_LOVE,
+      source: 'https://sketchfab.com/3d-models/2026-audi-r26-32bf228264b047669b100b0f1b8769ac',
+      license: 'CC-BY-4.0',
+    },
   },
   {
     id: 'cadillac',

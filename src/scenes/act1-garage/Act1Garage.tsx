@@ -2,7 +2,7 @@ import { useFrame, useThree } from '@react-three/fiber'
 import { useEffect, useMemo } from 'react'
 import { PerspectiveCamera, Vector3 } from 'three'
 import { uiStore } from '../../app/ui-store'
-import { ApexCar } from '../../cars/ApexCar'
+import { TeamCar } from '../../cars/TeamCar'
 import { useReducedMotion } from '../../lib/useMediaQuery'
 import { GARAGE } from './config'
 import { GarageSet } from './GarageSet'
@@ -41,7 +41,7 @@ export function Act1Garage() {
   return (
     <>
       <GarageSet rig={rig} />
-      <ApexCar teamId={GARAGE.heroTeam} />
+      <TeamCar teamId={GARAGE.heroTeam} />
     </>
   )
 }

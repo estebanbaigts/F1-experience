@@ -16,3 +16,12 @@ describe('TEAMS', () => {
     expect(() => getTeam('nope')).toThrow()
   })
 })
+
+describe('team models', () => {
+  it('point to optimised GLB files that exist in public/', () => {
+    const files = Object.keys(import.meta.glob('/public/assets/cars/*.glb')).map((f) => f.replace('/public', ''))
+    const withModel = TEAMS.filter((t) => t.model)
+    expect(withModel.length).toBeGreaterThan(0)
+    for (const t of withModel) expect(files).toContain(t.model!.url)
+  })
+})

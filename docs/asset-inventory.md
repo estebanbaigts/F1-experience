@@ -23,6 +23,20 @@
 Sources des noms de châssis et des pilotes : [The Race – entry list 2026](https://www.the-race.com/formula-1/f1-2026-entry-list-driver-numbers-chassis-engines/), [RacingNews365 – noms des voitures](https://racingnews365.com/every-car-name-for-the-2026-f1-season), [F1 – pilotes 2026](https://www.formula1.com/en/latest/article/2026-line-ups-confirmed-in-full-who-is-on-the-grid-for-next-season.3TyLfOUjOwpBKOp3KX1PiS), [Motorsport – Cadillac MAC-26](https://au.motorsport.com/f1/news/cadillac-names-first-f1-car-after-american-icon-mario-andretti/10800885/), [F1 – livrée Cadillac](https://www.formula1.com/en/latest/article/first-look-cadillac-reveal-their-debut-livery-for-2026-f1-season-during.5VOzXbVmuWE73B0e4Qvq1t).
 Liste officielle des engagés : [FIA – entry list 2026](https://www.fia.com/events/fia-formula-one-world-championship/season-2026/2026-fia-formula-one-world-championship-entry).
 
+## Modèles 3D intégrés (fournis par le porteur du projet, 9 décembre 2026)
+
+Quatre modèles CC-BY 4.0 de Dave Love (Sketchfab). Conformité aux cotes 2026 **mesurée sur la géométrie** (largeur hors tout aux pneus, empattement entre les centres de roues) :
+
+| Écurie | Largeur | Empattement | Verdict 2026 (max. 1,90 m / 3,40 m) | Usage prévu |
+|---|---|---|---|---|
+| Mercedes W17 | 1,904 m | 3,39 m | ✅ conforme | Voiture héros (acte I) |
+| Red Bull RB22 | 1,90 m | 3,40 m | ✅ conforme | Bataille, dépassement |
+| Audi R26 | 1,904 m | 3,36 m | ✅ conforme | Grille |
+| Ferrari SF-26 | 1,911 m | **3,52 m** | ⚠️ empattement hors limite : base probablement antérieure à 2026 | Grille, plans éloignés uniquement |
+
+Poids après optimisation : ≈ 5,3 Mo par voiture (contre 30 Mo), ≈ 148 000 triangles.
+Les 7 autres écuries utilisent la voiture procédurale APEX-26 à leurs couleurs tant qu'aucun modèle n'est disponible.
+
 ## Modèles 3D tiers évalués
 
 | Modèle | Auteur | Licence | Verdict |

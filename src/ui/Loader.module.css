@@ -1,0 +1,35 @@
+.root {
+  position: fixed;
+  left: 50%;
+  top: 50%;
+  translate: -50% -50%;
+  display: grid;
+  grid-template-columns: auto auto;
+  gap: 10px 32px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--mute);
+  z-index: 3;
+  transition: opacity 0.6s var(--ease-out);
+}
+
+.root[data-active='false'] {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.value {
+  color: var(--white);
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.bar {
+  grid-column: 1 / -1;
+  height: 1px;
+  width: 180px;
+  background: var(--white);
+  transform-origin: left;
+}
