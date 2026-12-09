@@ -1,13 +1,16 @@
 import { uiStore } from '../app/ui-store'
+import { directorStore } from '../director/director'
 import { useStore } from '../lib/store'
 import styles from './TitleCard.module.css'
 
 /** Opening title, revealed once the studio lights have struck. */
 export function TitleCard() {
   const revealed = useStore(uiStore, (s) => s.revealed)
+  // The title belongs to the opening shot: it leaves as soon as the camera starts moving.
+  const left = useStore(directorStore, (s) => s.progress > 0.015)
 
   return (
-    <div className={styles.root} data-revealed={revealed}>
+    <div className={styles.root} data-revealed={revealed} data-left={left}>
       <header className={styles.top}>
         <span className={styles.mark}>APEX</span>
         <span className={styles.meta}>Saison 2026 · Film interactif en sept actes</span>

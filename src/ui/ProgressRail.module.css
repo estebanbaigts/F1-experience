@@ -1,0 +1,71 @@
+.root {
+  position: fixed;
+  right: var(--edge);
+  top: 50%;
+  translate: 0 -50%;
+  z-index: 2;
+  display: grid;
+  justify-items: end;
+  gap: 18px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  pointer-events: none;
+}
+
+.label {
+  margin: 0;
+  writing-mode: vertical-rl;
+  rotate: 180deg;
+  color: var(--white);
+}
+
+.acts {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+}
+
+.act {
+  display: grid;
+  grid-template-columns: auto 1px;
+  align-items: center;
+  gap: 10px;
+  color: var(--steel);
+}
+
+.act[data-state='current'],
+.act[data-state='ready'] {
+  color: var(--white);
+}
+
+.numeral {
+  min-width: 2.6ch;
+  text-align: right;
+}
+
+.track {
+  position: relative;
+  height: 22px;
+  background: var(--steel);
+}
+
+.act[data-state='current'] .track {
+  height: 64px;
+}
+
+.fill {
+  position: absolute;
+  inset: 0;
+  background: var(--signal);
+  transform-origin: top;
+}
+
+@media (max-width: 640px) {
+  .label {
+    display: none;
+  }
+}

@@ -26,14 +26,14 @@ export function GarageSet({ rig }: { rig: LightRig }) {
   useEffect(() => () => stripMaterials.forEach((m) => m.dispose()), [stripMaterials])
 
   useFrame(({ scene }) => {
-    scene.environmentIntensity = rig.env * ENV_MAX
+    scene.environmentIntensity = rig.env * ENV_MAX * rig.master
     GARAGE.strips.forEach((_, i) => {
-      const level = rig.strips[i] ?? 0
+      const level = (rig.strips[i] ?? 0) * rig.master
       stripMaterials[i]!.color.setRGB(STRIP_COLOR[0] * level * 6, STRIP_COLOR[1] * level * 6, STRIP_COLOR[2] * level * 6)
       const light = areaLights.current[i]
       if (light) light.intensity = level * (i === 0 ? 18 : 10)
     })
-    const mean = rig.strips.reduce((a, b) => a + b, 0) / rig.strips.length
+    const mean = (rig.strips.reduce((a, b) => a + b, 0) / rig.strips.length) * rig.master
     if (spot.current) spot.current.intensity = mean * (quality.areaLights ? 10 : 14)
   })
 

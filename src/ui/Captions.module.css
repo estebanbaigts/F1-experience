@@ -1,0 +1,69 @@
+.root {
+  position: fixed;
+  left: var(--edge);
+  bottom: var(--edge);
+  z-index: 2;
+  pointer-events: none;
+  max-width: min(420px, calc(100vw - 2 * var(--edge)));
+}
+
+.caption {
+  position: relative;
+  animation: enter 0.9s var(--ease-out) both;
+}
+
+/* Soft scrim: keeps the text readable over a bright car without boxing it in. */
+.caption::before {
+  content: '';
+  position: absolute;
+  inset: -40% -35% -30% -40%;
+  z-index: -1;
+  background: radial-gradient(closest-side, rgb(5 5 6 / 0.82), rgb(5 5 6 / 0));
+}
+
+.index {
+  margin: 0 0 14px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  color: var(--signal);
+}
+
+.index span {
+  color: var(--mute);
+}
+
+.title {
+  margin: 0 0 12px;
+  font-stretch: 62%;
+  font-weight: 800;
+  font-size: clamp(40px, 5vw, 72px);
+  line-height: 0.9;
+  text-transform: uppercase;
+}
+
+.body {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.55;
+  color: var(--mute);
+  max-width: 36ch;
+}
+
+@keyframes enter {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .caption {
+    animation-name: fade;
+  }
+  @keyframes fade {
+    from {
+      opacity: 0;
+    }
+  }
+}

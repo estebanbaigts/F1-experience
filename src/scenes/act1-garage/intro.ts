@@ -5,10 +5,18 @@ export interface LightRig {
   strips: number[]
   /** Reflections from the environment (0–1). */
   env: number
+  /** Master level driven by the scroll: the garage goes dark at the end of the act. */
+  master: number
 }
 
 export function createLightRig(stripCount: number): LightRig {
-  return { strips: new Array<number>(stripCount).fill(0), env: 0 }
+  return { strips: new Array<number>(stripCount).fill(0), env: 0, master: 1 }
+}
+
+function reset(rig: LightRig): void {
+  rig.strips.fill(0)
+  rig.env = 0
+  rig.master = 1
 }
 
 /**
@@ -16,6 +24,7 @@ export function createLightRig(stripCount: number): LightRig {
  * tubes, revealing the car. Reduced motion replaces the flicker by a single fade.
  */
 export function playIntro(rig: LightRig, reducedMotion: boolean, onReveal: () => void): gsap.core.Timeline {
+  reset(rig)
   const tl = gsap.timeline({ delay: reducedMotion ? 0 : 0.7 })
   if (reducedMotion) {
     tl.to(rig.strips, { endArray: rig.strips.map(() => 1), duration: 1.2, ease: 'power2.out' }, 0)

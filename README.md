@@ -5,10 +5,25 @@ Expérience web cinématographique, pilotée par le scroll, autour de la saison 
 > Projet personnel de portfolio. **Non officiel** : il n'est affilié ni à Formula 1, ni à la FIA, ni à aucune écurie.
 > Les noms d'écuries, de voitures et de pilotes sont des marques ou des noms appartenant à leurs titulaires ; ils sont cités à titre informatif.
 
+## Lancer en local
+
+Node.js 22 ou plus récent.
+
+```bash
+npm install
+npm run dev
+```
+
+Puis ouvrir http://localhost:5173. Paramètre `?quality=low|medium|high` pour forcer un niveau de qualité.
+
+Validation complète : `npm run check` (typecheck, lint, tests, build).
+
 ## État
 
 Phase 1 — Recherche : [docs/01-research.md](docs/01-research.md) · [docs/asset-inventory.md](docs/asset-inventory.md) · [docs/02-architecture.md](docs/02-architecture.md)
 
 Phase 2 — Direction artistique : [docs/03-art-direction.md](docs/03-art-direction.md)
+
+Phase 3 — Prototype : acte I (garage) jouable, caméra pilotée par le scroll.
 
 Crédits et licences des assets : [CREDITS.md](CREDITS.md)

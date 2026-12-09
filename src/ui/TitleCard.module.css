@@ -165,6 +165,14 @@
   transition-delay: 1.2s;
 }
 
+.root {
+  transition: opacity 0.8s var(--ease-out);
+}
+
+.root[data-left='true'] {
+  opacity: 0;
+}
+
 @media (max-width: 640px) {
   .meta,
   .notice {
