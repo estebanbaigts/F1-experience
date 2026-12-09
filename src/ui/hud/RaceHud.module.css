@@ -1,0 +1,118 @@
+.root {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: calc(var(--edge) * 0.6) var(--edge) calc(var(--edge) * 1.2);
+  pointer-events: none;
+  /* Keeps the bar readable over the bright parts of the garage. */
+  background: linear-gradient(to bottom, rgb(5 5 6 / 0.82), rgb(5 5 6 / 0));
+  opacity: 0;
+  transform: translateY(-8px);
+  transition:
+    opacity 1.2s var(--ease-out) 0.6s,
+    transform 1.2s var(--ease-out) 0.6s;
+}
+
+.root[data-revealed='true'] {
+  opacity: 1;
+  transform: none;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.mark {
+  font-stretch: 62%;
+  font-weight: 800;
+  font-size: 19px;
+  line-height: 1;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+/* The five start lights: they come on one by one when the garage lights up. */
+.lights {
+  display: flex;
+  gap: 5px;
+}
+
+.light {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--steel);
+  transition:
+    background-color 0.12s linear,
+    box-shadow 0.12s linear;
+}
+
+.root[data-revealed='true'] .light {
+  background: var(--signal);
+  box-shadow: 0 0 10px rgb(255 42 31 / 0.7);
+}
+
+.data {
+  display: flex;
+  margin: 0;
+}
+
+.cell {
+  display: grid;
+  gap: 4px;
+  padding: 0 18px;
+  border-left: 1px solid var(--steel);
+  font-family: var(--font-mono);
+  text-transform: uppercase;
+}
+
+.cell:last-child {
+  padding-right: 0;
+}
+
+.cell dt {
+  font-size: 9px;
+  letter-spacing: 0.18em;
+  color: var(--mute);
+}
+
+.cell dd {
+  margin: 0;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  color: var(--white);
+  white-space: nowrap;
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+.live {
+  color: var(--signal) !important;
+}
+
+@media (max-width: 860px) {
+  .cell[data-priority='low'] {
+    display: none;
+  }
+  .cell {
+    border-left: 0;
+    padding-right: 0;
+    text-align: right;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .root,
+  .light {
+    transition-duration: 0.3s;
+    transition-delay: 0s !important;
+  }
+}

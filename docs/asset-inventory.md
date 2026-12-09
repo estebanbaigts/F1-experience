@@ -58,4 +58,4 @@ Aucun modèle tiers ne sera intégré avant une inspection de sa géométrie, de
 | Moteur sonore | Synthèse Web Audio | Propriété du projet |
 | Ambiance de foule | Freesound, fichiers CC0 uniquement | CC0, vérifié par fichier |
 | Typographies | Google Fonts / Fontshare (licence OFL ou libre d'usage web) | OFL / libre |
-| Circuit | Circuit fictif « APEX Night Circuit » | Propriété du projet |
+| Circuit | Circuit fictif de nuit | Propriété du projet |

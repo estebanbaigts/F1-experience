@@ -1,4 +1,4 @@
-# APEX — Phase 1 : Recherche
+# LIGHTS OUT — Phase 1 : Recherche
 
 > Projet personnel de portfolio. Il n'est affilié ni à Formula 1, ni à la FIA, ni à aucune écurie.
 > Recherche arrêtée au 9 décembre 2026.
@@ -92,5 +92,5 @@ Les pilotes indiqués sont ceux du début de saison. Les éventuels changements 
 
 - Les carrosseries ne seront pas des copies fidèles des voitures des écuries (pas de données CAO publiques).
 - Pas de logos de sponsors sans ton arbitrage explicite (et idéalement des autorisations).
-- Le circuit sera **fictif** (« APEX Night Circuit ») pour ne pas reproduire un tracé ou des installations sous marque.
+- Le circuit sera **fictif** (circuit de nuit imaginaire) pour ne pas reproduire un tracé ou des installations sous marque.
 - Le son sera synthétisé, pas enregistré : crédible et réactif, mais pas un enregistrement de V6 2026.

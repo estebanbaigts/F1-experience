@@ -1,4 +1,4 @@
-# APEX — Architecture proposée
+# LIGHTS OUT — Architecture proposée
 
 ## Stack
 

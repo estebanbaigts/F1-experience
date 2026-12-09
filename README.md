@@ -1,6 +1,6 @@
-# APEX : The Racing Experience
+# LIGHTS OUT
 
-Expérience web cinématographique, pilotée par le scroll, autour de la saison 2026 de Formule 1.
+Film interactif en sept actes, piloté par le scroll, autour de la saison 2026 de Formule 1.
 
 > Projet personnel de portfolio. **Non officiel** : il n'est affilié ni à Formula 1, ni à la FIA, ni à aucune écurie.
 > Les noms d'écuries, de voitures et de pilotes sont des marques ou des noms appartenant à leurs titulaires ; ils sont cités à titre informatif.
@@ -24,6 +24,6 @@ Phase 1 — Recherche : [docs/01-research.md](docs/01-research.md) · [docs/asse
 
 Phase 2 — Direction artistique : [docs/03-art-direction.md](docs/03-art-direction.md)
 
-Phase 3 — Prototype : acte I (garage) jouable, caméra pilotée par le scroll.
+Phase 3 — Prototype : acte I jouable dans un box d'écurie (garage, équipements, écrans de télémétrie, pit lane de nuit), caméra pilotée par le scroll, HUD façon retransmission.
 
 Crédits et licences des assets : [CREDITS.md](CREDITS.md)

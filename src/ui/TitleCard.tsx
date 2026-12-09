@@ -11,11 +11,6 @@ export function TitleCard() {
 
   return (
     <div className={styles.root} data-revealed={revealed} data-left={left}>
-      <header className={styles.top}>
-        <span className={styles.mark}>APEX</span>
-        <span className={styles.meta}>Saison 2026 · Film interactif en sept actes</span>
-      </header>
-
       <div className={styles.title}>
         <p className={styles.act}>
           <span className={styles.signal} aria-hidden="true" />
@@ -23,10 +18,13 @@ export function TitleCard() {
         </p>
         <h1 className={styles.headline}>
           <span className={styles.line}>
-            <span>APEX</span>
+            <span>Lights</span>
+          </span>
+          <span className={styles.line}>
+            <span>Out</span>
           </span>
         </h1>
-        <p className={styles.sub}>The Racing Experience</p>
+        <p className={styles.sub}>Saison 2026 · Film interactif en sept actes</p>
       </div>
 
       <footer className={styles.bottom}>

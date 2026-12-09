@@ -9,6 +9,7 @@ import { Act1Garage } from '../scenes/act1-garage/Act1Garage'
 import { ACT1_CAPTIONS } from '../scenes/act1-garage/shots'
 import { Captions } from '../ui/Captions'
 import { EndCard } from '../ui/EndCard'
+import { RaceHud } from '../ui/hud/RaceHud'
 import { Loader } from '../ui/Loader'
 import { ProgressRail } from '../ui/ProgressRail'
 import { TitleCard } from '../ui/TitleCard'
@@ -36,6 +37,7 @@ export default function Experience() {
           <PerformanceMonitor onDecline={degradeQuality} flipflops={2} />
         </Canvas>
         <TitleCard />
+        <RaceHud />
         <Captions captions={ACT1_CAPTIONS} />
         <ProgressRail />
         <EndCard />

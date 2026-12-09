@@ -1,4 +1,4 @@
-# APEX — Phase 2 : Directions artistiques
+# LIGHTS OUT — Phase 2 : Directions artistiques
 
 Trois pistes distinctes, évaluées sur la même grille. Une seule est retenue.
 
@@ -67,6 +67,6 @@ Trois pistes distinctes, évaluées sur la même grille. Une seule est retenue.
 - de **BLUEPRINT** : les annotations techniques en monospace (cotes 2026, temps au tour), toujours discrètes ;
 - de **GRAIN 16** : un grain de film très léger (désactivé en mode `reduced-motion` et sur les appareils peu puissants) pour unifier l'image.
 
-## Identité « APEX » (livrées sans marques réelles)
+## Identité « LIGHTS OUT » (livrées sans marques réelles)
 
-Les voitures portent les couleurs des écuries, sans logos de tiers. Les emplacements de sponsors sont remplacés par la signalétique fictive de l'univers APEX (numéros, codes de châssis, marquages techniques).
+Les voitures portent les couleurs des écuries, sans logos de tiers. Les emplacements de sponsors sont remplacés par la signalétique fictive du projet (numéros, codes de châssis, marquages techniques).
