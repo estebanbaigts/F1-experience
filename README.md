@@ -7,7 +7,7 @@ Expérience web cinématographique, pilotée par le scroll, autour de la saison 
 
 ## Lancer en local
 
-Node.js 22 ou plus récent.
+Node.js 22.12 ou plus récent (voir `.nvmrc`). Avec une version plus ancienne, `npm install` échoue volontairement.
 
 ```bash
 npm install
