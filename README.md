@@ -1,4 +1,4 @@
-# APEX — The Racing Experience
+# APEX : The Racing Experience
 
 Expérience web cinématographique, pilotée par le scroll, autour de la saison 2026 de Formule 1.
 
