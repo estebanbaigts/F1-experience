@@ -1,9 +1,10 @@
 import { ContactShadows, Environment, Lightformer, MeshReflectorMaterial } from '@react-three/drei'
 import { useFrame } from '@react-three/fiber'
 import { useEffect, useMemo, useRef } from 'react'
-import { MeshBasicMaterial, type RectAreaLight, type SpotLight } from 'three'
+import { MeshBasicMaterial, type HemisphereLight, type RectAreaLight, type SpotLight } from 'three'
 import { RectAreaLightUniformsLib } from 'three/examples/jsm/lights/RectAreaLightUniformsLib.js'
 import { useQuality } from '../../app/quality-store'
+import { BOX } from './box/layout'
 import { GARAGE } from './config'
 import type { LightRig } from './intro'
 
@@ -13,11 +14,18 @@ const STRIP_COLOR = [1, 1.04, 1.1] as const // cold white, slightly blue
 /** Environment reflections at full reveal: dark liveries need more than the default. */
 const ENV_MAX = 1.8
 
-/** The studio: reflective epoxy floor, overhead light strips, darkness everywhere else. */
+const FLOOR_DEPTH = BOX.front - BOX.back
+const FLOOR_Z = (BOX.front + BOX.back) / 2
+
+/** Lighting of the pit box: strips above the car, ceiling panels, reflective epoxy floor. */
 export function GarageSet({ rig }: { rig: LightRig }) {
   const quality = useQuality()
   const areaLights = useRef<(RectAreaLight | null)[]>([])
   const spot = useRef<SpotLight>(null)
+  const fill = useRef<HemisphereLight>(null)
+
+  const panelMaterial = useMemo(() => new MeshBasicMaterial({ color: 0x000000, toneMapped: false }), [])
+  useEffect(() => () => panelMaterial.dispose(), [panelMaterial])
 
   const stripMaterials = useMemo(
     () => GARAGE.strips.map(() => new MeshBasicMaterial({ color: 0x000000, toneMapped: false })),
@@ -35,6 +43,9 @@ export function GarageSet({ rig }: { rig: LightRig }) {
     })
     const mean = (rig.strips.reduce((a, b) => a + b, 0) / rig.strips.length) * rig.master
     if (spot.current) spot.current.intensity = mean * (quality.areaLights ? 10 : 14)
+    // The rest of the garage: dimmer panels and a soft fill so walls and equipment stay readable.
+    panelMaterial.color.setRGB(STRIP_COLOR[0] * mean * 3, STRIP_COLOR[1] * mean * 3, STRIP_COLOR[2] * mean * 3)
+    if (fill.current) fill.current.intensity = mean * 0.3
   })
 
   return (
@@ -59,7 +70,25 @@ export function GarageSet({ rig }: { rig: LightRig }) {
         {/* Low kicker on the camera side: draws a light line along the sidepods. */}
         <Lightformer form="rect" intensity={3.2} color="#eef3ff" position={[7, 0.5, 5]} rotation-y={Math.PI / 3.2} scale={[9, 0.35, 1]} />
         <Lightformer form="rect" intensity={0.35} color="#9aa4b4" position={[-8, 0.8, 0]} rotation-y={Math.PI / 2} scale={[10, 0.6, 1]} />
+        {GARAGE.ceilingPanels.map((p, i) => (
+          <Lightformer
+            key={`panel-${i}`}
+            form="rect"
+            intensity={1.2}
+            color="#eef3ff"
+            position={[p.x, BOX.height, p.z]}
+            rotation-x={Math.PI / 2}
+            scale={[0.6, 2.6, 1]}
+          />
+        ))}
       </Environment>
+
+      {GARAGE.ceilingPanels.map((p, i) => (
+        <mesh key={i} position={[p.x, BOX.height - 0.02, p.z]} rotation-x={Math.PI / 2} material={panelMaterial}>
+          <planeGeometry args={[0.3, 2.6]} />
+        </mesh>
+      ))}
+      <hemisphereLight ref={fill} args={['#cfd8ea', '#0a0b0d', 0]} />
 
       {GARAGE.strips.map((s, i) => (
         <group key={i} position={[s.x, GARAGE.stripHeight, s.z]}>
@@ -96,8 +125,9 @@ export function GarageSet({ rig }: { rig: LightRig }) {
       {/* A few frames: the first one can run before the loaded model has its final transforms. */}
       <ContactShadows position={[0, 0.002, 0]} scale={[3.2, 7]} blur={1.4} far={0.7} opacity={1} frames={4} resolution={512} color="#000000" />
 
-      <mesh rotation-x={-Math.PI / 2} receiveShadow>
-        <planeGeometry args={[60, 60]} />
+      {/* Epoxy floor of the garage; the pit lane outside is part of the box geometry. */}
+      <mesh rotation-x={-Math.PI / 2} position={[0, 0, FLOOR_Z]} receiveShadow>
+        <planeGeometry args={[BOX.halfWidth * 2, FLOOR_DEPTH]} />
         {quality.reflections ? (
           <MeshReflectorMaterial
             blur={[400, 120]}

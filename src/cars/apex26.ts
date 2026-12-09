@@ -1,5 +1,5 @@
 import type { BufferGeometry } from 'three'
-import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js'
+import { mergeAll as merge } from '../lib/geometry'
 import { loft, type Section } from './geometry/loft'
 import {
   box,
@@ -112,18 +112,6 @@ export interface WheelGeometry {
   readonly band: BufferGeometry
 }
 
-function merge(parts: BufferGeometry[]): BufferGeometry {
-  // Extrusions are non-indexed, lofts and primitives are indexed: normalise before merging.
-  const prepared = parts.map((g) => {
-    const flat = g.index ? g.toNonIndexed() : g
-    if (flat !== g) g.dispose()
-    return flat
-  })
-  const merged = mergeGeometries(prepared, false)
-  prepared.forEach((g) => g.dispose())
-  if (!merged) throw new Error('Unable to merge car geometry: attribute mismatch')
-  return merged
-}
 
 function wheel(width: number): WheelGeometry {
   const { tyreRadius: r, rimRadius } = SPEC

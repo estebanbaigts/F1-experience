@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { damp, locateAct } from './director'
+import { ACTS, actStart, damp, locateAct } from './director'
 
 describe('damp', () => {
   it('converges to the target and is independent of the frame rate', () => {
@@ -15,6 +15,15 @@ describe('damp', () => {
 describe('locateAct', () => {
   it('maps the start and end of the film', () => {
     expect(locateAct(0)).toEqual({ act: 0, local: 0 })
-    expect(locateAct(1).local).toBeCloseTo(1)
+    const end = locateAct(1)
+    expect(end.act).toBe(ACTS.length - 1)
+    expect(end.local).toBeCloseTo(1)
+  })
+  it('starts every act where the previous one ends', () => {
+    let start = 0
+    ACTS.forEach((act, i) => {
+      expect(actStart(i)).toBeCloseTo(start)
+      start += act.screens / ACTS.reduce((n, a) => n + a.screens, 0)
+    })
   })
 })

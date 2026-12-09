@@ -1,12 +1,21 @@
 import { createStore } from '../lib/store'
 
+/** The whole film, as announced to the visitor. `session` is the race moment shown in the HUD. */
+export const FILM = [
+  { numeral: 'I', title: 'The Garage', session: 'Box · Avant-course' },
+  { numeral: 'II', title: 'The Starting Grid', session: 'Grille de départ' },
+  { numeral: 'III', title: 'Lights Out', session: 'Tour 1' },
+  { numeral: 'IV', title: 'The Battle', session: 'Tour 38' },
+  { numeral: 'V', title: 'The Overtake', session: 'Tour 51' },
+  { numeral: 'VI', title: 'The Final Lap', session: 'Dernier tour' },
+  { numeral: 'VII', title: 'The Finish', session: 'Arrivée' },
+] as const
+
 /**
- * The film's structure. Each act occupies `screens` viewport heights of scroll.
+ * The acts produced so far, in order. Each occupies `screens` viewport heights of scroll.
  * Acts not built yet are not listed: the page never scrolls into an empty scene.
  */
-export const ACTS = [{ id: 'garage', numeral: 'I', title: 'The Garage', screens: 7 }] as const
-
-export const TOTAL_ACTS = 7
+export const ACTS = [{ id: 'garage', screens: 7 }] as const
 
 /**
  * Per-frame values, mutated outside React: reading them never triggers a render.
@@ -22,7 +31,7 @@ export const directorStore = createStore({
   act: 0,
   /** Index of the current caption in the act, or -1. */
   caption: -1,
-  /** Rounded progress for the progress bar (0–1, 2 decimals). */
+  /** Rounded progress for the interface (0–1, 3 decimals). */
   progress: 0,
 })
 
@@ -31,16 +40,21 @@ export function damp(current: number, target: number, lambda: number, dt: number
   return target + (current - target) * Math.exp(-lambda * dt)
 }
 
+const TOTAL_SCREENS = ACTS.reduce((n, a) => n + a.screens, 0)
+
+/** Global progress at which an act starts. */
+export function actStart(act: number): number {
+  return ACTS.slice(0, act).reduce((n, a) => n + a.screens, 0) / TOTAL_SCREENS
+}
+
 /** Maps global progress to the act index and the progress inside that act. */
 export function locateAct(progress: number): { act: number; local: number } {
-  const total = ACTS.reduce((n, a) => n + a.screens, 0)
-  let start = 0
   for (let i = 0; i < ACTS.length; i++) {
-    const span = ACTS[i]!.screens / total
-    if (progress <= start + span || i === ACTS.length - 1) {
+    const start = actStart(i)
+    const span = ACTS[i]!.screens / TOTAL_SCREENS
+    if (progress < start + span || i === ACTS.length - 1) {
       return { act: i, local: Math.min(Math.max((progress - start) / span, 0), 1) }
     }
-    start += span
   }
   return { act: 0, local: 0 }
 }
