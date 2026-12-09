@@ -2,7 +2,7 @@ export type QualityTier = 'high' | 'medium' | 'low'
 
 export interface QualityProfile {
   readonly tier: QualityTier
-  /** Upper bound for the device pixel ratio. */
+  /** Upper bound for the device pixel ratio (lowered at runtime when the frame rate drops). */
   readonly maxDpr: number
   /** Reflective floor (costly extra render pass). */
   readonly reflections: boolean
@@ -14,8 +14,8 @@ export interface QualityProfile {
 }
 
 export const QUALITY_PROFILES: Record<QualityTier, QualityProfile> = {
-  high: { tier: 'high', maxDpr: 1.75, reflections: true, areaLights: true, bloom: true, filmGrain: true, antialias: true },
-  medium: { tier: 'medium', maxDpr: 1.25, reflections: true, areaLights: true, bloom: true, filmGrain: false, antialias: true },
+  high: { tier: 'high', maxDpr: 2, reflections: true, areaLights: true, bloom: true, filmGrain: true, antialias: true },
+  medium: { tier: 'medium', maxDpr: 1.5, reflections: true, areaLights: true, bloom: true, filmGrain: false, antialias: true },
   low: { tier: 'low', maxDpr: 1, reflections: false, areaLights: false, bloom: false, filmGrain: false, antialias: false },
 }
 

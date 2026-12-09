@@ -14,7 +14,7 @@ export function PostFX() {
       {quality.bloom ? <Bloom mipmapBlur luminanceThreshold={1} intensity={0.55} radius={0.7} /> : <></>}
       <ToneMapping mode={ToneMappingMode.ACES_FILMIC} />
       <Vignette offset={0.28} darkness={0.78} />
-      {grain ? <Noise blendFunction={BlendFunction.OVERLAY} opacity={0.08} /> : <></>}
+      {grain ? <Noise blendFunction={BlendFunction.OVERLAY} opacity={0.045} /> : <></>}
     </EffectComposer>
   )
 }
