@@ -19,11 +19,21 @@ function reset(rig: LightRig): void {
   rig.master = 1
 }
 
+/** The opening plays once per visit: coming back from a later act finds the garage lit. */
+const intro = { played: false }
+
 /**
  * Opening: darkness, then the studio strips strike one after another like fluorescent
  * tubes, revealing the car. Reduced motion replaces the flicker by a single fade.
  */
 export function playIntro(rig: LightRig, reducedMotion: boolean, onReveal: () => void): gsap.core.Timeline {
+  if (intro.played) {
+    rig.strips.fill(1)
+    rig.env = 1
+    onReveal()
+    return gsap.timeline()
+  }
+  intro.played = true
   reset(rig)
   const tl = gsap.timeline({ delay: reducedMotion ? 0 : 0.7 })
   if (reducedMotion) {
