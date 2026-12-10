@@ -29,13 +29,19 @@ Quatre modèles CC-BY 4.0 de Dave Love (Sketchfab). Conformité aux cotes 2026 *
 
 | Écurie | Largeur | Empattement | Verdict 2026 (max. 1,90 m / 3,40 m) | Usage prévu |
 |---|---|---|---|---|
-| Mercedes W17 | 1,904 m | 3,39 m | ✅ conforme | Voiture héros (acte I) |
-| Red Bull RB22 | 1,90 m | 3,40 m | ✅ conforme | Bataille, dépassement |
+| Mercedes W17 | 1,904 m | 3,39 m | ✅ conforme | Voiture héros (acte I), pole position (acte II) |
+| Red Bull RB22 | 1,90 m | 3,40 m | ✅ conforme | Gros plan sur la grille (acte II), bataille, dépassement |
 | Audi R26 | 1,904 m | 3,36 m | ✅ conforme | Grille |
 | Ferrari SF-26 | 1,911 m | **3,52 m** | ⚠️ empattement hors limite : base probablement antérieure à 2026 | Grille, plans éloignés uniquement |
 
 Poids après optimisation : ≈ 5,3 Mo par voiture (contre 30 Mo), ≈ 148 000 triangles.
 Les 7 autres écuries utilisent la voiture procédurale APEX-26 à leurs couleurs tant qu'aucun modèle n'est disponible.
+
+## Circuit intégré (fourni par le porteur du projet, 9 décembre 2026)
+
+*Circuit de Spa-Francorchamps 2022 layout*, Dave Love, CC-BY 4.0 : 1,19 M de triangles et 79 textures (155 Mo) dans sa version complète. L'acte II n'en garde que la ligne droite des stands : portique de départ, grille, bâtiment des stands, tribune principale (5,2 Mo, ≈ 120 000 triangles).
+
+Emplacements de la grille **mesurés sur le marquage peint du modèle** (vues de dessus) : deux colonnes décalées, 16 m entre deux emplacements d'une même colonne, ≈ 8 m entre deux positions successives. La piste monte d'environ 2 % vers La Source.
 
 ## Modèles 3D tiers évalués
 
@@ -58,4 +64,4 @@ Aucun modèle tiers ne sera intégré avant une inspection de sa géométrie, de
 | Moteur sonore | Synthèse Web Audio | Propriété du projet |
 | Ambiance de foule | Freesound, fichiers CC0 uniquement | CC0, vérifié par fichier |
 | Typographies | Google Fonts / Fontshare (licence OFL ou libre d'usage web) | OFL / libre |
-| Circuit | Circuit fictif de nuit | Propriété du projet |
+| Circuit | Spa-Francorchamps, modèle CC-BY 4.0 de Dave Love fourni par le porteur du projet (voir ci-dessous) | CC-BY 4.0 |

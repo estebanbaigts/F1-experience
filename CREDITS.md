@@ -22,6 +22,20 @@ Mentions requises par la licence :
 
 **Marques :** les livrées de ces modèles reproduisent des logos d'écuries et de sponsors. La licence CC-BY couvre le travail de modélisation de l'auteur, **pas les marques**, qui restent la propriété de leurs titulaires. Le projet est non officiel et non commercial ; il n'est affilié à aucun d'entre eux.
 
+## Circuit
+
+| Asset | Fichier | Source | Auteur | Licence | Modifications |
+|---|---|---|---|---|---|
+| Circuit de Spa-Francorchamps 2022 layout | `public/assets/circuit/spa-start.glb` | [Sketchfab](https://sketchfab.com/3d-models/circuit-de-spa-francorchamps-2022-layout-ac681fbf548144498c130c3aa0adeb54) | Dave Love ([Tyler_Dave](https://sketchfab.com/Tyler_Dave)) | [CC-BY 4.0](http://creativecommons.org/licenses/by/4.0/) | Zone découpée et optimisée (`scripts/extract-circuit.mjs`) |
+
+Mention requise par la licence :
+
+- This work is based on "Circuit de Spa-Francorchamps 2022 layout" (https://sketchfab.com/3d-models/circuit-de-spa-francorchamps-2022-layout-ac681fbf548144498c130c3aa0adeb54) by Dave Love SketchFab (https://sketchfab.com/Tyler_Dave) licensed under CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)
+
+**Modifications apportées :** seule la zone de la ligne droite des stands est conservée (≈ 430 m autour de la grille de départ), recentrée sur la piste et tournée dans le sens de la course ; décors lointains retirés (arbres d'horizon, eau, extérieurs) ; maillages fusionnés, soudés et simplifiés (≈ 150 000 → 120 000 triangles) ; textures réduites à 1024 px et réencodées en WebP ; compression meshopt. Dans la scène, la rugosité des métaux très brillants est relevée et le feuillage passe en transparence découpée. Le fichier source complet (155 Mo) n'est pas versionné.
+
+**Marques :** le portique, les panneaux et les bâtiments du modèle peuvent porter des noms et marques réels (dont le nom du circuit). La licence CC-BY couvre le travail de modélisation de l'auteur, **pas ces marques**. Les feux de départ visibles à l'acte II sont une géométrie du projet, ajoutée devant le panneau du modèle.
+
 ## Code et autres assets
 
 | Asset | Source | Licence |
