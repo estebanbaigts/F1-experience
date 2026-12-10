@@ -37,7 +37,7 @@
   text-transform: uppercase;
 }
 
-/* The five start lights: they come on one by one when the garage lights up. */
+/* The five start lights: they come on one by one when the garage lights up, then follow the gantry. */
 .lights {
   display: flex;
   gap: 5px;
@@ -53,7 +53,7 @@
     box-shadow 0.12s linear;
 }
 
-.root[data-revealed='true'] .light {
+.light[data-on='true'] {
   background: var(--signal);
   box-shadow: 0 0 10px rgb(255 42 31 / 0.7);
 }

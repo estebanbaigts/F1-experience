@@ -1,6 +1,6 @@
 import { useFrame } from '@react-three/fiber'
 import { PerspectiveCamera } from 'three'
-import { directorFrame, locateAct } from '../director/director'
+import { actLocal, directorFrame } from '../director/director'
 import { useReducedMotion } from '../lib/useMediaQuery'
 import { debugCamera } from './debugCamera'
 import { fitFov } from './lens'
@@ -9,15 +9,16 @@ import { createPose, type CameraPath } from './shots'
 const pose = createPose()
 
 /**
- * Drives the camera along an act's path from the film progress.
+ * Drives the camera along the path of act number `act` from the film progress.
  * `handheld` scales a slow drift added on top of the dolly move (0 = locked tripod).
  */
-export function useCameraPath(path: CameraPath, handheld = 1): void {
+export function useCameraPath(path: CameraPath, act: number, handheld = 1): void {
   const reducedMotion = useReducedMotion()
 
   useFrame(({ clock, camera }) => {
-    const { local } = locateAct(directorFrame.progress)
-    path.sample(local, pose)
+    // The act's own progress, clamped: on the frame where the film crosses into the next act,
+    // before React swaps the scenes, this act keeps its last shot instead of jumping back.
+    path.sample(actLocal(act, directorFrame.progress), pose)
     if (debugCamera) {
       pose.position.set(...debugCamera.position)
       pose.target.set(...debugCamera.target)

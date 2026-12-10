@@ -6,7 +6,7 @@ import { CameraPath } from '../../cameras/shots'
 import { useCameraPath } from '../../cameras/useCameraPath'
 import { TeamCar } from '../../cars/TeamCar'
 import { getTeam } from '../../data/teams'
-import { directorFrame, directorStore, locateAct } from '../../director/director'
+import { actLocal, captionAt, directorFrame, directorStore } from '../../director/director'
 import { useReducedMotion } from '../../lib/useMediaQuery'
 import { Ambience } from './box/Ambience'
 import { PitBox } from './box/PitBox'
@@ -16,6 +16,8 @@ import { GarageSet } from './GarageSet'
 import { createLightRig, playIntro } from './intro'
 import { ACT1_CAPTIONS, ACT1_SHOTS } from './shots'
 
+/** Index of this act in the film (ACTS). */
+const ACT = 0
 const path = new CameraPath(ACT1_SHOTS)
 const hero = getTeam(GARAGE.heroTeam)
 /** Light levels, mutated every frame by GSAP and the scroll (outside React, like the director). */
@@ -42,12 +44,12 @@ export function Act1Garage() {
   )
 
   // Dolly move along the shots, with a barely visible handheld drift: the frame breathes.
-  useCameraPath(path)
+  useCameraPath(path, ACT)
 
   useFrame(() => {
-    const { local } = locateAct(directorFrame.progress)
+    const local = actLocal(ACT, directorFrame.progress)
     rig.master = 1 - MathUtils.smoothstep(local, 0.9, 1)
-    directorStore.set({ caption: ACT1_CAPTIONS.findIndex((c) => local >= c.from && local <= c.to) })
+    directorStore.set({ caption: captionAt(ACT1_CAPTIONS, local) })
   })
 
   return (

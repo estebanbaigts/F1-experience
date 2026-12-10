@@ -92,5 +92,17 @@ Les pilotes indiqués sont ceux du début de saison. Les éventuels changements 
 
 - Les carrosseries ne seront pas des copies fidèles des voitures des écuries (pas de données CAO publiques).
 - Pas de logos de sponsors sans ton arbitrage explicite (et idéalement des autorisations).
-- Le circuit sera **fictif** (circuit de nuit imaginaire) pour ne pas reproduire un tracé ou des installations sous marque.
+- ~~Le circuit sera **fictif**~~ Mise à jour du 9 décembre 2026 : le porteur du projet a fourni un modèle CC-BY de Spa-Francorchamps, utilisé à l'acte II (voir [`asset-inventory.md`](./asset-inventory.md) et [`CREDITS.md`](../CREDITS.md)). Les marques visibles sur ses installations restent hors licence.
 - Le son sera synthétisé, pas enregistré : crédible et réactif, mais pas un enregistrement de V6 2026.
+
+## 9. Acte II : faits utilisés dans les légendes
+
+| Fait | Source |
+|---|---|
+| Spa-Francorchamps : 7,004 km, le circuit le plus long du calendrier ; Grand Prix de Belgique 2026 au calendrier (17-19 juillet) | [F1 – circuit 2026](https://www.formula1.com/en/racing/2026/belgium/circuit), [F1 – guide du circuit](https://www.formula1.com/en/latest/article/circuit-guide-everything-you-need-to-know-about-the-circuit-de-spa-francorchamps.pC5N3J3W9LEj8REFvU6FX) |
+| Onze écuries, 22 voitures ; Cadillac est la onzième | [FIA – entry list 2026](https://www.fia.com/events/fia-formula-one-world-championship/season-2026/2026-fia-formula-one-world-championship-entry) |
+| MGU-K de 120 à 350 kW, V6 thermique ≈ 400 kW, suppression du MGU-H | [F1 – nouveaux moteurs](https://www.formula1.com/en/latest/article/all-you-need-to-know-about-f1s-new-power-units.14jfv7a36905uDJDdNyfQd), [Motor Sport – moteurs 2026](https://www.motorsportmagazine.com/articles/single-seaters/f1/all-the-key-aspects-changing-on-f1s-2026-engines), [Mercedes – règlement moteur](https://www.mercedesamgf1.com/facts-and-stats-power-unit-regulation-changes) |
+| Carburant 100 % durable (carbone capté, déchets, biomasse non alimentaire) | [F1 – nouveaux moteurs](https://www.formula1.com/en/latest/article/all-you-need-to-know-about-f1s-new-power-units.14jfv7a36905uDJDdNyfQd) |
+| Cinq feux rouges allumés un par un, à une seconde d'intervalle, puis éteints ensemble après un délai variable | [Règlement sportif 2026 (procédure de départ)](https://www.mintlify.com/TracingInsights/26Regs/sporting/race-procedures), [F1 – les départs](https://www.formula1.com/en/latest/article.rapid-decisions-driver-skills-and-intricate-procedures-why-race-starts-are.3uziERC5iPE5EYOPRmerXU.html), [Autosport – procédure des feux](https://www.autosport.com/f1/news/fia-quick-french-gp-f1-start-light-procedure-was-within-tolerances-4985533/4985533/) |
+
+Choix de mise en scène, sans valeur documentaire : le crépuscule (les courses à Spa se disputent l'après-midi), la composition de la grille (deux voitures par modèle disponible), l'accélération au départ (≈ 1,3 g) et les temps de réaction (0,18 à 0,32 s).

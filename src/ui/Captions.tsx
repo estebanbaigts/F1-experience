@@ -1,6 +1,5 @@
-import { directorStore } from '../director/director'
+import { directorStore, type Caption } from '../director/director'
 import { useStore } from '../lib/store'
-import type { Caption } from '../scenes/act1-garage/shots'
 import styles from './Captions.module.css'
 
 /** Technical caption for the current shot. Keyed so each caption plays its own entrance. */

@@ -15,7 +15,24 @@ export const FILM = [
  * The acts produced so far, in order. Each occupies `screens` viewport heights of scroll.
  * Acts not built yet are not listed: the page never scrolls into an empty scene.
  */
-export const ACTS = [{ id: 'garage', screens: 7 }] as const
+export const ACTS = [
+  { id: 'garage', screens: 7 },
+  { id: 'grid', screens: 7 },
+] as const
+
+/** A technical caption shown over a stretch of an act (`from`/`to` in act-local progress). */
+export interface Caption {
+  readonly from: number
+  readonly to: number
+  readonly index: string
+  readonly title: string
+  readonly body: string
+}
+
+/** Index of the caption covering `local`, or -1. */
+export function captionAt(captions: readonly Caption[], local: number): number {
+  return captions.findIndex((c) => local >= c.from && local <= c.to)
+}
 
 /**
  * Per-frame values, mutated outside React: reading them never triggers a render.
@@ -51,6 +68,13 @@ export function actStart(act: number): number {
 export function globalProgress(act: number, local: number): number {
   const span = (ACTS[act]?.screens ?? 0) / TOTAL_SCREENS
   return actStart(act) + Math.min(Math.max(local, 0), 1) * span
+}
+
+/** Progress inside a given act, clamped: 0 before it starts, 1 once it is over. */
+export function actLocal(act: number, progress: number): number {
+  const span = (ACTS[act]?.screens ?? 0) / TOTAL_SCREENS
+  if (span === 0) return 0
+  return Math.min(Math.max((progress - actStart(act)) / span, 0), 1)
 }
 
 /** Maps global progress to the act index and the progress inside that act. */
