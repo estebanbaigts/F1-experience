@@ -106,3 +106,12 @@ Les pilotes indiqués sont ceux du début de saison. Les éventuels changements 
 | Cinq feux rouges allumés un par un, à une seconde d'intervalle, puis éteints ensemble après un délai variable | [Règlement sportif 2026 (procédure de départ)](https://www.mintlify.com/TracingInsights/26Regs/sporting/race-procedures), [F1 – les départs](https://www.formula1.com/en/latest/article.rapid-decisions-driver-skills-and-intricate-procedures-why-race-starts-are.3uziERC5iPE5EYOPRmerXU.html), [Autosport – procédure des feux](https://www.autosport.com/f1/news/fia-quick-french-gp-f1-start-light-procedure-was-within-tolerances-4985533/4985533/) |
 
 Choix de mise en scène, sans valeur documentaire : le crépuscule (les courses à Spa se disputent l'après-midi), la composition de la grille (deux voitures par modèle disponible), l'accélération au départ (≈ 1,3 g) et les temps de réaction (0,18 à 0,32 s).
+
+## 10. Course : calibrage du profil de vitesse
+
+| Fait | Source |
+|---|---|
+| Pole du Grand Prix de Belgique 2025 : 1:40.562 (Norris) ; c'est le temps visé par le rythme de qualification du modèle (`QUALI_PACE`, 1:40.6) | [FIA – Norris en pole en Belgique](https://www.fia.com/news/f1-norris-takes-belgium-pole-ahead-piastri-and-leclerc), [F1 – compte rendu des qualifications](https://www.formula1.com/en/latest/article/norris-surges-to-pole-position-in-belgium-ahead-of-piastri-and-leclerc.6QXNBCk9O1LGEklRa3UQ40) |
+| Monoplace 2026 : ≈ 400 kW (V6) + 350 kW (MGU-K) | voir §9 |
+
+Hypothèses du modèle, sans valeur documentaire : adhérence et appui calibrés sur ce temps (plafond latéral de 6 g), freinage de 1,2 g plus l'appui, vitesse de pointe de 331 km/h. Le rythme de course (`RACE_PACE`, 1:44.2) suppose le carburant à bord et des pneus usés ; ce n'est pas une mesure.

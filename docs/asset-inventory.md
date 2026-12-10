@@ -43,6 +43,15 @@ Les 7 autres écuries utilisent la voiture procédurale APEX-26 à leurs couleur
 
 Emplacements de la grille **mesurés sur le marquage peint du modèle** (vues de dessus) : deux colonnes décalées, 16 m entre deux emplacements d'une même colonne, ≈ 8 m entre deux positions successives. La piste monte d'environ 2 % vers La Source.
 
+### Données du tour (`src/scenes/race/data/spa-track.json`, 90 ko)
+
+Extraites par `scripts/extract-track.mjs` du modèle complet : un point tous les 4 m de ligne médiane (1 746 points, 6 985 m pour 7 004 m officiels), avec les distances aux bords, la hauteur au centre et près de chaque bord (dévers) et la trajectoire de course.
+
+- **Piste** : un pixel n'est piste que si l'asphalte y est la surface du dessus ; il continue sous les bacs à gravier, les vibreurs et le gazon synthétique, qui sont donc exclus.
+- **Bords** : lignes blanches (intersections exactes avec leurs triangles) ou fin de l'asphalte, enchaînées autour du tour par programmation dynamique. Les sorties des stands, les marquages transversaux et les lignes peintes sur la piste ne font pas sauter le bord, qui ne peut pas passer à l'intérieur de la gomme.
+- **Trajectoire** : le milieu de la bande de gomme `groove1` (≈ 5 m de large, présente sur tout le tour), lissé par moindres carrés, à 0,8 m au moins des bords. Extérieur–corde–extérieur à La Source (rayon ≈ 15 m), au Bus Stop et dans chaque virage.
+- **Contrôle** : profil de vitesse d'une monoplace 2026 (`src/scenes/race/track.ts`) : 1:40.6 en rythme de qualification (pole 2025 : 1:40.5), 1:44.2 en rythme de course ; 62 km/h à La Source, 272 km/h dans le Raidillon, 75 km/h au Bus Stop, 331 km/h en bout de Kemmel.
+
 ## Modèles 3D tiers évalués
 
 | Modèle | Auteur | Licence | Verdict |

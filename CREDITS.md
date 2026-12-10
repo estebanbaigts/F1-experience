@@ -27,12 +27,15 @@ Mentions requises par la licence :
 | Asset | Fichier | Source | Auteur | Licence | Modifications |
 |---|---|---|---|---|---|
 | Circuit de Spa-Francorchamps 2022 layout | `public/assets/circuit/spa-start.glb` | [Sketchfab](https://sketchfab.com/3d-models/circuit-de-spa-francorchamps-2022-layout-ac681fbf548144498c130c3aa0adeb54) | Dave Love ([Tyler_Dave](https://sketchfab.com/Tyler_Dave)) | [CC-BY 4.0](http://creativecommons.org/licenses/by/4.0/) | Zone découpée et optimisée (`scripts/extract-circuit.mjs`) |
+| Données du tour (ligne médiane, bords, trajectoire) | `src/scenes/race/data/spa-track.json` | Même modèle | Dave Love | CC-BY 4.0 | Mesurées sur la géométrie du modèle (`scripts/extract-track.mjs`) |
 
 Mention requise par la licence :
 
 - This work is based on "Circuit de Spa-Francorchamps 2022 layout" (https://sketchfab.com/3d-models/circuit-de-spa-francorchamps-2022-layout-ac681fbf548144498c130c3aa0adeb54) by Dave Love SketchFab (https://sketchfab.com/Tyler_Dave) licensed under CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)
 
 **Modifications apportées :** seule la zone de la ligne droite des stands est conservée (≈ 430 m autour de la grille de départ), recentrée sur la piste et tournée dans le sens de la course ; décors lointains retirés (arbres d'horizon, eau, extérieurs) ; maillages fusionnés, soudés et simplifiés (≈ 150 000 → 120 000 triangles) ; textures réduites à 1024 px et réencodées en WebP ; compression meshopt. Dans la scène, la rugosité des métaux très brillants est relevée et le feuillage passe en transparence découpée. Le fichier source complet (155 Mo) n'est pas versionné.
+
+**Données du tour :** la ligne médiane, la largeur jusqu'aux lignes blanches, les hauteurs (dévers compris) et la trajectoire de course sont mesurées sur ce même modèle, sans en reprendre la géométrie : la trajectoire suit le milieu de la gomme déposée sur la piste (décalque `groove1` de l'auteur).
 
 **Marques :** le portique, les panneaux et les bâtiments du modèle peuvent porter des noms et marques réels (dont le nom du circuit). La licence CC-BY couvre le travail de modélisation de l'auteur, **pas ces marques**. Les feux de départ visibles à l'acte II sont une géométrie du projet, ajoutée devant le panneau du modèle.
 
