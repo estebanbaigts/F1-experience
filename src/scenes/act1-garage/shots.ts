@@ -63,3 +63,21 @@ export const ACT1_CAPTIONS: readonly Caption[] = [
     body: 'Les lumières du garage s’éteignent. La piste attend.',
   },
 ]
+
+/** A point of interest on the car: a marker the visitor clicks to see that part (its caption). */
+export interface Spot {
+  /** Index in ACT1_CAPTIONS. */
+  readonly caption: number
+  /** Where the marker sits on the car, metres (car at the origin, nose at +Z). */
+  readonly point: readonly [number, number, number]
+  /** Which way the part faces: the marker fades out when the camera sees it from behind. */
+  readonly normal: readonly [number, number, number]
+}
+
+export const ACT1_SPOTS: readonly Spot[] = [
+  { caption: 0, point: [0.62, 0.16, 2.72], normal: [0.3, 0.5, 0.8] },
+  { caption: 1, point: [0.92, 0.36, 1.61], normal: [1, 0.2, 0] },
+  { caption: 2, point: [0.52, 0.5, 0.05], normal: [1, 0.4, 0] },
+  { caption: 3, point: [0, 0.98, 0.1], normal: [0, 1, 0.2] },
+  { caption: 4, point: [0, 0.98, -2.38], normal: [0, 0.6, -1] },
+]

@@ -80,7 +80,7 @@ export function Controls() {
       <div className={styles.root} data-revealed={revealed} role="toolbar" aria-label="Commandes du film">
         {act === GARAGE_ACT && (
           <>
-            <p className={styles.hint}>Glisser : tourner · Molette : zoom</p>
+            <p className={styles.hint}>Glisser : tourner · Molette : zoom · Points : détails</p>
             <button type="button" className={styles.primary} onClick={leaveGarage}>
               Rejoindre la grille
             </button>

@@ -1,0 +1,101 @@
+.spot {
+  position: relative;
+  display: block;
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  font-family: var(--font-mono);
+  color: var(--white);
+}
+
+.dot {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-size: 9px;
+  letter-spacing: 0.04em;
+  border: 1px solid rgb(232 236 242 / 0.85);
+  border-radius: 50%;
+  background: rgb(5 5 6 / 0.6);
+  backdrop-filter: blur(4px);
+  transition:
+    background-color 0.3s,
+    color 0.3s,
+    transform 0.3s var(--ease-out);
+}
+
+/* A slow ring around the marker, so it reads as something to touch. */
+.dot::after {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  border: 1px solid rgb(232 236 242 / 0.6);
+  border-radius: 50%;
+  animation: ring 2.4s ease-out infinite;
+}
+
+.label {
+  position: absolute;
+  top: 50%;
+  left: 34px;
+  padding: 5px 9px;
+  font-size: 10px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  background: rgb(5 5 6 / 0.72);
+  opacity: 0;
+  transform: translate(-4px, -50%);
+  pointer-events: none;
+  transition:
+    opacity 0.25s,
+    transform 0.25s var(--ease-out);
+}
+
+.spot:hover .dot,
+.spot:focus-visible .dot {
+  transform: scale(1.15);
+}
+
+.spot:hover .label,
+.spot:focus-visible .label,
+.spot[data-active='true'] .label {
+  opacity: 1;
+  transform: translate(0, -50%);
+}
+
+.spot[data-active='true'] .dot {
+  color: var(--black);
+  background: var(--white);
+}
+
+.spot[data-active='true'] .dot::after {
+  animation: none;
+  opacity: 0;
+}
+
+@keyframes ring {
+  0% {
+    transform: scale(1);
+    opacity: 0.7;
+  }
+  100% {
+    transform: scale(1.9);
+    opacity: 0;
+  }
+}
+
+/* On a phone the caption already names the part, and the label would run off the screen. */
+@media (max-width: 640px) {
+  .label {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dot::after {
+    animation: none;
+    opacity: 0;
+  }
+}

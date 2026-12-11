@@ -15,6 +15,7 @@ import { PitBox } from './box/PitBox'
 import { GARAGE } from './config'
 import { Crew } from './crew/Crew'
 import { GarageSet } from './GarageSet'
+import { Hotspots } from './Hotspots'
 import { createLightRig, playIntro } from './intro'
 import { ACT1_CAPTIONS, ACT1_SHOTS } from './shots'
 import { GARAGE_EXIT, garageView, leaveGarage } from './view'
@@ -30,6 +31,16 @@ const EXIT_SHOT = ACT1_SHOTS[ACT1_SHOTS.length - 1]!
 const EXIT_CAPTION = ACT1_CAPTIONS.length - 1
 /** Slow turntable before the visitor first touches the view, rad/s. */
 const DRIFT = 0.035
+/** What the camera turns around while the visitor looks around: the middle of the car. */
+const PIVOT = [0, 0.45, 0.1] as const
+/**
+ * Closest the camera comes to the pivot while looking around: the nose and the wings are about
+ * 2.9 m from it, so no turn goes through the car. A part's shot comes closer (SHOT_MIN).
+ */
+const LOOK_AROUND_MIN = 3.1
+const SHOT_MIN = 1.4
+/** Turning again after a part's shot: the camera steps back to see the whole car through the long lens. */
+const LOOK_AROUND_BACK = 6.5
 
 /**
  * The walls and ceiling of the box, invisible: the orbiting camera stops against them instead of
@@ -84,9 +95,15 @@ export function Act1Garage() {
     c.colliderMeshes = colliders
     c.setLookAt(...GARAGE.camera.position, ...GARAGE.camera.target, false)
     const onStart = () => {
+      const fromPart = garageView.focus >= 0
       touched.current = true
       garageView.focus = -1
       uiStore.set({ explored: true })
+      // Back to turning around the whole car, from far enough to stay out of it.
+      c.minDistance = LOOK_AROUND_MIN
+      void c.setTarget(...PIVOT, !reducedMotion)
+      const back = fromPart ? LOOK_AROUND_BACK : LOOK_AROUND_MIN
+      if (c.distance < back) void c.dollyTo(back, !reducedMotion)
     }
     c.addEventListener('controlstart', onStart)
     // A caption's slide flies the camera to its part of the car; the last one leaves the garage.
@@ -100,6 +117,7 @@ export function Act1Garage() {
       touched.current = true
       garageView.focus = index
       uiStore.set({ explored: true })
+      c.minDistance = SHOT_MIN
       void c.setLookAt(...shot.position, ...shot.target, !reducedMotion)
     }
     return () => {
@@ -152,7 +170,7 @@ export function Act1Garage() {
       <CameraControls
         ref={controls}
         makeDefault
-        minDistance={1.4}
+        minDistance={LOOK_AROUND_MIN}
         maxDistance={11.5}
         minPolarAngle={0.18}
         maxPolarAngle={1.5}
@@ -165,6 +183,7 @@ export function Act1Garage() {
       <Ambience accent={hero.livery.accent} rig={rig} />
       <Crew accent={hero.livery.accent} />
       <TeamCar teamId={GARAGE.heroTeam} />
+      <Hotspots />
     </>
   )
 }

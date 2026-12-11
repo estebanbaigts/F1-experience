@@ -23,7 +23,7 @@ Validation complète : `npm run check` (typecheck, lint, tests, build).
 
 | Moment | Action |
 |---|---|
-| Box (acte I) | Glisser pour tourner autour de la voiture, molette ou pincement pour zoomer. Les repères du bandeau de chapitres amènent la caméra sur une pièce (aileron, roues, cockpit…). « Rejoindre la grille » éteint le box et part sur la grille. |
+| Box (acte I) | Glisser pour tourner autour de la voiture, molette ou pincement pour zoomer. Les points numérotés posés sur la voiture (ou les repères du bandeau de chapitres) amènent la caméra sur une pièce : aileron avant, roues, gabarit, cockpit, aileron arrière. Tourner à nouveau ramène la vue d'ensemble. « Rejoindre la grille » éteint le box et part sur la grille. |
 | Grille (acte II) | « Allumer les feux » (ou Espace) : les cinq feux s'allument, un par seconde. Une fois les cinq allumés, « Extinction des feux » (ou Espace) donne le départ, au moment que vous choisissez. |
 | Course (actes III à VII) | La course se joue en temps réel et enchaîne les actes seule. Espace : pause ; → : acte suivant ; les repères du bandeau sautent à un moment de l'acte. |
 | Voiture suivie | Le classement en haut à gauche liste les voitures en piste avec leur écart : un clic sur une ligne (ou les touches 1 à 9, par position) suit cette voiture, et le HUD affiche sa vitesse. |
