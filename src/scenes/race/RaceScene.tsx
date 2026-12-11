@@ -7,6 +7,8 @@ import { fitFov } from '../../cameras/lens'
 import { captionAt, directorStore } from '../../director/director'
 import { filmClock, filmStore, nextAct, slideHandler } from '../../director/film'
 import { Circuit } from '../circuit/Circuit'
+import { zoneView, type ZoneId } from '../circuit/zones'
+import { HOLD } from './lap'
 import { ChequeredFlag } from './ChequeredFlag'
 import { localAtTime, raceTimeAt } from './playhead'
 import type { RaceAct } from './raceAct'
@@ -28,8 +30,8 @@ const CLIP = { near: 0.2, far: 1600 }
 /** Rear lights flash at about 4 Hz while the battery recharges. */
 const FLASH_HZ = 4
 
-/** Seconds on the act's last image before the next act cuts in. */
-const HOLD = 1.6
+/** The zones the race opens on: the scene waits for them; the rest of the lap loads behind. */
+const OPENING: readonly ZoneId[] = ['spa-start', 'la-source', 'raidillon']
 const shot = newCameraFrame()
 const pose = newPose()
 const SPARKS = 1200
@@ -44,7 +46,7 @@ const TOWER_EVERY = 0.25
 const tower = { at: Number.NEGATIVE_INFINITY }
 const clamp = (x: number, [min, max]: readonly [number, number]) => Math.min(Math.max(x, min), max)
 
-/** One of Acts III to VII: a stretch of race, played in real time. */
+/** Act III: the race, a whole lap played in real time. */
 export function RaceScene({ race }: { race: RaceAct }) {
   const get = useThree((s) => s.get)
   const rec = useMemo(() => recordingOf(race), [race])
@@ -109,6 +111,7 @@ export function RaceScene({ race }: { race: RaceAct }) {
         camera.updateProjectionMatrix()
       }
       camera.up.set(0, 1, 0)
+      zoneView.u = Number.NaN
       raceStore.set({ live: false, finished: false, overtake: false, tower: [] })
     }
   }, [get, race])
@@ -117,7 +120,7 @@ export function RaceScene({ race }: { race: RaceAct }) {
     // The film has already moved on; this act only waits to be taken down.
     if (filmStore.get().act !== race.act) return
     sizeRaceFrame(race.scenario.cars.length)
-    // Real time: the act's clock is the race's, held on the last image before the next act.
+    // Real time: the act's clock is the race's, held on the last image before the end.
     const duration = race.scenario.duration
     const t = Math.min(Math.max(filmClock.time, 0), duration)
     raceFrame.time = t
@@ -157,9 +160,11 @@ export function RaceScene({ race }: { race: RaceAct }) {
     drawSparks(sparkMesh, sparkPool, buffer.x, buffer.y, gl.getPixelRatio())
 
     // Camera: the director's shots, or the visitor's camera on the car they follow.
+    let shown = focus
     if (view === 'director') {
       const { index, local } = shotAt(race.shots, t, race.scenario.duration)
       frameShot(race.shots[index]!, local, t, raceFrame.cars, shot)
+      shown = race.shots[index]!.car
     } else if (view === 'chase') frameShot(chaseShot(focus), 0, t, raceFrame.cars, shot)
     else if (view === 'onboard') frameShot(onboardShot(focus), 0, t, raceFrame.cars, shot)
     else if (view === 'tv') {
@@ -172,6 +177,8 @@ export function RaceScene({ race }: { race: RaceAct }) {
       shot.fov = debugCamera.fov
       shot.roll = 0
     }
+    // The circuit is drawn around the car in the shot.
+    zoneView.u = raceFrame.cars[shown]!.u
     camera.position.copy(shot.position)
     camera.up.set(0, 1, 0)
     camera.lookAt(shot.target)
@@ -226,7 +233,7 @@ export function RaceScene({ race }: { race: RaceAct }) {
   return (
     <>
       <RaceSky dusk={race.dusk} />
-      <Circuit zones={race.zones} />
+      <Circuit zones={OPENING} later={race.zones.filter((z) => !OPENING.includes(z))} />
       <RaceCars teams={teams} />
       <primitive object={sparkMesh.mesh} />
       {race.finish !== undefined && <ChequeredFlag line={race.finish} />}

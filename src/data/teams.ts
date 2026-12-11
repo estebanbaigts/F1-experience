@@ -40,6 +40,8 @@ export interface TeamModel {
 export interface Team {
   readonly id: string
   readonly name: string
+  /** The name as people say it, for a button. */
+  readonly short: string
   /** Three letters for the timing tower. */
   readonly code: string
   /** The team's colour in the interface (hand-picked approximation, like the liveries). */
@@ -57,6 +59,7 @@ export const TEAMS: readonly Team[] = [
   {
     id: 'mclaren',
     name: 'McLaren',
+    short: 'McLaren',
     code: 'MCL',
     colour: '#FF7A00',
     chassis: 'MCL40',
@@ -66,6 +69,7 @@ export const TEAMS: readonly Team[] = [
   {
     id: 'ferrari',
     name: 'Scuderia Ferrari',
+    short: 'Ferrari',
     code: 'FER',
     colour: '#E0102A',
     chassis: 'SF-26',
@@ -83,6 +87,7 @@ export const TEAMS: readonly Team[] = [
   {
     id: 'red-bull',
     name: 'Oracle Red Bull Racing',
+    short: 'Red Bull',
     code: 'RBR',
     colour: '#3456C8',
     chassis: 'RB22',
@@ -99,6 +104,7 @@ export const TEAMS: readonly Team[] = [
   {
     id: 'mercedes',
     name: 'Mercedes-AMG PETRONAS',
+    short: 'Mercedes',
     code: 'MER',
     colour: '#00D7B6',
     chassis: 'W17',
@@ -115,6 +121,7 @@ export const TEAMS: readonly Team[] = [
   {
     id: 'aston-martin',
     name: 'Aston Martin',
+    short: 'Aston Martin',
     code: 'AMR',
     colour: '#00866F',
     chassis: 'AMR26',
@@ -124,6 +131,7 @@ export const TEAMS: readonly Team[] = [
   {
     id: 'haas',
     name: 'TGR Haas',
+    short: 'Haas',
     code: 'HAA',
     colour: '#D9DCDF',
     chassis: 'VF-26',
@@ -133,6 +141,7 @@ export const TEAMS: readonly Team[] = [
   {
     id: 'racing-bulls',
     name: 'Visa Cash App Racing Bulls',
+    short: 'Racing Bulls',
     code: 'RCB',
     colour: '#4B6FE8',
     chassis: 'VCARB 03',
@@ -142,6 +151,7 @@ export const TEAMS: readonly Team[] = [
   {
     id: 'williams',
     name: 'Atlassian Williams',
+    short: 'Williams',
     code: 'WIL',
     colour: '#00A3E0',
     chassis: 'FW48',
@@ -151,6 +161,7 @@ export const TEAMS: readonly Team[] = [
   {
     id: 'alpine',
     name: 'BWT Alpine',
+    short: 'Alpine',
     code: 'ALP',
     colour: '#FF5FA2',
     chassis: 'A526',
@@ -160,6 +171,7 @@ export const TEAMS: readonly Team[] = [
   {
     id: 'audi',
     name: 'Audi Revolut',
+    short: 'Audi',
     code: 'AUD',
     colour: '#F50537',
     chassis: 'R26',
@@ -176,6 +188,7 @@ export const TEAMS: readonly Team[] = [
   {
     id: 'cadillac',
     name: 'Cadillac',
+    short: 'Cadillac',
     code: 'CAD',
     colour: '#B5B5B5',
     chassis: 'MAC-26',

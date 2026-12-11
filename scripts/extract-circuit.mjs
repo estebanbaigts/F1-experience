@@ -47,6 +47,12 @@ const ZONES = {
   kemmel: { span: [1500, 2150] },
   /** Les Combes, Malmedy, and the run down to Rivage. */
   'les-combes': { span: [2150, 2800] },
+  /** Rivage, and the run through the forest to Pouhon. */
+  rivage: { span: [2800, 3500] },
+  /** Pouhon's long double left, then Fagnes. */
+  pouhon: { span: [3500, 4450] },
+  /** Campus, Stavelot, and the long curves towards Blanchimont. */
+  stavelot: { span: [4450, 5700] },
   /** Blanchimont, at full throttle. */
   blanchimont: { span: [5700, 6300] },
   /** The Bus Stop chicane and the run to the line. */

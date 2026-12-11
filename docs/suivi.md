@@ -84,20 +84,31 @@ Toujours ni saturation ni clic. Fichiers avant/après (avant, une seconde de sil
 | Les roues ne tournent pas | **Fait** : chaque essieu tourne de la distance parcourue divisée par le rayon du pneu |
 | Pas d'étincelles au Raidillon | **Fait** : quand la charge verticale dépasse environ 0,8 g (le fond d'Eau Rouge), le patin frotte et lance des gerbes d'étincelles par à-coups ; quelques bosses font aussi étinceler à pleine vitesse |
 
+### 1.4 Retours après la première écoute (11 décembre 2026)
+
+| Retour | État |
+|---|---|
+| Les moteurs sont trop étouffés, il faudrait un son plus aigu | **Fait** (voir 1.2) : boucles lues à leur vraie fréquence d'allumage et aigus reconstruits |
+| Le film fait des pauses, s'arrête et repart : il faudrait un tour entier, généré au hasard, pas toujours la Red Bull devant ni la Mercedes en tête | **Fait** : un seul tour continu de Spa, du départ au drapeau, sans coupure entre les actes. À chaque visite, la grille (deux voitures par écurie), le rythme de chaque voiture, les temps de réaction et la réalisation sont tirés au hasard ; `?course=<nombre>` rejoue un tirage. Le simulateur fait la course lui-même après le départ : aspiration, dépassements en sortie de sillage, Overtake Mode dans ses zones. Sur 200 tirages : le poleman gagne un peu plus d'une fois sur deux, 1,5 changement de place en moyenne, chaque écurie gagne entre 43 et 58 fois, aucune voiture ne se touche |
+| Pouvoir choisir la voiture du box : Red Bull, Ferrari, Audi ou Mercedes | En cours |
+| Beaucoup trop de texte à l'écran | En cours |
+| Évaluer le processeur graphique, le processeur, les FPS et l'adaptation au téléphone | En cours |
+
 ## 2. Défauts connus
 
 | Priorité | Défaut | Piste |
 |---|---|---|
-| Moyenne | Voitures sombres au crépuscule ; dominante violette du ciel dans les actes de course | Réglage de `RaceSky` (exposition, couleur de l'environnement) |
-| Moyenne | Position réelle de la ligne d'arrivée à Spa non vérifiée : elle est placée au point de départ du tour du modèle | Vérifier sur une vue aérienne, puis ajuster `finish` dans `acts/act7.ts` |
+| Moyenne | Voitures sombres au crépuscule ; dominante violette du ciel pendant la course | Réglage de `RaceSky` (exposition, couleur de l'environnement) |
+| Moyenne | Position réelle de la ligne d'arrivée à Spa non vérifiée : elle est placée au point de départ du tour du modèle | Vérifier sur une vue aérienne, puis ajuster `LAP` dans `src/scenes/race/lap.ts` |
 | Moyenne | Performances jamais mesurées sur un vrai processeur graphique : tous les rendus de contrôle passent par SwiftShader | Mesurer FPS et mémoire sur un ordinateur portable et un téléphone |
-| Moyenne | Actes III à VII non vérifiés sur téléphone en portrait ni avec `prefers-reduced-motion` | Passe dédiée (Playwright, appareils émulés) |
+| Moyenne | Course non vérifiée sur téléphone en portrait ni avec `prefers-reduced-motion` | Passe dédiée (Playwright, appareils émulés) |
 | Basse | La Ferrari SF-26 a un empattement hors règlement 2026 (3,52 m) | Gardée pour les plans éloignés (voir [asset-inventory.md](./asset-inventory.md)) |
 | Basse | Seuils de l'Overtake Mode et plafond d'énergie : les sources divergent | Les légendes n’en citent aucun ; à vérifier dans le règlement technique FIA (section C, unité de puissance) |
 | Basse | Avertissement `THREE.Clock` déprécié dans la console | Vient d'une dépendance ; à suivre aux mises à jour de R3F et de postprocessing |
 
 ## 3. Fait récemment
 
+- Un seul tour de course continu, tiré au hasard à chaque visite, à la place des cinq actes de course. Trois zones du circuit ajoutées (Rivage, Pouhon, Stavelot) : le tour entier est maintenant modélisé.
 - Circuit découpé en sept zones chargées acte par acte, panneaux de sponsors repeints en panneaux neutres.
 - Dernier plan de l'acte VII : il était presque noir, car La Source n'était pas chargée alors que les voitures y roulent après la ligne. Corrigé.
 - Actes III à VII : simulateur de course déterministe, caméras façon retransmission, légendes sourcées.

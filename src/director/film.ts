@@ -4,7 +4,7 @@ import { ACTS } from './director'
 /**
  * The film runs on its own clock, driven by the visitor's actions instead of the scroll: the
  * garage waits while they look around, the grid waits for them to switch the start lights on and
- * off, then the race plays in real time, act after act, like a broadcast cutting between laps.
+ * off, then the race plays in real time, a whole lap in one take.
  */
 
 export const filmStore = createStore({

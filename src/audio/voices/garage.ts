@@ -1,6 +1,6 @@
 import { distanceGain, doppler, ENGINE, newGearbox, stepGearbox } from '../engineModel'
 import { noiseSource, type Mixer } from '../mixer'
-import { between, type Random } from '../random'
+import { between, type Random } from '../../lib/random'
 import { createCarVoice, type CarSound } from './carVoice'
 import { clink, compressor, radioBeep, wheelGun } from './oneShots'
 import { createTalker } from './talker'

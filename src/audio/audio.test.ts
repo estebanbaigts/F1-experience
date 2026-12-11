@@ -13,7 +13,7 @@ import {
   stepGearbox,
   throttleOf,
 } from './engineModel'
-import { createRandom } from './random'
+import { createRandom } from '../lib/random'
 import { ENGINE_LOOPS, loopRate, loopRpm } from './samples'
 
 describe('random', () => {

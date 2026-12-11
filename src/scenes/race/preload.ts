@@ -4,7 +4,7 @@ import { preloadZones } from '../circuit/zones'
 import type { RaceAct } from './raceAct'
 import { recordingOf } from './recordings'
 
-/** Starts downloading a race act's circuit zones and cars, and simulates its race ahead of time. */
+/** Starts downloading the race's circuit zones and cars, and simulates its race ahead of time. */
 export function preloadRace(race: RaceAct): void {
   preloadZones(race.zones)
   for (const team of new Set(race.scenario.cars.map((c) => c.team))) {

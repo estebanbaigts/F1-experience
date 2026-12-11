@@ -97,6 +97,50 @@
   border-color: var(--white);
 }
 
+/* The car picker, a line of its own above the garage's main button. */
+.cars {
+  display: flex;
+  flex-basis: 100%;
+  justify-content: flex-end;
+}
+
+.car {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 11px 12px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--mute);
+  border: 1px solid var(--steel);
+  background: rgb(5 5 6 / 0.55);
+  transition:
+    color 0.25s,
+    border-color 0.25s;
+}
+
+.car + .car {
+  margin-left: -1px;
+}
+
+.car:hover {
+  color: var(--white);
+}
+
+.car[aria-pressed='true'] {
+  position: relative;
+  color: var(--white);
+  border-color: var(--white);
+}
+
+.swatch {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+
 .views {
   display: flex;
   border: 1px solid var(--steel);
@@ -176,6 +220,11 @@ kbd {
   }
   .cycle {
     display: block;
+  }
+  .car {
+    padding: 10px 9px;
+    font-size: 9px;
+    letter-spacing: 0.1em;
   }
 }
 

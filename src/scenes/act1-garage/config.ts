@@ -1,7 +1,5 @@
 /** Act I — The Garage. Tunables kept apart from the scene code. */
 export const GARAGE = {
-  /** Silver and black under cold light: the most "Nocturne" of the available models. */
-  heroTeam: 'mercedes',
   /** Overhead light strips above the car, hung from the garage rails. Positions in metres. */
   strips: [
     { x: 0, z: 0.4, length: 6.4, width: 0.32 },

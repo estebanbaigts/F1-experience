@@ -1,5 +1,5 @@
 import type { Mixer } from '../mixer'
-import type { Random } from '../random'
+import type { Random } from '../../lib/random'
 
 /**
  * Short sounds scheduled at a given time: each builds its own nodes, plays once and stops, so the

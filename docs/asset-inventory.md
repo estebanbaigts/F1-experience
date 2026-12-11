@@ -58,19 +58,22 @@ Une roue de F1 de 18 pouces (0,72 m), tirée de la scène « F1 Pit Garage – F
 
 ## Circuit intégré (fourni par le porteur du projet, 9 décembre 2026)
 
-*Circuit de Spa-Francorchamps 2022 layout*, Dave Love, CC-BY 4.0 : 1,19 M de triangles et 79 textures (155 Mo) dans sa version complète. Le projet en garde sept zones, chargées acte par acte (`scripts/extract-circuit.mjs`) :
+*Circuit de Spa-Francorchamps 2022 layout*, Dave Love, CC-BY 4.0 : 1,19 M de triangles et 79 textures (155 Mo) dans sa version complète. Le projet en garde dix zones qui couvrent tout le tour (`scripts/extract-circuit.mjs`). Les trois premières sont chargées avec la grille ; les autres arrivent en arrière-plan pendant le départ, et chaque zone n'est affichée que lorsque la caméra est à moins de 500 m derrière elle ou 800 m devant :
 
-| Zone | Tronçon de la trajectoire | Triangles | Géométrie | Actes |
-|---|---|---|---|---|
-| `spa-start` | grille, portique, stands, tribune principale (≈ 430 m) | 127 000 | 3,0 Mo | II, III, VII |
-| `la-source` | 100 – 760 m | 150 000 | 3,4 Mo | III |
-| `raidillon` | 760 – 1 500 m | 138 000 | 3,3 Mo | III, IV |
-| `kemmel` | 1 500 – 2 150 m | 54 000 | 1,4 Mo | IV, V |
-| `les-combes` | 2 150 – 2 800 m | 71 000 | 1,7 Mo | V |
-| `blanchimont` | 5 700 – 6 300 m | 40 000 | 1,0 Mo | VI |
-| `bus-stop` | 6 300 – 7 000 m | 48 000 | 1,1 Mo | VI, VII |
+| Zone | Tronçon de la trajectoire | Triangles | Géométrie |
+|---|---|---|---|
+| `spa-start` | grille, portique, stands, tribune principale (≈ 430 m) | 127 000 | 3,0 Mo |
+| `la-source` | 100 – 760 m | 150 000 | 3,4 Mo |
+| `raidillon` | 760 – 1 500 m | 138 000 | 3,3 Mo |
+| `kemmel` | 1 500 – 2 150 m | 54 000 | 1,4 Mo |
+| `les-combes` | 2 150 – 2 800 m | 71 000 | 1,7 Mo |
+| `rivage` | 2 800 – 3 500 m | 94 000 | 2,3 Mo |
+| `pouhon` | 3 500 – 4 450 m | 115 000 | 2,8 Mo |
+| `stavelot` | 4 450 – 5 700 m | 140 000 | 3,3 Mo |
+| `blanchimont` | 5 700 – 6 300 m | 40 000 | 1,0 Mo |
+| `bus-stop` | 6 300 – 7 000 m | 48 000 | 1,1 Mo |
 
-Les 74 textures (3,2 Mo, WebP 1024 px) sont partagées par toutes les zones, ce qui donne ≈ 18 Mo pour l'ensemble. Chaque triangle est rattaché au point de la ligne médiane le plus proche ; une zone garde ce qui se trouve à moins de 170 m de son tronçon.
+Les 75 textures (3,2 Mo, WebP 1024 px) sont partagées par toutes les zones, ce qui donne ≈ 27 Mo pour l'ensemble. Chaque triangle est rattaché au point de la ligne médiane le plus proche ; une zone garde ce qui se trouve à moins de 170 m de son tronçon.
 
 Emplacements de la grille **mesurés sur le marquage peint du modèle** (vues de dessus) : deux colonnes décalées, 16 m entre deux emplacements d'une même colonne, ≈ 8 m entre deux positions successives. La piste monte d'environ 2 % vers La Source.
 

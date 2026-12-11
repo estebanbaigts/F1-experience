@@ -1,7 +1,7 @@
 import { airCutoff, type Shift } from '../engineModel'
 import { loopRate } from '../samples'
 import { glide, noiseSource, type Mixer } from '../mixer'
-import type { Random } from '../random'
+import type { Random } from '../../lib/random'
 
 /** What one car sounds like at this frame, as heard from the camera. */
 export interface CarSound {

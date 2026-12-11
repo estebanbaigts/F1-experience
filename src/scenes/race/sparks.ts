@@ -1,5 +1,5 @@
 import { Matrix4, Vector3 } from 'three'
-import { createRandom, type Random } from '../../audio/random'
+import { createRandom, type Random } from '../../lib/random'
 import { verticalCurvatureAt } from './track'
 
 /**

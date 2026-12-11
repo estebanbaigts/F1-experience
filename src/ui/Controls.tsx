@@ -1,11 +1,12 @@
 import { useEffect } from 'react'
 import { uiStore } from '../app/ui-store'
-import { ACTS } from '../director/director'
-import { filmStore, nextAct, setPaused } from '../director/film'
+import { getTeam } from '../data/teams'
+import { filmStore, setPaused } from '../director/film'
 import { callLightsOut, LIGHT_COUNT, startStore } from '../director/startSequence'
 import { useStore } from '../lib/store'
 import { leaveGarage } from '../scenes/act1-garage/view'
 import { askForLights } from '../scenes/act2-grid/procedure'
+import { chooseTeam, RACE_TEAMS, raceDrawStore } from '../scenes/race/draw'
 import { nextView, raceView, setView, VIEWS } from '../scenes/race/raceView'
 import styles from './Controls.module.css'
 
@@ -29,16 +30,16 @@ function primaryAction(): void {
 }
 
 /**
- * What the visitor can do at this moment of the film: leave the garage, switch the start lights
- * on, call lights out, pause the race, change camera or move on to the next act. Keyboard: Space
- * for the main action; during the race C for the next camera, → for the next act (and 1 to 9 in
- * the timing tower for the car).
+ * What the visitor can do at this moment of the film: pick their car and leave the garage,
+ * switch the start lights on, call lights out, pause the race, change camera. Keyboard: Space for the main action; during
+ * the race C for the next camera (and 1 to 9 in the timing tower for the car).
  */
 export function Controls() {
   const revealed = useStore(uiStore, (s) => s.revealed)
   const { act, paused, ended } = useStore(filmStore, (s) => s)
   const start = useStore(startStore, (s) => s)
   const view = useStore(raceView, (s) => s.view)
+  const team = useStore(raceDrawStore, (s) => s.team)
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -46,10 +47,7 @@ export function Controls() {
       if (e.code === 'Space' && !isTyping(e.target)) {
         e.preventDefault()
         primaryAction()
-      } else if (filmStore.get().act > GRID_ACT && !filmStore.get().ended) {
-        if (e.code === 'ArrowRight') nextAct()
-        else if (e.code === 'KeyC') nextView()
-      }
+      } else if (filmStore.get().act > GRID_ACT && !filmStore.get().ended && e.code === 'KeyC') nextView()
     }
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
@@ -80,6 +78,18 @@ export function Controls() {
       <div className={styles.root} data-revealed={revealed} role="toolbar" aria-label="Commandes du film">
         {act === GARAGE_ACT && (
           <>
+            {/* The visitor's car: the one in the garage, and the one they follow in the race. */}
+            <div className={styles.cars} role="group" aria-label="Votre voiture">
+              {RACE_TEAMS.map((id) => {
+                const option = getTeam(id)
+                return (
+                  <button key={id} type="button" className={styles.car} aria-pressed={id === team} onClick={() => chooseTeam(id)}>
+                    <span className={styles.swatch} style={{ background: option.colour }} aria-hidden="true" />
+                    {option.short}
+                  </button>
+                )
+              })}
+            </div>
             <p className={styles.hint}>Glisser : tourner · Molette : zoom · Points : détails</p>
             <button type="button" className={styles.primary} onClick={leaveGarage}>
               Rejoindre la grille
@@ -107,16 +117,9 @@ export function Controls() {
         )}
 
         {racing && (
-          <>
-            <button type="button" className={styles.secondary} onClick={() => setPaused(!paused)} aria-keyshortcuts="Space" aria-pressed={paused}>
-              {paused ? 'Reprendre' : 'Pause'} <kbd>Espace</kbd>
-            </button>
-            {act < ACTS.length - 1 && (
-              <button type="button" className={styles.secondary} onClick={() => nextAct()} aria-keyshortcuts="ArrowRight">
-                Acte suivant <kbd>→</kbd>
-              </button>
-            )}
-          </>
+          <button type="button" className={styles.secondary} onClick={() => setPaused(!paused)} aria-keyshortcuts="Space" aria-pressed={paused}>
+            {paused ? 'Reprendre' : 'Pause'} <kbd>Espace</kbd>
+          </button>
         )}
       </div>
     </>

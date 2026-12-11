@@ -1,4 +1,4 @@
-import { createRandom, type Random } from './random'
+import { createRandom, type Random } from '../lib/random'
 
 /**
  * Sample data computed once when sound is switched on: noise colours for the engines, tyres,

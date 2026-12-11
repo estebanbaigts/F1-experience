@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { GRID } from './config'
-import { launchDistance, placeCar, reactionTime } from './grid'
+import { launchDistance, placeCar } from './grid'
 
 /** Half the width of a 2026 car (1 900 mm) and its length with the overhangs, rounded up. */
 const HALF_WIDTH = 0.95
@@ -48,14 +48,5 @@ describe('launch', () => {
     expect(launchDistance(0.1, 0.2)).toBe(0)
     expect(launchDistance(1.2, 0.2)).toBeCloseTo(0.5 * GRID.launch.acceleration)
     expect(launchDistance(2.2, 0.2)).toBeGreaterThan(launchDistance(1.2, 0.2) * 3)
-  })
-
-  it('gives every driver a reaction time within the spread', () => {
-    const [min, max] = GRID.launch.reaction
-    GRID.slots.forEach((_, i) => {
-      const r = reactionTime(i)
-      expect(r).toBeGreaterThanOrEqual(min)
-      expect(r).toBeLessThanOrEqual(max)
-    })
   })
 })

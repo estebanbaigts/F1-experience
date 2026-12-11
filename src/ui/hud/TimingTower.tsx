@@ -2,7 +2,7 @@ import { useEffect } from 'react'
 import { getTeam } from '../../data/teams'
 import { filmStore } from '../../director/film'
 import { useStore } from '../../lib/store'
-import { raceActOf } from '../../scenes/race/acts'
+import { currentLap, RACE_ACT } from '../../scenes/race/lap'
 import { raceStore } from '../../scenes/race/raceState'
 import { followCar } from '../../scenes/race/raceView'
 import styles from './TimingTower.module.css'
@@ -16,14 +16,14 @@ export function TimingTower() {
   const tower = useStore(raceStore, (s) => s.tower)
   const focus = useStore(raceStore, (s) => s.focus)
   const act = useStore(filmStore, (s) => s.act)
-  const race = raceActOf(act)
+  const race = act === RACE_ACT && live ? currentLap() : undefined
   const teams = race?.scenario.cars.map((c) => c.team) ?? []
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if (e.altKey || e.ctrlKey || e.metaKey || !/^Digit[1-9]$/.test(e.code)) return
       const row = raceStore.get().tower[Number(e.code.slice(5)) - 1]
-      const current = raceActOf(filmStore.get().act)
+      const current = filmStore.get().act === RACE_ACT ? currentLap() : undefined
       if (row && current && raceStore.get().live) followCar(current.scenario.cars.map((c) => c.team), row.car)
     }
     window.addEventListener('keydown', onKey)

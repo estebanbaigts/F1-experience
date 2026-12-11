@@ -52,6 +52,8 @@ export interface FixedShot extends ShotBase {
   readonly look?: { readonly along: number; readonly side: number; readonly height: number }
   /** A locked-off camera instead: aims at this point of the track, and the cars cross the frame. */
   readonly aim?: { readonly u: number; readonly side: number; readonly height: number }
+  /** A long lens that zooms to keep this half-height (metres) framed around the car, near or far. */
+  readonly zoom?: number
 }
 
 /** The camera on top of the car's airbox, looking down the track. */
@@ -117,6 +119,7 @@ export function frameShot(shot: RaceShot, local: number, t: number, cars: readon
       const look = shot.look ?? { along: 0, side: 0, height: 0.7 }
       trackPoint(car.u + look.along, car.d + look.side, look.height, out.target)
     }
+    if (shot.zoom !== undefined) out.fov = zoomFov(out.position.distanceTo(out.target), shot.zoom)
   } else {
     // The T-cam on top of the roll hoop, behind the driver's head, looking down the car's axis.
     poseAt(car.u, car.d, pose)
@@ -176,10 +179,12 @@ export function tvShot(u: number, car: number): FixedShot {
   return { kind: 'fixed', at: 0, car, spot: { u: spot, side, height: 2.2 + 2.5 * spotNoise(k + 3) }, look: { along: 0, side: 0, height: 0.55 }, fov: 20 }
 }
 
+/** Field of view that keeps `half` metres above and below the aimed point in frame at `distance`. */
+const zoomFov = (distance: number, half: number) => Math.min(Math.max((2 * Math.atan(half / distance) * 180) / Math.PI, 4), 40)
+
 /** The long lens of a trackside camera: zoomed so that the car fills the same part of the frame. */
 export function tvFov(frame: RaceCameraFrame): number {
-  const distance = frame.position.distanceTo(frame.target)
-  return Math.min(Math.max((2 * Math.atan(TV_FRAME / distance) * 180) / Math.PI, 4), 40)
+  return zoomFov(frame.position.distanceTo(frame.target), TV_FRAME)
 }
 
 /** Around the car, as the visitor turned it: `yaw` from behind the car, `pitch` above the ground. */

@@ -26,7 +26,7 @@ export function TitleCard() {
             <span>Out</span>
           </span>
         </h1>
-        <p className={styles.sub}>Saison 2026 · Film interactif en sept actes</p>
+        <p className={styles.sub}>Saison 2026 · Un tour de Spa</p>
       </div>
 
       <footer className={styles.bottom}>

@@ -2,25 +2,13 @@ import { createStore } from '../lib/store'
 
 /** The whole film, as announced to the visitor. `session` is the race moment shown in the HUD. */
 export const FILM = [
-  { numeral: 'I', title: 'The Garage', session: 'Box · Avant-course' },
-  { numeral: 'II', title: 'The Starting Grid', session: 'Grille de départ' },
-  { numeral: 'III', title: 'Lights Out', session: 'Tour 1' },
-  { numeral: 'IV', title: 'The Battle', session: 'Tour 31' },
-  { numeral: 'V', title: 'The Overtake', session: 'Tour 42' },
-  { numeral: 'VI', title: 'The Final Lap', session: 'Dernier tour' },
-  { numeral: 'VII', title: 'The Finish', session: 'Arrivée' },
+  { numeral: 'I', title: 'The Garage', session: 'Avant-course' },
+  { numeral: 'II', title: 'The Grid', session: 'Grille de départ' },
+  { numeral: 'III', title: 'The Lap', session: 'Course' },
 ] as const
 
-/** The acts, in film order (FILM). */
-export const ACTS = [
-  { id: 'garage' },
-  { id: 'grid' },
-  { id: 'lights-out' },
-  { id: 'battle' },
-  { id: 'overtake' },
-  { id: 'final-lap' },
-  { id: 'finish' },
-] as const
+/** The acts, in film order (FILM): the garage, the grid, then one lap of racing in one take. */
+export const ACTS = [{ id: 'garage' }, { id: 'grid' }, { id: 'race' }] as const
 
 /** A technical caption shown over a stretch of an act (`from`/`to` in act-local progress). */
 export interface Caption {

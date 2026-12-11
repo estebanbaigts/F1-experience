@@ -1,7 +1,9 @@
 import { useGLTF } from '@react-three/drei'
-import { useMemo } from 'react'
-import { Mesh, MeshStandardMaterial, type Material, type Object3D } from 'three'
-import { zoneUrl, type ZoneId } from './zones'
+import { useFrame } from '@react-three/fiber'
+import { Suspense, useMemo, useRef } from 'react'
+import { Mesh, MeshStandardMaterial, type Group, type Material, type Object3D } from 'three'
+import { LAP } from '../race/track'
+import { zoneInView, zoneUrl, zoneView, type ZoneId } from './zones'
 
 /** Decals painted over the asphalt (rubber lines, patches): blended, never written to depth. */
 const DECAL = /^(groove|asph_patch)/
@@ -48,18 +50,34 @@ function prepareZone(scene: Object3D): Object3D {
 function Zone({ id }: { id: ZoneId }) {
   const { scene } = useGLTF(zoneUrl(id))
   const zone = useMemo(() => prepareZone(scene), [scene])
-  return <primitive object={zone} dispose={null} />
+  const group = useRef<Group>(null)
+  // Only the zones near the camera are drawn: the rest of the lap costs nothing but memory.
+  useFrame(() => {
+    const g = group.current
+    if (g) g.visible = zoneInView(id, zoneView.u, LAP)
+  })
+  return (
+    <group ref={group}>
+      <primitive object={zone} dispose={null} />
+    </group>
+  )
 }
 
 /**
  * Spa-Francorchamps, the zones a scene needs. Model by Dave Love, CC-BY 4.0 (see CREDITS.md),
- * cut and optimised by `scripts/extract-circuit.mjs`.
+ * cut and optimised by `scripts/extract-circuit.mjs`. The scene waits for the zones it opens on
+ * (`zones`); the others (`later`) appear as they arrive, without holding the film up.
  */
-export function Circuit({ zones }: { zones: readonly ZoneId[] }) {
+export function Circuit({ zones, later = [] }: { zones: readonly ZoneId[]; later?: readonly ZoneId[] }) {
   return (
     <>
       {zones.map((id) => (
         <Zone key={id} id={id} />
+      ))}
+      {later.map((id) => (
+        <Suspense key={id} fallback={null}>
+          <Zone id={id} />
+        </Suspense>
       ))}
     </>
   )

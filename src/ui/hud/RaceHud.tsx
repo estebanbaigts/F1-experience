@@ -13,8 +13,8 @@ import styles from './RaceHud.module.css'
 const START_IN = 24 * 60
 /** Index of the grid act, where the HUD follows the start sequence. */
 const GRID_ACT = 1
-/** Race distance at Spa (docs/01-research.md). */
-const LAPS = 44
+/** The film's race: one lap. */
+const LAPS = 1
 
 /** Ticks once per second; the start time is fixed on mount. */
 function useRaceClock() {

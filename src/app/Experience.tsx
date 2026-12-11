@@ -13,7 +13,8 @@ import { ACT1_CAPTIONS } from '../scenes/act1-garage/shots'
 import { Act2Grid } from '../scenes/act2-grid/Act2Grid'
 import { preloadGrid } from '../scenes/act2-grid/preload'
 import { ACT2_CAPTIONS } from '../scenes/act2-grid/shots'
-import { RACE_ACTS, raceActOf } from '../scenes/race/acts'
+import { raceDrawStore } from '../scenes/race/draw'
+import { currentLap, RACE_ACT } from '../scenes/race/lap'
 import { preloadRace } from '../scenes/race/preload'
 import { RaceScene } from '../scenes/race/RaceScene'
 import { Captions } from '../ui/Captions'
@@ -31,8 +32,8 @@ import { uiStore } from './ui-store'
 /** DPR steps between 1 and the tier's maximum, as the frame rate allows. */
 const DPR_STEPS = 4
 
-/** Captions of each act, in film order (ACTS). */
-const CAPTIONS: readonly (readonly Caption[])[] = [ACT1_CAPTIONS, ACT2_CAPTIONS, ...RACE_ACTS.map((r) => r.captions)]
+/** Captions of the garage and the grid; the race's depend on the draw. */
+const CAPTIONS: readonly (readonly Caption[])[] = [ACT1_CAPTIONS, ACT2_CAPTIONS]
 
 /** Rendered while an act's assets download: lets the loader show itself. */
 function Waiting() {
@@ -50,18 +51,20 @@ export default function Experience() {
   const dpr = 1 + (quality.maxDpr - 1) * dprFactor
   const act = useStore(filmStore, (s) => s.act)
   const revealed = useStore(uiStore, (s) => s.revealed)
-  const captions = CAPTIONS[act] ?? ACT1_CAPTIONS
-  const race = raceActOf(act)
+  // The race of this visit, around the visitor's car: a new lap when either changes.
+  const { draw, team } = useStore(raceDrawStore, (s) => s)
+  const race = act === RACE_ACT ? currentLap() : undefined
+  const captions = race?.captions ?? CAPTIONS[act] ?? ACT1_CAPTIONS
 
-  // Once the garage is on screen, the next act downloads in the background; from the grid on,
-  // each act fetches the circuit zones and cars of the one after it.
+  // Once the garage is on screen, the grid downloads in the background, then the whole lap: by
+  // the time the visitor calls lights out, the circuit is there.
   useEffect(() => {
-    if (revealed) preloadGrid()
-  }, [revealed])
-  useEffect(() => {
-    const next = raceActOf(act + 1)
-    if (act >= 1 && next) preloadRace(next)
-  }, [act])
+    if (!revealed) return
+    preloadGrid()
+    // Simulating the race takes a tenth of a second: done after the garage's first frames.
+    const id = window.setTimeout(() => preloadRace(currentLap()), 1500)
+    return () => window.clearTimeout(id)
+  }, [revealed, draw, team])
 
   return (
     <>
@@ -76,11 +79,11 @@ export default function Experience() {
           <color attach="background" args={['#050506']} />
           <DirectorFrame />
           <SoundDirector />
-          {/* One act on stage at a time: the garage and the grid meet in the dark, the race acts cut. */}
+          {/* One act on stage at a time: the garage and the grid meet in the dark, the race cuts in at the start. */}
           <Suspense fallback={<Waiting />}>
             {act === 0 && <Act1Garage />}
             {act === 1 && <Act2Grid />}
-            {race && <RaceScene key={race.act} race={race} />}
+            {race && <RaceScene key={`${draw.seed}-${team}`} race={race} />}
           </Suspense>
           <PostFX />
           <PerformanceMonitor

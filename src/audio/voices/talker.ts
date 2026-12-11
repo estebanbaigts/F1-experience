@@ -1,5 +1,5 @@
 import type { Mixer } from '../mixer'
-import type { Random } from '../random'
+import type { Random } from '../../lib/random'
 
 /**
  * Someone talking at the back of the garage, too far away to make out: a voice source shaped by

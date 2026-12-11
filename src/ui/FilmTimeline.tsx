@@ -14,9 +14,9 @@ export interface Slide {
 type ActState = 'current' | 'done' | 'ready' | 'pending'
 
 /**
- * The film as a chapter strip along the bottom edge: seven acts, the current one opened up into
+ * The film as a chapter strip along the bottom edge: three acts, the current one opened up into
  * its slides. Acts and slides are buttons: an act opens from its start, a slide shows its moment
- * (a part of the car in the garage, a moment of the race).
+ * (a part of the car in the garage, a corner of the lap).
  */
 export function FilmTimeline({ slides }: { slides: readonly Slide[] }) {
   const revealed = useStore(uiStore, (s) => s.revealed)

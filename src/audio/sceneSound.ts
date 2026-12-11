@@ -2,18 +2,25 @@ import type { Camera } from 'three'
 import { filmClock, filmStore } from '../director/film'
 import { startStore } from '../director/startSequence'
 import { GRID } from '../scenes/act2-grid/config'
-import { forward, launchDistance, placeCar, reactionTime } from '../scenes/act2-grid/grid'
+import { forward, launchDistance, placeCar } from '../scenes/act2-grid/grid'
 import { stage } from '../scenes/act2-grid/stage'
-import { raceActOf } from '../scenes/race/acts'
+import { raceDrawStore } from '../scenes/race/draw'
+import { currentLap, RACE_ACT } from '../scenes/race/lap'
 import { raceFrame, raceStore } from '../scenes/race/raceState'
-import { curvatureAt, newPose, poseAt, roomAt } from '../scenes/race/track'
+import { curvatureAt, LAP, newPose, poseAt, roomAt } from '../scenes/race/track'
 import { gridRevs, launchRevs } from './engineModel'
 import type { SoundCar, SoundFrame } from './soundscape'
 
 const GARAGE_ACT = 0
 const GRID_ACT = 1
-/** People within earshot in each race act: the start and the finish have the big grandstands. */
-const CROWD: Readonly<Record<number, number>> = { 2: 0.8, 3: 0.3, 4: 0.2, 5: 0.25, 6: 0.9 }
+/**
+ * People within earshot along the lap: the big grandstands of the start and finish, fewer in
+ * the forest (by distance from the gantry, metres).
+ */
+function crowdAt(u: number): number {
+  const fromLine = Math.min(Math.abs(u), Math.abs(u - LAP))
+  return 0.2 + 0.7 * Math.max(0, 1 - fromLine / 600)
+}
 /** Grip at which the tyres start to be heard, and the span to a full squeal (g). */
 const SQUEAL = { from: 3.8, span: 1.6 }
 const G = 9.81
@@ -65,8 +72,9 @@ export function gridCars(time: number, dt: number): readonly SoundCar[] {
   const { lit, out } = startStore.get()
   if (stage.launch < 0) memory.launch = -1
   else memory.launch = memory.launch < 0 ? stage.launch : memory.launch + dt
+  const { grid } = raceDrawStore.get().draw
   return sized(GRID.slots.length).map((car, i) => {
-    const reaction = reactionTime(i)
+    const reaction = grid[i]!.reaction
     const t = memory.launch
     const travel = t < 0 ? 0 : launchDistance(t, reaction)
     const [x, y, z] = placeCar(GRID.slots[i]!, travel).position
@@ -115,7 +123,7 @@ export function raceCars(): readonly SoundCar[] {
 export function soundFrameOf(camera: Camera, time: number, delta: number): SoundFrame {
   const dt = Math.min(Math.max(delta, 1e-3), 0.1)
   const { act } = filmStore.get()
-  const race = raceActOf(act)
+  const race = act === RACE_ACT ? currentLap() : undefined
   const live = race !== undefined && raceStore.get().live && raceFrame.cars.length === race.scenario.cars.length
   frame.dt = dt
   frame.act = act
@@ -161,7 +169,8 @@ export function soundFrameOf(camera: Camera, time: number, delta: number): Sound
     frame.step = memory.live ? raceFrame.time - memory.raceTime : 0
     memory.raceTime = raceFrame.time
     frame.pace = frame.step / dt
-    frame.crowd = CROWD[act] ?? 0.2
+    // The crowd near the camera, which is near the followed car.
+    frame.crowd = crowdAt(raceFrame.cars[raceStore.get().focus]?.u ?? 0)
     frame.cars = raceCars()
     // The crowd rises when the lead changes hands, and for the chequered flag.
     const { finished } = raceStore.get()

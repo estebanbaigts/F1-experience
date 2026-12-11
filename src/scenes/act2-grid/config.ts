@@ -10,7 +10,6 @@
 export const CIRCUIT_ZONES = ['spa-start'] as const
 
 export interface GridSlot {
-  readonly team: string
   /** Centre of the box's front line, measured on the painted grid of the model (x, z). */
   readonly bar: readonly [number, number]
   /** Track height under the parked car's origin, measured on the model's asphalt. */
@@ -20,18 +19,17 @@ export interface GridSlot {
 export const GRID = {
   /**
    * The eight front positions, P1 first. Boxes alternate left and right of the track, 16 m
-   * apart in each column. Two cars per team, as in a race; the Ferrari model (wheelbase above
-   * the 2026 limit, see docs/asset-inventory.md) is kept away from close-ups.
+   * apart in each column. Who starts where is drawn for every race (scenes/race/draw.ts).
    */
   slots: [
-    { team: 'mercedes', bar: [-4.76, -23.13], ground: -0.403 },
-    { team: 'red-bull', bar: [2.05, -31.66], ground: -0.558 },
-    { team: 'ferrari', bar: [-5.65, -39.1], ground: -0.705 },
-    { team: 'audi', bar: [1.12, -47.53], ground: -0.871 },
-    { team: 'red-bull', bar: [-6.43, -55.03], ground: -1.006 },
-    { team: 'mercedes', bar: [0.26, -63.64], ground: -1.183 },
-    { team: 'audi', bar: [-7.34, -71.03], ground: -1.326 },
-    { team: 'ferrari', bar: [-0.73, -79.36], ground: -1.503 },
+    { bar: [-4.76, -23.13], ground: -0.403 },
+    { bar: [2.05, -31.66], ground: -0.558 },
+    { bar: [-5.65, -39.1], ground: -0.705 },
+    { bar: [1.12, -47.53], ground: -0.871 },
+    { bar: [-6.43, -55.03], ground: -1.006 },
+    { bar: [0.26, -63.64], ground: -1.183 },
+    { bar: [-7.34, -71.03], ground: -1.326 },
+    { bar: [-0.73, -79.36], ground: -1.503 },
   ] satisfies readonly GridSlot[],
   /** Direction of the boxes relative to +Z (rad): the straight bends slightly towards +X. */
   heading: 0.056,
@@ -42,8 +40,8 @@ export const GRID = {
   /** Start gantry: centre of the light cluster, facing the grid (−Z). */
   gantry: { x: 0.02, y: 5.5, z: -0.42 },
   /**
-   * Launch after the lights go out: acceleration (m/s²), reaction time spread (s), and the
-   * distance after which a car has left the shot (m).
+   * Launch after the lights go out: acceleration (m/s²), and the distance after which a car has
+   * left the shot (m). Reaction times are drawn with the race.
    */
-  launch: { acceleration: 13, reaction: [0.18, 0.32] as const, gone: 110 },
+  launch: { acceleration: 13, gone: 110 },
 } as const

@@ -20,6 +20,8 @@ Pas de gestionnaire d'état global : un petit store maison (`useSyncExternalStor
 
 > **Révision du 11 décembre 2026** : le scroll ne pilote plus le film. Il ralentissait la course et empêchait de regarder où l'on voulait. Le Directeur suit désormais une **horloge du film** (`src/director/film.ts`) : chaque acte a son temps propre, qui avance en temps réel sauf en pause. Les actions du visiteur font avancer l'histoire : visite libre du box (`camera-controls`, murs du box comme butées), feux de départ allumés puis éteints par le visiteur (`src/director/startSequence.ts`), course jouée en temps réel et enchaînement automatique des actes. Pendant la course, le visiteur choisit la voiture suivie (classement cliquable) et la caméra (`src/scenes/race/raceView.ts`) : plans de la réalisation, poursuite, embarquée, caméras fixes de bord de piste ou orbite libre autour de la voiture. Le schéma ci-dessous décrit le plan d'origine.
 
+> **Révision du 11 décembre 2026, soir** : les cinq actes de course (III à VII), qui s'arrêtaient et repartaient, deviennent un seul acte : un tour complet de Spa (`src/scenes/race/lap.ts`). Le film compte trois actes : box, grille, tour. Le tirage de la course (`src/scenes/race/draw.ts`) part d'une graine (aléatoire, ou `?course=<nombre>`) : ordre de la grille, puissance et rythme de chaque voiture, temps de réaction. Le simulateur (`sim.ts`) suit un scénario jusqu'à la sortie du premier virage puis fait la course seul : trajectoire, aspiration, dépassements, Overtake Mode, voitures qui ne se touchent jamais. La réalisation est tirée aussi : une suite de plans ancrés sur la position de la voiture suivie le long du tour, avec plusieurs variantes par passage. Les zones du circuit se chargent en arrière-plan et ne s'affichent qu'autour de la caméra (`src/scenes/circuit/zones.ts`).
+
 ```
 scroll ──► ScrollTrigger (scrub) ──► progress ∈ [0,1]
                                          │
@@ -49,8 +51,7 @@ src/
     act2-grid/         # grille, feux de départ, crépuscule
     circuit/           # zones du circuit chargées à la demande
     sky/               # ciel et brouillard partagés (crépuscule → nuit)
-    race/              # actes III à VII : tracé, simulateur, tête de lecture, caméra de course
-      acts/            # un scénario par acte : voitures, plans, légendes
+    race/              # acte III : tracé, tirage, simulateur, tour et réalisation, caméra de course
   cameras/             # CameraRig, rails sur spline, shake, FOV dynamique
   cars/                # modèle APEX-26, matériaux, livrées, roues, aéro active
   track/               # spline du circuit, asphalte, vibreurs, tribunes (instancing)
@@ -70,7 +71,7 @@ docs/                  # recherche, DA, architecture, crédits
 - **Pas de WebGL** → version « storyboard » : images fixes rendues par nos soins + texte, même narration.
 - **`prefers-reduced-motion`** → pas de tremblement ni de blur, transitions en fondu, caméras adoucies.
 - **Mobile** → plans recadrés en portrait, scènes allégées ; la scène prend les gestes (glisser, pincer), la page ne défile pas.
-- Le bandeau de chapitres ouvre n'importe quel acte ; « Rejouer le départ » et « Retour au garage » relancent le film.
+- Le bandeau de chapitres ouvre n'importe quel acte ; à l'arrivée, « Nouvelle course », « Revoir celle-ci » et « Changer de voiture » relancent le film.
 
 ## Validation (scripts npm)
 

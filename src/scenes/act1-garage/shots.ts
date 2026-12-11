@@ -3,8 +3,8 @@ import type { Caption } from '../../director/director'
 import { GARAGE } from './config'
 
 /**
- * Act I camera: a slow travelling around the hero car (Mercedes W17 model, nose at +Z,
- * front axle z ≈ 1.61, rear axle z ≈ -1.78). Nose → front wheel → sidepod → over the
+ * Act I camera: a slow travelling around the visitor's car (the four models share one frame:
+ * nose at +Z, front axle z ≈ 1.61, rear axle z ≈ -1.78). Nose → front wheel → sidepod → over the
  * cockpit → rear wing → diffuser → wide shot in the dark.
  */
 export const ACT1_SHOTS: readonly Shot[] = [

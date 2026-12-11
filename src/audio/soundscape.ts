@@ -1,6 +1,6 @@
 import { distanceGain, doppler, exhaustGain, newGearbox, stepGearbox, throttleOf, type Gearbox, type Shift } from './engineModel'
 import { glide, sleeper, type Mixer } from './mixer'
-import { createRandom } from './random'
+import { createRandom } from '../lib/random'
 import type { Samples } from './samples'
 import { createCarVoice, type CarSound } from './voices/carVoice'
 import { createGarage, type Garage } from './voices/garage'

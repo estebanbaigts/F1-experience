@@ -1,5 +1,5 @@
 import { glide, noiseSource, type Mixer } from '../mixer'
-import type { Random } from '../random'
+import type { Random } from '../../lib/random'
 
 /**
  * Out on the circuit: the crowd in the grandstands, the air in the Ardennes forest, and the wind

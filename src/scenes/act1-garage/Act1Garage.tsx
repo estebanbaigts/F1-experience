@@ -1,6 +1,6 @@
 import { CameraControls } from '@react-three/drei'
 import { useFrame, useThree } from '@react-three/fiber'
-import { useEffect, useMemo, useRef } from 'react'
+import { useDeferredValue, useEffect, useMemo, useRef } from 'react'
 import { BoxGeometry, DoubleSide, MathUtils, Mesh, MeshBasicMaterial, PerspectiveCamera, PlaneGeometry } from 'three'
 import { uiStore } from '../../app/ui-store'
 import { fitFov } from '../../cameras/lens'
@@ -8,7 +8,9 @@ import { TeamCar } from '../../cars/TeamCar'
 import { getTeam } from '../../data/teams'
 import { damp, directorStore } from '../../director/director'
 import { filmClock, filmStore, nextAct, slideHandler } from '../../director/film'
+import { useStore } from '../../lib/store'
 import { useReducedMotion } from '../../lib/useMediaQuery'
+import { raceDrawStore } from '../race/draw'
 import { OptionalPart } from '../../ui/OptionalPart'
 import { Ambience } from './box/Ambience'
 import { BOX, CABINET_SIZE, CABINETS } from './box/layout'
@@ -24,7 +26,6 @@ import { GARAGE_EXIT, garageView, leaveGarage } from './view'
 
 /** Index of this act in the film (ACTS). */
 const ACT = 0
-const hero = getTeam(GARAGE.heroTeam)
 /** Light levels, mutated every frame by GSAP and the exit (outside React, like the director). */
 const rig = createLightRig(GARAGE.strips.length)
 /** The last shot: the wide view the camera pulls back to as the lights go out. */
@@ -91,6 +92,9 @@ export function Act1Garage() {
   const controls = useRef<CameraControls>(null)
   const colliders = useMemo(() => walls(), [])
   const touched = useRef(false)
+  // The visitor's car. While another one downloads, the garage keeps showing the last (deferred).
+  const team = useDeferredValue(useStore(raceDrawStore, (s) => s.team))
+  const hero = getTeam(team)
 
   useEffect(() => {
     const tl = playIntro(rig, reducedMotion, () => uiStore.set({ revealed: true }))
@@ -200,7 +204,7 @@ export function Act1Garage() {
       <OptionalPart name="Garage crew">
         <Crew />
       </OptionalPart>
-      <TeamCar teamId={GARAGE.heroTeam} />
+      <TeamCar teamId={team} />
       <Hotspots />
     </>
   )
