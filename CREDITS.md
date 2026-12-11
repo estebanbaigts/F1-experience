@@ -18,7 +18,7 @@ Mentions requises par la licence :
 - This work is based on "2026 Audi R26" (https://sketchfab.com/3d-models/2026-audi-r26-32bf228264b047669b100b0f1b8769ac) by Dave Love SketchFab (https://sketchfab.com/Tyler_Dave) licensed under CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)
 - This work is based on "2026 Ferrari SF-26" (https://sketchfab.com/3d-models/2026-ferrari-sf-26-e5ca6cecdc42449283f4bed27360f2a7) by Dave Love SketchFab (https://sketchfab.com/Tyler_Dave) licensed under CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)
 
-**Modifications apportées :** fusion et soudure des maillages, simplification (≈ −45 % de triangles, erreur max. 0,04 %), compression meshopt, textures redimensionnées à 2048 px max. et réencodées en WebP. La W17, filmée en gros plan à l'acte I, garde des textures 4096 px et une simplification plus légère (≈ −25 %).
+**Modifications apportées :** fusion et soudure des maillages, simplification (≈ −45 % de triangles, erreur max. 0,04 %), compression meshopt, textures redimensionnées à 1024 px max. et réencodées en WebP (`scripts/cap-car-textures.mjs`). La W17 garde une simplification plus légère (≈ −25 %).
 
 **Marques :** les livrées de ces modèles reproduisent des logos d'écuries et de sponsors. La licence CC-BY couvre le travail de modélisation de l'auteur, **pas les marques**, qui restent la propriété de leurs titulaires. Le projet est non officiel et non commercial ; il n'est affilié à aucun d'entre eux. Ces logos sont conservés à la demande du porteur du projet (décision du 11 décembre 2026), contrairement aux panneaux du circuit.
 

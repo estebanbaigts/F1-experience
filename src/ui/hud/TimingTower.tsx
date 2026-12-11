@@ -1,4 +1,4 @@
-import { useEffect } from 'react'
+import { useEffect, useState } from 'react'
 import { getTeam } from '../../data/teams'
 import { filmStore } from '../../director/film'
 import { useStore } from '../../lib/store'
@@ -10,6 +10,7 @@ import styles from './TimingTower.module.css'
 /**
  * Broadcast-style timing tower: the cars of the act in race order, with their gap to the leader.
  * A car's line is a button: the cameras follow it. Keys 1 to 9 pick the car in that position.
+ * On a phone it keeps the top three and the followed car; its head opens the whole order.
  */
 export function TimingTower() {
   const live = useStore(raceStore, (s) => s.live)
@@ -18,6 +19,7 @@ export function TimingTower() {
   const act = useStore(filmStore, (s) => s.act)
   const race = act === RACE_ACT && live ? currentLap() : undefined
   const teams = race?.scenario.cars.map((c) => c.team) ?? []
+  const [open, setOpen] = useState(false)
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -33,8 +35,13 @@ export function TimingTower() {
   if (!live || !race || tower.length === 0) return null
 
   return (
-    <aside className={styles.root} aria-label="Classement : choisir la voiture suivie">
-      <p className={styles.head}>Tour {race.lap}</p>
+    <aside className={styles.root} data-open={open} aria-label="Classement : choisir la voiture suivie">
+      <button type="button" className={styles.head} aria-expanded={open} onClick={() => setOpen(!open)}>
+        Tour {race.lap}
+        <span className={styles.more} aria-hidden="true">
+          {open ? '−' : '+'}
+        </span>
+      </button>
       <ol className={styles.rows}>
         {tower.map((row, position) => {
           const team = getTeam(row.team)
@@ -42,7 +49,7 @@ export function TimingTower() {
           const twin = teams.filter((t) => t === row.team).length > 1
           const nth = teams.slice(0, row.car).filter((t) => t === row.team).length + 1
           return (
-            <li key={row.car}>
+            <li key={row.car} data-extra={position >= 3 && row.car !== focus}>
               <button
                 type="button"
                 className={styles.row}

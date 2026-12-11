@@ -94,7 +94,8 @@ Toujours ni saturation ni clic. Fichiers avant/après (avant, une seconde de sil
 | Beaucoup trop de texte à l'écran | **Fait** : légendes du box réduites à une ligne, grille ramenée de six à quatre légendes, plus de surtitre « Acte I », bandeau du haut réduit à la session et au départ (puis vitesse et écart), aide du box masquée après le premier geste, plus de phrase d'aide sur la grille |
 | Plus de son après l'arrivée | **Fait** : la course s'éteint en fondu avec le carton de fin |
 | « LIGHTS OUT » en rouge | **Fait** : titre et logo du bandeau en rouge signal |
-| Évaluer le processeur graphique, le processeur, les FPS et l'adaptation au téléphone | En cours |
+| Évaluer le processeur graphique, le processeur, les FPS et l'adaptation au téléphone | **Fait** ([perf.md](./perf.md)) : les textures des voitures occupaient 1,2 Go de mémoire vidéo, ramenées à ≈ 240 Mo (plafond 1024 px) ; résolution sur téléphone relevée (plafond 1,5 au lieu de 1). Mise en page vérifiée sur iPhone émulé. FPS réels encore à relever sur un vrai appareil |
+| Mettre le site en ligne via GitHub | **Prêt** : publication par GitHub Pages à chaque push sur `main` (`.github/workflows/deploy.yml`). Pages est à activer une fois dans les réglages du dépôt |
 
 ## 2. Défauts connus
 
@@ -102,7 +103,7 @@ Toujours ni saturation ni clic. Fichiers avant/après (avant, une seconde de sil
 |---|---|---|
 | Moyenne | Voitures sombres au crépuscule ; dominante violette du ciel pendant la course | Réglage de `RaceSky` (exposition, couleur de l'environnement) |
 | Moyenne | Position réelle de la ligne d'arrivée à Spa non vérifiée : elle est placée au point de départ du tour du modèle | Vérifier sur une vue aérienne, puis ajuster `LAP` dans `src/scenes/race/lap.ts` |
-| Moyenne | Performances jamais mesurées sur un vrai processeur graphique : tous les rendus de contrôle passent par SwiftShader | Mesurer FPS et mémoire sur un ordinateur portable et un téléphone |
+| Moyenne | FPS jamais mesurés sur un vrai processeur graphique : tous les rendus de contrôle passent par SwiftShader (mémoire, triangles et appels de dessin, eux, sont mesurés : [perf.md](./perf.md)) | Relever les FPS sur un Mac et un téléphone |
 | Moyenne | Course non vérifiée sur téléphone en portrait ni avec `prefers-reduced-motion` | Passe dédiée (Playwright, appareils émulés) |
 | Basse | La Ferrari SF-26 a un empattement hors règlement 2026 (3,52 m) | Gardée pour les plans éloignés (voir [asset-inventory.md](./asset-inventory.md)) |
 | Basse | Seuils de l'Overtake Mode et plafond d'énergie : les sources divergent | Les légendes n’en citent aucun ; à vérifier dans le règlement technique FIA (section C, unité de puissance) |

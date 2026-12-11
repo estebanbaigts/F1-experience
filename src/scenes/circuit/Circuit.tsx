@@ -1,7 +1,8 @@
 import { useGLTF } from '@react-three/drei'
 import { useFrame } from '@react-three/fiber'
 import { Suspense, useMemo, useRef } from 'react'
-import { Mesh, MeshStandardMaterial, type Group, type Material, type Object3D } from 'three'
+import { Mesh, MeshStandardMaterial, type Group, type Material, type Object3D, type Texture } from 'three'
+import type { GLTFParser } from 'three-stdlib'
 import { LAP } from '../race/track'
 import { zoneInView, zoneUrl, zoneView, type ZoneId } from './zones'
 
@@ -34,22 +35,58 @@ function prepareMaterial(material: Material): void {
 
 const prepared = new WeakSet<Object3D>()
 
+/** The texture slots the circuit's materials use. */
+const SLOTS = ['map', 'normalMap', 'roughnessMap', 'metalnessMap', 'emissiveMap', 'aoMap', 'alphaMap'] as const
+/**
+ * One texture per image for the whole circuit. The ten zones share the same image files, but each
+ * glTF builds its own textures: without this, every zone sent its copies to the video memory again
+ * (≈ 360 MB more over a lap, docs/perf.md).
+ */
+const shared = new Map<string, Texture>()
+
+function shareTextures(material: Material, parser: GLTFParser): void {
+  if (!(material instanceof MeshStandardMaterial)) return
+  for (const slot of SLOTS) {
+    const texture = material[slot]
+    if (!texture) continue
+    const index = parser.associations.get(texture)?.textures
+    const def = index === undefined ? undefined : parser.json.textures?.[index]
+    // The circuit's images are WebP: their index sits in the extension rather than in `source`.
+    const source: number | undefined = def?.source ?? def?.extensions?.EXT_texture_webp?.source
+    const uri = source === undefined ? undefined : parser.json.images?.[source]?.uri
+    if (!def || !uri) continue
+    const key = `${uri}|${def.sampler ?? -1}|${texture.colorSpace}`
+    const kept = shared.get(key)
+    if (!kept) shared.set(key, texture)
+    else if (kept !== texture) {
+      material[slot] = kept
+      // The copy is never drawn: free its decoded image, unless a kept texture shows it too.
+      const image: unknown = texture.image
+      const inUse = [...shared.values()].some((t) => t.image === image)
+      if (!inUse && typeof ImageBitmap !== 'undefined' && image instanceof ImageBitmap) image.close()
+    }
+  }
+}
+
 /** One-time setup of a loaded zone (the glTF scene is cached and shared). */
-function prepareZone(scene: Object3D): Object3D {
+function prepareZone(scene: Object3D, parser: GLTFParser): Object3D {
   if (prepared.has(scene)) return scene
   scene.traverse((o) => {
     if (!(o instanceof Mesh)) return
     o.receiveShadow = true
     const materials: Material[] = Array.isArray(o.material) ? o.material : [o.material]
-    materials.forEach(prepareMaterial)
+    materials.forEach((m) => {
+      prepareMaterial(m)
+      shareTextures(m, parser)
+    })
   })
   prepared.add(scene)
   return scene
 }
 
 function Zone({ id }: { id: ZoneId }) {
-  const { scene } = useGLTF(zoneUrl(id))
-  const zone = useMemo(() => prepareZone(scene), [scene])
+  const { scene, parser } = useGLTF(zoneUrl(id))
+  const zone = useMemo(() => prepareZone(scene, parser), [scene, parser])
   const group = useRef<Group>(null)
   // Only the zones near the camera are drawn: the rest of the lap costs nothing but memory.
   useFrame(() => {

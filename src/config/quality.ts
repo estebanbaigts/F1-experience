@@ -16,7 +16,7 @@ export interface QualityProfile {
 export const QUALITY_PROFILES: Record<QualityTier, QualityProfile> = {
   high: { tier: 'high', maxDpr: 2, reflections: true, areaLights: true, bloom: true, filmGrain: true, antialias: true },
   medium: { tier: 'medium', maxDpr: 1.5, reflections: true, areaLights: true, bloom: true, filmGrain: false, antialias: true },
-  low: { tier: 'low', maxDpr: 1, reflections: false, areaLights: false, bloom: false, filmGrain: false, antialias: false },
+  low: { tier: 'low', maxDpr: 1.5, reflections: false, areaLights: false, bloom: false, filmGrain: false, antialias: false },
 }
 
 export interface DeviceHints {

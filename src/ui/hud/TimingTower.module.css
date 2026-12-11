@@ -14,8 +14,15 @@
 }
 
 .head {
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
   margin: 0;
   padding: 7px 8px 5px;
+  text-align: left;
+  text-transform: inherit;
+  letter-spacing: 0.16em;
+  cursor: default;
   font-size: 10px;
   letter-spacing: 0.16em;
   color: var(--mute);
@@ -81,7 +88,20 @@
   }
 }
 
+.more {
+  display: none;
+}
+
 @media (max-width: 640px) {
+  .head {
+    cursor: pointer;
+  }
+  .more {
+    display: inline;
+  }
+  .root:not([data-open='true']) li[data-extra='true'] {
+    display: none;
+  }
   .root {
     top: calc(var(--edge) + 120px);
     width: 104px;
