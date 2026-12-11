@@ -35,7 +35,6 @@
 
 | Priorité | Défaut | Piste |
 |---|---|---|
-| Haute | Le dernier plan de l'acte VII (à côté de la voiture gagnante, après la ligne) est presque noir dans les rendus de contrôle | Plus de lumière d'appoint sur la voiture, ou un plan de fin plus haut, face au ciel encore clair |
 | Moyenne | Voitures sombres au crépuscule ; dominante violette du ciel dans les actes de course | Réglage de `RaceSky` (exposition, couleur de l'environnement) |
 | Moyenne | Position réelle de la ligne d'arrivée à Spa non vérifiée : elle est placée au point de départ du tour du modèle | Vérifier sur une vue aérienne, puis ajuster `finish` dans `acts/act7.ts` |
 | Moyenne | Performances jamais mesurées sur un vrai processeur graphique : tous les rendus de contrôle passent par SwiftShader | Mesurer FPS et mémoire sur un ordinateur portable et un téléphone |
@@ -48,5 +47,6 @@
 ## 3. Fait récemment
 
 - Circuit découpé en sept zones chargées acte par acte, panneaux de sponsors repeints en panneaux neutres.
+- Dernier plan de l'acte VII : il était presque noir, car La Source n'était pas chargée alors que les voitures y roulent après la ligne. Corrigé.
 - Actes III à VII : simulateur de course déterministe, caméras façon retransmission, légendes sourcées.
 - Son synthétisé, coupé par défaut, bouton « Activer le son » et touche M.

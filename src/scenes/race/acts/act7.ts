@@ -42,7 +42,8 @@ const timeline = { duration: ACT7_SCENARIO.duration, lead: 0.06, tail: 0.12 }
 
 export const ACT7: RaceAct = {
   act: 6,
-  zones: ['bus-stop', 'spa-start'],
+  // Past the line the cars run on towards La Source: its zone is the backdrop of the last shot.
+  zones: ['bus-stop', 'spa-start', 'la-source'],
   scenario: ACT7_SCENARIO,
   timeline,
   lap: 44,
