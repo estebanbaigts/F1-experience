@@ -1,10 +1,12 @@
 import { createStore } from '../lib/store'
 import { createMixer, type Mixer } from './mixer'
+import { loadSamples } from './samples'
 import { createSoundscape, type SoundFrame, type Soundscape } from './soundscape'
 
 /**
- * The live sound: nothing is created, and nothing plays, until the visitor switches sound on.
- * Everything is synthesized in the browser (Web Audio); no audio file is downloaded.
+ * The live sound: nothing is created, downloaded or played until the visitor switches sound on.
+ * The engines are real recordings (two short loops fetched on that first switch); everything
+ * else is synthesized in the browser (Web Audio).
  */
 export const audioStore = createStore({
   /** The browser can play Web Audio. */
@@ -17,7 +19,8 @@ export const audioStore = createStore({
 const LEVEL = 0.75
 const FADE = 0.35
 
-let live: { ctx: AudioContext; mixer: Mixer; scape: Soundscape } | null = null
+/** The soundscape is null until the recordings have arrived. */
+let live: { ctx: AudioContext; mixer: Mixer; scape: Soundscape | null } | null = null
 let voices = 8
 
 /** How many cars can be heard at once: set from the quality tier. */
@@ -31,7 +34,16 @@ export function enableSound(): void {
   if (!live) {
     const ctx = new AudioContext({ latencyHint: 'interactive' })
     const mixer = createMixer(ctx)
-    live = { ctx, mixer, scape: createSoundscape(mixer, voices) }
+    const session = { ctx, mixer, scape: null as Soundscape | null }
+    live = session
+    loadSamples(ctx).then(
+      (samples) => {
+        session.scape = createSoundscape(mixer, voices, samples)
+      },
+      (error: unknown) => {
+        console.warn('Sound: the engine recordings could not be loaded', error)
+      },
+    )
   }
   const { ctx, mixer } = live
   void ctx.resume()
@@ -59,7 +71,7 @@ export function toggleSound(): void {
 
 /** Feeds the soundscape; does nothing while sound is off. */
 export function playSoundFrame(frame: SoundFrame): void {
-  if (!live || !audioStore.get().enabled || live.ctx.state !== 'running') return
+  if (!live?.scape || !audioStore.get().enabled || live.ctx.state !== 'running') return
   live.scape.update(frame)
 }
 

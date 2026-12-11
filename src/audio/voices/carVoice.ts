@@ -1,4 +1,5 @@
-import { airCutoff, cycleHz, engineHarmonics, firingHz, type Shift } from '../engineModel'
+import { airCutoff, type Shift } from '../engineModel'
+import { loopRate } from '../samples'
 import { glide, noiseSource, type Mixer } from '../mixer'
 import type { Random } from '../random'
 
@@ -32,93 +33,43 @@ export interface CarVoice {
   disconnect(): void
 }
 
-/** Shared by every engine: built once per context. */
-const waves = new WeakMap<BaseAudioContext, PeriodicWave>()
-function engineWave(ctx: BaseAudioContext): PeriodicWave {
-  let wave = waves.get(ctx)
-  if (!wave) {
-    const { real, imag } = engineHarmonics(54, 3)
-    wave = ctx.createPeriodicWave(real, imag)
-    waves.set(ctx, wave)
-  }
-  return wave
-}
-
-/** Soft clipping: the engine note gets its grain from being driven into it. */
-const curves = new WeakMap<BaseAudioContext, Float32Array<ArrayBuffer>>()
-function saturation(ctx: BaseAudioContext): Float32Array<ArrayBuffer> {
-  let curve = curves.get(ctx)
-  if (!curve) {
-    curve = new Float32Array(1024)
-    for (let i = 0; i < curve.length; i++) {
-      const x = (i / (curve.length - 1)) * 2 - 1
-      curve[i] = Math.tanh(2.2 * x) / Math.tanh(2.2)
-    }
-    curves.set(ctx, curve)
-  }
-  return curve
-}
-
 /**
- * One car: the engine (harmonic tone, combustion grit, turbo, electric motor, overrun pops),
- * the tyres (rolling roar, squeal, kerbs), and its place in the stereo field.
+ * One car: the engine (a real recording, played at the speed of the revs, with the turbo, the
+ * electric motor and overrun pops on top), the tyres (rolling roar, squeal, kerbs), and its place
+ * in the stereo field.
  */
-export function createCarVoice(mixer: Mixer, bus: AudioNode, send: AudioNode, random: Random): CarVoice {
+export function createCarVoice(
+  mixer: Mixer,
+  bus: AudioNode,
+  send: AudioNode,
+  random: Random,
+  engine: { buffer: AudioBuffer; rpm: number },
+): CarVoice {
   const { ctx } = mixer
   const now = ctx.currentTime
 
-  // Engine tone: the harmonics of one engine cycle.
-  const tone = ctx.createOscillator()
-  tone.setPeriodicWave(engineWave(ctx))
-  tone.frequency.value = 40
-  const toneLevel = ctx.createGain()
-  toneLevel.gain.value = 0.55
-
-  // Combustion grit: band of noise pulsing at the firing frequency.
-  const gritNoise = noiseSource(mixer, 'white', random())
-  const gritBand = ctx.createBiquadFilter()
-  gritBand.type = 'bandpass'
-  gritBand.Q.value = 0.9
-  const gritPulse = ctx.createGain()
-  gritPulse.gain.value = 0.5
-  const pulse = ctx.createOscillator()
-  pulse.frequency.value = 40
-  const pulseDepth = ctx.createGain()
-  pulseDepth.gain.value = 0.5
-  pulse.connect(pulseDepth).connect(gritPulse.gain)
-  const gritLevel = ctx.createGain()
-  gritLevel.gain.value = 0.2
-  gritNoise.connect(gritBand).connect(gritPulse).connect(gritLevel)
-
-  // Drive, saturation, exhaust resonance, then the brightness the throttle opens.
-  const drive = ctx.createGain()
-  drive.gain.value = 1
-  const shaper = ctx.createWaveShaper()
-  shaper.curve = saturation(ctx)
-  shaper.oversample = '2x'
-  const body = ctx.createBiquadFilter()
-  body.type = 'peaking'
-  body.frequency.value = 1500
-  body.Q.value = 0.8
-  body.gain.value = 4
+  // The engine: a loop cut from a recording of a V6 turbo hybrid, started at a random point so
+  // that two cars on the same loop never play in step.
+  const recording = ctx.createBufferSource()
+  recording.buffer = engine.buffer
+  recording.loop = true
+  recording.playbackRate.value = 0.5
+  // Throttle opens the sound up: lifted, the exhaust goes dull and quieter.
   const bright = ctx.createBiquadFilter()
   bright.type = 'lowpass'
-  bright.Q.value = 0.7
+  bright.Q.value = 0.6
   bright.frequency.value = 3000
-  // Below the engine's cycle there is only mud: cut it.
-  const clean = ctx.createBiquadFilter()
-  clean.type = 'highpass'
-  clean.frequency.value = 70
-  clean.Q.value = 0.7
+  const rasp = ctx.createBiquadFilter()
+  rasp.type = 'peaking'
+  rasp.frequency.value = 2400
+  rasp.Q.value = 0.9
+  rasp.gain.value = 0
   const engineLevel = ctx.createGain()
   engineLevel.gain.value = 0
   // Separate from the level so that gear-change dips never fight the per-frame glides.
   const shiftDip = ctx.createGain()
   shiftDip.gain.value = 1
-  toneLevel.connect(drive)
-  gritLevel.connect(drive)
-  tone.connect(toneLevel)
-  drive.connect(shaper).connect(body).connect(bright).connect(clean).connect(engineLevel).connect(shiftDip)
+  recording.connect(bright).connect(rasp).connect(engineLevel).connect(shiftDip)
 
   // Turbo whistle and the electric motor's whine.
   const turbo = ctx.createOscillator()
@@ -190,9 +141,10 @@ export function createCarVoice(mixer: Mixer, bus: AudioNode, send: AudioNode, ra
   sendLevel.gain.value = 0.18
   panner.connect(sendLevel).connect(send)
 
-  const oscillators = [tone, pulse, turbo, whine, kerbRate]
+  const oscillators = [turbo, whine, kerbRate]
   for (const o of oscillators) o.start(now)
-  const sources = [gritNoise, popNoise, roadNoise, squealNoise, kerbNoise]
+  recording.start(now, random() * engine.buffer.duration)
+  const sources = [recording, popNoise, roadNoise, squealNoise, kerbNoise]
 
   let boost = 0
   let nextPop = 0
@@ -206,19 +158,13 @@ export function createCarVoice(mixer: Mixer, bus: AudioNode, send: AudioNode, ra
   return {
     update(s, time) {
       const pitch = s.doppler
-      const cycle = cycleHz(s.rpm) * pitch
-      const firing = firingHz(s.rpm) * pitch
-      glide(tone.frequency, cycle, time, 0.012)
-      glide(pulse.frequency, firing, time, 0.012)
-      glide(gritBand.frequency, Math.min(firing * 2.2, 9000), time, 0.02)
+      glide(recording.playbackRate, loopRate(Math.max(s.rpm, 1000), engine.rpm, pitch), time, 0.012)
 
-      // On throttle the engine is driven harder, louder and brighter; lifted, it goes dull.
+      // On throttle the engine is open and loud; lifted, it goes dull.
       const t = s.throttle
-      glide(drive.gain, 0.9 + 1.6 * t, time, 0.04)
-      glide(gritLevel.gain, 0.12 + 0.22 * t, time, 0.04)
-      glide(bright.frequency, 1700 + 5200 * t + s.rpm * 0.15, time, 0.05)
-      glide(body.frequency, 900 + s.rpm * 0.08, time, 0.05)
-      glide(engineLevel.gain, (0.35 + 0.65 * t) * Math.min(s.rpm / 6000, 1), time, 0.04)
+      glide(bright.frequency, 1500 + 14000 * t * t + s.rpm * 0.1, time, 0.05)
+      glide(rasp.gain, 4 * t, time, 0.05)
+      glide(engineLevel.gain, (0.4 + 0.6 * t) * Math.min(Math.max(s.rpm / 8000, 0.45), 1), time, 0.04)
 
       // Turbo spools with throttle and revs; the motor whines with road speed, more when harvesting.
       boost += ((t * Math.min(s.rpm / 11000, 1)) - boost) * 0.06

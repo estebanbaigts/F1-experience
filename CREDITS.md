@@ -45,4 +45,5 @@ Mention requise par la licence :
 |---|---|---|
 | APEX-26 (voiture procédurale de repli) | Projet | Propriété du projet |
 | Archivo, JetBrains Mono | Fontsource | SIL OFL 1.1 |
-| Son (box, moteurs, pneus, foule, feux de départ) | Synthèse Web Audio du projet (`src/audio/`), sans aucun enregistrement | Propriété du projet |
+| Son des moteurs : boucles `public/assets/audio/v6-monza-a.wav` et `v6-monza-b.wav` | [« Monza track side.wav »](https://freesound.org/people/wandererscapes/sounds/410894/), par wandererscapes (Freesound), Grand Prix d'Italie 2014 | CC0 1.0 (domaine public) ; découpé, filtré, niveau égalisé et bouclé par le projet |
+| Son (box, turbo, moteur électrique, pneus, foule, feux de départ) | Synthèse Web Audio du projet (`src/audio/`) | Propriété du projet |

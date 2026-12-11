@@ -45,6 +45,7 @@ Les pilotes indiqués sont ceux du début de saison. Les éventuels changements 
 ### 3.4 Son
 - Aucun enregistrement embarqué officiel n'est utilisable librement.
 - Solution proposée : **un moteur sonore synthétisé en Web Audio** (harmoniques pilotées par le régime + bruit filtré + couches d'ambiance). Aucune contrainte de licence, une réactivité parfaite au scroll, et un vrai argument technique pour le portfolio. Les ambiances de foule pourront venir de bibliothèques CC0 (Freesound), avec une licence vérifiée fichier par fichier.
+- **Révision du 11 décembre 2026 :** le moteur synthétisé ne ressemblait pas à une F1 actuelle. Il est remplacé par de vrais enregistrements de bord de piste, sous licence libre (voir §12).
 
 ## 4. Conclusion sur les voitures : ce qui est possible honnêtement
 
@@ -144,13 +145,25 @@ La course est imaginaire : les positions, les dépassements et l'écart à l'arr
 
 ## 12. Son : choix de conception
 
-Aucun enregistrement n'est utilisé (voir §3.4). Tout est synthétisé en Web Audio (`src/audio/`), et rien n'est créé avant que le visiteur active le son.
+Les moteurs sont de **vrais enregistrements** ; tout le reste est synthétisé en Web Audio (`src/audio/`). Rien n'est créé ni téléchargé avant que le visiteur active le son.
+
+**Enregistrements de F1 sous licence libre (recherche du 11 décembre 2026).** Recherche sur Freesound. Il n'existe aucun enregistrement libre d'une F1 2026 : les seuls sons publiés de ces moteurs sont des teasers d'écuries, sous droits. Les moteurs 2026 restent des V6 1,6 L turbo, sans MGU-H. Selon les motoristes, le son change peu : un peu plus fort, plus de variations entre accélération et lever de pied ([Autosport](https://www.autosport.com/f1/news/why-fans-experience-of-f1-noise-is-unlikely-to-change-much-with-2026-rules/10644915/), [The Race – premier son Honda 2026](https://www.the-race.com/formula-1/first-f1-2026-engine-sound-reveal-honda/), [Motorsport.com – Audi](https://www.motorsport.com/f1/news/audi-hails-more-aggressive-engine-sound-for-f1-in-2026/10791433/)). Le plus proche disponible : des V6 turbo hybrides de 2014 à 2018.
+
+| Enregistrement | Lieu, année | Licence | Usage |
+|---|---|---|---|
+| [Monza track side](https://freesound.org/people/wandererscapes/sounds/410894/) (wandererscapes) | Monza, Grand Prix d'Italie 2014 | CC0 | **Utilisé** : deux passages à régime stable, découpés en boucles sans couture (`public/assets/audio/`) |
+| [MONTREAL GP PRACTICE](https://freesound.org/people/gnc1000/sounds/434048/) (gnc1000) | Montréal, essais libres 1, 2018 | CC-BY 4.0 | Repéré : une vingtaine de passages isolés, pour des passages enregistrés devant les caméras fixes |
+| [Formula F1 Racing](https://freesound.org/people/monkeyman535/sounds/400130/) (monkeyman535) | Montréal, 2017 | CC-BY 4.0 | Repéré |
+| Enregistrements de 2006 à 2013 (Suzuka, Melbourne, Interlagos, Shanghai) | — | CC0 ou CC-BY | **Écartés** : moteurs V8 ou V10, un autre son |
+| « live formula 1 racing » (Geoff-Bremner-Audio, 2024) | — | CC-BY-NC | **Écarté** : usage non commercial seulement |
+
+Les fichiers viennent des extraits « HQ » publics des fiches Freesound (MP3 à environ 180 kbit/s). Les fichiers d'origine, accessibles avec un compte, donneraient une meilleure qualité.
 
 | Élément | Construction | Base factuelle ou choix |
 |---|---|---|
-| Moteur | Harmoniques d'un cycle moteur (un tous les deux tours de vilebrequin), dominées par l'ordre d'allumage d'un V6 (six allumages par cycle), plus du bruit de combustion pulsé à la fréquence d'allumage, une saturation douce et un filtre qui s'ouvre avec l'accélérateur | V6 turbo (§9). Équilibre des harmoniques : choix, vérifié sur spectrogrammes, **pas encore validé à l'écoute** |
+| Moteur | Boucle enregistrée, lue plus vite ou plus lentement selon le régime (vitesse de lecture = régime ÷ régime supposé de la boucle × Doppler) ; deux boucles réparties entre les voitures, démarrées à des points différents. Accélérateur relâché : son plus sourd, plus bas, pétarades | Enregistrement réel d'un V6 turbo hybride (Monza 2014). Régime de la boucle supposé à 11 800 tr/min : **choix**, faute de télémétrie |
 | Régime et rapports | Huit rapports ; passage du rapport supérieur à 11 800 tr/min ; rétrogradage dès que le rapport inférieur passe sous la zone de changement ; 10 400 tr/min tenus sur la grille feux allumés | Huit rapports avant ([F1 Chronicle – boîte 2026](https://f1chronicle.com/f1-gearbox-rules-2026), à confirmer dans l'article C9 du [règlement technique FIA](https://api.fia.com/system/files/documents/fia_2026_f1_regulations_-_section_c_technical_-_iss_17_-_2026-04-28.pdf)). Régimes et vitesses par rapport : hypothèses |
-| Turbo et MGU-K | Sifflement qui suit la pression supposée ; sifflement électrique proportionnel à la vitesse, plus fort pendant la recharge | Choix |
+| Turbo et MGU-K | Sifflement synthétisé qui suit la pression supposée, discret, ajouté à l'enregistrement ; sifflement électrique proportionnel à la vitesse, plus fort pendant la recharge | Choix |
 | Pneus, vibreurs | Roulement (bruit grave qui croît avec la vitesse), crissement au-delà de ≈ 3,8 g latéraux, grondement haché sur les vibreurs | Choix |
 | Distance | Niveau inverse à la distance, aigus atténués par l'air, effet Doppler, échappement plus fort vu de l'arrière | Physique simplifiée |
 | Feux de départ | Claquement de relais et bip court à chaque feu, rien à l'extinction | **Convention** des habillages TV et des jeux : le portique réel est silencieux |

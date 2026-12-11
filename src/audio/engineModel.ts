@@ -1,11 +1,10 @@
-import { createRandom } from './random'
-
 /**
- * How a 2026 power unit sounds, as numbers: engine speed through the gears, the harmonics of a
- * four-stroke V6, and what distance does to them. Pure functions, tested without a browser.
+ * How a 2026 power unit behaves, as numbers: engine speed through the gears, and what distance
+ * does to the sound. Pure functions, tested without a browser. The sound itself is a recording
+ * (samples.ts).
  *
- * Sound design choices, not measurements: the shift points, the gear speeds and the harmonic
- * balance aim at a believable turbo V6, checked on spectrograms (docs/01-research.md).
+ * Sound design choices, not measurements: the shift points and the gear speeds aim at a
+ * believable turbo V6 (docs/01-research.md).
  */
 export const ENGINE = {
   /** Idle on the grid, before the start procedure. */
@@ -51,34 +50,6 @@ export function stepGearbox(box: Gearbox, v: number, minRpm: number): Shift {
   const geared = revsIn(box.gear, kmh)
   box.rpm = box.gear === 0 ? Math.max(geared, minRpm) : geared
   return shift
-}
-
-/** Engine cycle frequency (one cycle every two turns of the crank), Hz. */
-export const cycleHz = (rpm: number): number => rpm / 120
-
-/** A V6 fires six times per cycle: the main pitch of the engine, Hz. */
-export const firingHz = (rpm: number): number => rpm / 20
-
-/**
- * Harmonic amplitudes of one engine cycle, for a PeriodicWave. Multiples of the firing order
- * (every 6th) carry the note; half orders (every 3rd) and a few irregular ones give the rasp.
- */
-export function engineHarmonics(count: number, seed: number): { real: Float32Array; imag: Float32Array } {
-  const random = createRandom(seed)
-  const real = new Float32Array(count + 1)
-  const imag = new Float32Array(count + 1)
-  for (let n = 1; n <= count; n++) {
-    let amplitude: number
-    if (n % 6 === 0) amplitude = 1 / Math.pow(n / 6, 0.75)
-    else if (n % 3 === 0) amplitude = 0.32 / Math.pow(n / 3, 0.8)
-    else if (n <= 2) amplitude = 0.1
-    else amplitude = 0.05 + 0.07 * random()
-    // Random phases: the same spectrum without a needle-sharp waveform.
-    const phase = random() * Math.PI * 2
-    real[n] = amplitude * Math.cos(phase)
-    imag[n] = amplitude * Math.sin(phase)
-  }
-  return { real, imag }
 }
 
 /** Level of a source `distance` metres away, relative to `reference` metres (inverse distance). */

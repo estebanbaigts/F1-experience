@@ -5,7 +5,6 @@ import {
   distanceGain,
   doppler,
   ENGINE,
-  engineHarmonics,
   exhaustGain,
   GEAR_TOP,
   gridRevs,
@@ -15,6 +14,7 @@ import {
   throttleOf,
 } from './engineModel'
 import { createRandom } from './random'
+import { ENGINE_LOOPS, loopRate } from './samples'
 
 describe('random', () => {
   it('repeats with the same seed and stays in [0, 1)', () => {
@@ -109,17 +109,6 @@ describe('gearbox', () => {
   })
 })
 
-describe('engine harmonics', () => {
-  it('the firing order carries the note', () => {
-    const { real, imag } = engineHarmonics(48, 3)
-    const amp = (n: number) => Math.hypot(real[n]!, imag[n]!)
-    expect(real[0]).toBe(0)
-    expect(amp(6)).toBeCloseTo(1, 5)
-    for (const n of [1, 2, 4, 5, 7, 8, 9, 10, 11]) expect(amp(n)).toBeLessThan(amp(6) / 2)
-    expect(amp(12)).toBeGreaterThan(amp(13))
-  })
-})
-
 describe('listening', () => {
   it('level falls with distance, highs fall faster', () => {
     expect(distanceGain(2, 7)).toBe(1)
@@ -144,5 +133,18 @@ describe('listening', () => {
     expect(throttleOf(5, false)).toBe(1)
     expect(throttleOf(0, true)).toBe(0.4)
     expect(throttleOf(-30, true)).toBe(0)
+  })
+})
+
+describe('engine recordings', () => {
+  it('every loop is a file of the site', () => {
+    const files = Object.keys(import.meta.glob('/public/assets/audio/*.wav')).map((f) => f.replace('/public', ''))
+    for (const loop of ENGINE_LOOPS) expect(files).toContain(loop.url)
+  })
+
+  it('plays a loop at its own speed at its own revs, slower below, and shifts with Doppler', () => {
+    expect(loopRate(11800, 11800, 1)).toBe(1)
+    expect(loopRate(5900, 11800, 1)).toBeCloseTo(0.5, 6)
+    expect(loopRate(11800, 11800, 0.9)).toBeCloseTo(0.9, 6)
   })
 })

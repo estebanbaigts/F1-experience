@@ -1,6 +1,7 @@
 import { distanceGain, doppler, exhaustGain, newGearbox, stepGearbox, throttleOf, type Gearbox, type Shift } from './engineModel'
 import { glide, sleeper, type Mixer } from './mixer'
 import { createRandom } from './random'
+import type { Samples } from './samples'
 import { createCarVoice, type CarSound } from './voices/carVoice'
 import { createGarage, type Garage } from './voices/garage'
 import { lightsOut, startLight } from './voices/oneShots'
@@ -80,19 +81,23 @@ const newCarState = (): CarState => ({ box: newGearbox(), shift: null, fresh: tr
 
 /**
  * The film's sound: picks the voices each stage needs and feeds them from the scene, frame by
- * frame. `voices` is how many cars can be heard at once (fewer on modest devices).
+ * frame. `voices` is how many cars can be heard at once (fewer on modest devices); `samples` are
+ * the recordings the engines are made of.
  */
-export function createSoundscape(mixer: Mixer, voices: number): Soundscape {
+export function createSoundscape(mixer: Mixer, voices: number, samples: Samples): Soundscape {
   const { ctx } = mixer
   const random = createRandom(2026)
-  const garage: Garage = createGarage(mixer, random)
+  const garage: Garage = createGarage(mixer, random, samples.engines[0]!)
   const outdoorBus = ctx.createGain()
   outdoorBus.gain.value = 0
   outdoorBus.connect(mixer.master)
   const outdoor: Outdoor = createOutdoor(mixer, outdoorBus, random)
 
   // One pool of car voices, given to the loudest cars of whatever stage is on.
-  const pool = Array.from({ length: voices }, () => createCarVoice(mixer, mixer.cars, mixer.trackSend, random))
+  const loops = samples.engines
+  const pool = Array.from({ length: voices }, (_, v) =>
+    createCarVoice(mixer, mixer.cars, mixer.trackSend, random, loops[v % loops.length]!),
+  )
   const owner = new Array<number>(voices).fill(-1)
 
   // Parts of the graph go to sleep once they have been silent for a while.

@@ -19,7 +19,7 @@ En développement, `?cam=px,py,pz,tx,ty,tz[,fov]` fixe la caméra sur un point d
 
 Validation complète : `npm run check` (typecheck, lint, tests, build).
 
-**Son** : coupé à l'arrivée. Le bouton « Activer le son » en haut de l'écran (ou la touche M) l'active et le coupe. Tout est synthétisé dans le navigateur, sans fichier audio : ambiance du box (pistolets pneumatiques, compresseur, radio, voix de l'équipe, voiture sur le limiteur dans la pit lane), moteurs, boîte de vitesses, pneus, vibreurs, vent, foule et feux de départ. Quand le scroll s'arrête, l'image se fige et le son s'étouffe.
+**Son** : coupé à l'arrivée. Le bouton « Activer le son » en haut de l'écran (ou la touche M) l'active et le coupe. Les moteurs sont de vrais enregistrements d'une F1 V6 turbo hybride (Monza 2014, domaine public), lus à la vitesse du régime de chaque voiture ; le reste est synthétisé dans le navigateur : ambiance du box (pistolets pneumatiques, compresseur, radio, voix de l'équipe, voiture sur le limiteur dans la pit lane), turbo, moteur électrique, pneus, vibreurs, vent, foule et feux de départ. Quand le scroll s'arrête, l'image se fige et le son s'étouffe.
 
 ## État
 

@@ -24,7 +24,7 @@ const PIT_LANE = 16
 const PIT_SPEED = 80 / 3.6
 const PASS_LENGTH = 110
 
-export function createGarage(mixer: Mixer, random: Random): Garage {
+export function createGarage(mixer: Mixer, random: Random, engine: { buffer: AudioBuffer; rpm: number }): Garage {
   const { ctx } = mixer
   const bus = mixer.garage
   const send = mixer.garageSend
@@ -73,7 +73,7 @@ export function createGarage(mixer: Mixer, random: Random): Garage {
   ]
 
   // A car rolling past on the limiter, heard through the garage's open front.
-  const passer = createCarVoice(mixer, bus, send, random)
+  const passer = createCarVoice(mixer, bus, send, random, engine)
   const box = newGearbox()
   const sound: CarSound = {
     rpm: ENGINE.idle,
