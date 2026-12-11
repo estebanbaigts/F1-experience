@@ -41,7 +41,11 @@ export function SoundToggle() {
       aria-keyshortcuts="M"
       title="Raccourci : M"
     >
-      <span className={styles.bars} aria-hidden="true">
+      <svg className={styles.speaker} viewBox="0 0 12 12" aria-hidden="true">
+        <path d="M1 4.2h2.4L6.6 1.5v9L3.4 7.8H1z" fill="currentColor" />
+        {!enabled && <path d="M8.2 4.2l3 3.6m0-3.6l-3 3.6" stroke="currentColor" strokeWidth="1.1" fill="none" />}
+      </svg>
+      <span className={styles.bars} aria-hidden="true" data-on={enabled}>
         <span />
         <span />
         <span />

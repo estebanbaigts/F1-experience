@@ -12,6 +12,7 @@
   font-size: 9px;
   letter-spacing: 0.18em;
   text-transform: uppercase;
+  white-space: nowrap;
   cursor: pointer;
   pointer-events: auto;
   transition:
@@ -34,7 +35,17 @@
   color: var(--white);
 }
 
-/* Four level bars: flat when off, moving when the sound plays. */
+.speaker {
+  width: 12px;
+  height: 12px;
+  flex: none;
+}
+
+/* Four level bars, moving while the sound plays; hidden when it is off. */
+.bars[data-on='false'] {
+  display: none;
+}
+
 .bars {
   display: flex;
   align-items: flex-end;
@@ -78,8 +89,8 @@
   }
 }
 
-@media (max-width: 860px) {
-  /* Out of sight on small screens, still the button's name. */
+@media (max-width: 1180px) {
+  /* Out of sight when the top bar is short of room, still the button's name. */
   .label {
     position: absolute;
     width: 1px;
