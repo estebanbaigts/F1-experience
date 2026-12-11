@@ -41,4 +41,6 @@ Phase 5 — Actes III à VII : la course, sur sept zones du vrai tracé.
 
 Les voitures sont animées par un simulateur déterministe : puissance 2026, aspiration, freinage, voitures qui ne se touchent pas. Le scroll pilote le temps de la course, et la caméra enchaîne des plans façon retransmission. La course est imaginaire ; les faits techniques des légendes sont sourcés dans [docs/01-research.md](docs/01-research.md).
 
+Suivi (demandes en cours, défauts connus) : [docs/suivi.md](docs/suivi.md)
+
 Crédits et licences des assets : [CREDITS.md](CREDITS.md)
