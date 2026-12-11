@@ -50,10 +50,25 @@
 | Répétition des boucles | Pas de motif régulier décelable dans l'enveloppe (corrélation ≤ 0,10) |
 | Équilibre | 70 à 80 % de l'énergie des courses entre 250 et 1 000 Hz (la fréquence d'allumage d'un V6 à 10 000–12 000 tr/min est de 500 à 600 Hz) ; **presque rien au-dessus de 4 kHz** (0,7 à 2,5 %) et rien au-dessus de 12 kHz. Cela vient des boucles elles-mêmes, pas du site |
 
+**Écoute du porteur du projet :** moteurs « trop étouffés, il faudrait que ce soit un peu plus aigu ». Deux causes, deux corrections :
+
+- **Hauteur.** Les boucles étaient calées sur un régime choisi au jugé (11 800 tr/min pour une raie principale à 433 Hz) : à 11 800 tr/min, le moteur jouait 433 Hz au lieu de 590 Hz, soit 5,4 demi-tons trop bas, et chaque boucle était ralentie, ce qui assombrit aussi le timbre. Un V6 quatre temps allume trois fois par tour : la raie principale vaut régime × 3 ÷ 60. Chaque boucle est maintenant calée sur le régime que sa raie représente (`loopRpm` dans `src/audio/samples.ts`) : 600 Hz à 12 000 tr/min.
+- **Timbre.** L'enregistrement a été fait au bord de la piste, à distance : l'air a pris les aigus. Un « exciter » (`EXCITER` dans `src/audio/voices/carVoice.ts`) sature la partie haute du son du moteur et en réinjecte les harmoniques au-dessus de 2 kHz, en proportion de l'accélérateur : elles suivent la note, et disparaissent quand le pilote lève le pied.
+
+| Scène (rendu hors ligne) | 1–4 kHz avant → après | 4–12 kHz avant → après | Volume perçu avant → après | Crête après |
+|---|---|---|---|---|
+| Acte IV, réalisation | 14,3 → 34,8 % | 0,8 → 1,8 % | −14,9 → −13,6 LUFS | −1,7 dBTP |
+| Acte IV, embarquée | 12,8 → 32,7 % | 2,4 → 4,6 % | −11,9 → −10,7 LUFS | −2,0 dBTP |
+| Acte IV, poursuite | 13,1 → 32,6 % | 2,5 → 4,7 % | −11,5 → −10,4 LUFS | −1,8 dBTP |
+| Passage devant une caméra fixe | 19,4 → 41,9 % | 2,0 → 4,2 % | −25,2 → −22,8 LUFS | −5,9 dBTP |
+| Grille et départ | 14,8 → 42,7 % | 2,2 → 4,3 % | −12,8 → −11,7 LUFS | −1,4 dBTP |
+
+Toujours ni saturation ni clic. Fichiers avant/après (avant, une seconde de silence, après) envoyés au porteur du projet.
+
 **Reste :**
 
-- Validation **à l'écoute** par le porteur du projet, avec ces questions : le moteur sonne-t-il comme une F1 ou comme un enregistrement lointain et étouffé (aigus) ? Le passage du box (calme) à la grille (+6 LU) est-il trop brusque ? Les caméras embarquée et poursuite, 3 LU plus fortes que la réalisation, doivent-elles être ramenées au même niveau ? La foule synthétique sonne-t-elle comme un souffle ?
-- Si les aigus manquent : refaire les boucles depuis l'enregistrement d'origine en filtrant moins, ou ajouter une couche d'harmoniques aiguës au moteur.
+- Nouvelle écoute par le porteur du projet. Si c'est encore trop sourd : monter `EXCITER.level` (0,25) ; si c'est trop criard : le baisser, ou remonter `EXCITER.keep` (2 kHz).
+- Questions encore ouvertes : le passage du box (calme) à la grille (+6 LU) est-il trop brusque ? Les caméras embarquée et poursuite, 3 LU plus fortes que la réalisation, doivent-elles être ramenées au même niveau ? La foule synthétique sonne-t-elle comme un souffle ?
 - Mesure du coût processeur sur téléphone : quatre voitures audibles à la fois en qualité basse.
 - Option : une ambiance de foule enregistrée, depuis Freesound et en CC0 seulement, si la foule synthétique sonne trop comme un souffle.
 

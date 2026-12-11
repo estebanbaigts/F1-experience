@@ -5,18 +5,24 @@
  */
 export interface EngineLoop {
   readonly url: string
-  /** Engine speed the loop is taken to have been recorded at, rpm. */
-  readonly rpm: number
+  /** Frequency of the loop's main line, Hz, measured on the recording. */
+  readonly line: number
 }
+
+/** A four-stroke V6 fires three times per revolution: its main line, in Hz, is rpm × 3 ÷ 60. */
+const FIRINGS_PER_REV = 3
+
+/** Engine speed at which a loop plays at its recorded pitch: the revs its main line stands for. */
+export const loopRpm = (line: number): number => (line * 60) / FIRINGS_PER_REV
 
 /**
  * Two cars recorded trackside at Monza in 2014 (Freesound #410894, CC0). The main line of the
- * first is at 433 Hz, of the second at 441 Hz: the second is set 1.8 % higher so that both
- * play the same note at the same revs.
+ * first is at 433 Hz, of the second at 441 Hz: both stand for the same firing frequency, so
+ * that the two play the same note at the same revs (600 Hz at 12,000 rpm).
  */
 export const ENGINE_LOOPS: readonly EngineLoop[] = [
-  { url: '/assets/audio/v6-monza-a.wav', rpm: 11800 },
-  { url: '/assets/audio/v6-monza-b.wav', rpm: 12020 },
+  { url: '/assets/audio/v6-monza-a.wav', line: 433 },
+  { url: '/assets/audio/v6-monza-b.wav', line: 441 },
 ]
 
 export interface Samples {
@@ -26,11 +32,11 @@ export interface Samples {
 /** Downloads and decodes the recordings; resolves once every one of them is ready. */
 export async function loadSamples(ctx: BaseAudioContext): Promise<Samples> {
   const engines = await Promise.all(
-    ENGINE_LOOPS.map(async ({ url, rpm }) => {
+    ENGINE_LOOPS.map(async ({ url, line }) => {
       const response = await fetch(url)
       if (!response.ok) throw new Error(`${url}: ${response.status}`)
       const buffer = await ctx.decodeAudioData(await response.arrayBuffer())
-      return { buffer, rpm }
+      return { buffer, rpm: loopRpm(line) }
     }),
   )
   return { engines }

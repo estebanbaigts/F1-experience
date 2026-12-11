@@ -34,6 +34,20 @@ export interface CarVoice {
 }
 
 /**
+ * The exciter: the band above `from` Hz is saturated, and what the saturation adds above `keep` Hz
+ * is mixed in at `level` at full throttle. Tuned on the two loops for about four times more energy
+ * between 2 and 4 kHz (docs/suivi.md).
+ */
+const EXCITER = { from: 400, keep: 2000, drive: 8, level: 0.25 } as const
+
+/** A tanh curve: the harder the drive, the squarer the wave and the richer its harmonics. */
+function saturation(drive: number): Float32Array<ArrayBuffer> {
+  const curve = new Float32Array(1024)
+  for (let i = 0; i < curve.length; i++) curve[i] = Math.tanh(drive * ((i / (curve.length - 1)) * 2 - 1))
+  return curve
+}
+
+/**
  * One car: the engine (a real recording, played at the speed of the revs, with the turbo, the
  * electric motor and overrun pops on top), the tyres (rolling roar, squeal, kerbs), and its place
  * in the stereo field.
@@ -70,6 +84,22 @@ export function createCarVoice(
   const shiftDip = ctx.createGain()
   shiftDip.gain.value = 1
   recording.connect(bright).connect(rasp).connect(engineLevel).connect(shiftDip)
+
+  // The recording was made trackside, at a distance: the air took most of its highs. An exciter
+  // rebuilds them from the engine's own sound: its upper part, saturated, gives harmonics that
+  // follow the note, mixed back in as the throttle opens (and dulled with the rest when lifted).
+  const exciterBand = ctx.createBiquadFilter()
+  exciterBand.type = 'highpass'
+  exciterBand.frequency.value = EXCITER.from
+  const exciterShape = ctx.createWaveShaper()
+  exciterShape.curve = saturation(EXCITER.drive)
+  exciterShape.oversample = '2x'
+  const exciterAir = ctx.createBiquadFilter()
+  exciterAir.type = 'highpass'
+  exciterAir.frequency.value = EXCITER.keep
+  const exciterLevel = ctx.createGain()
+  exciterLevel.gain.value = 0
+  recording.connect(exciterBand).connect(exciterShape).connect(exciterAir).connect(exciterLevel).connect(bright)
 
   // Turbo whistle and the electric motor's whine.
   const turbo = ctx.createOscillator()
@@ -164,6 +194,7 @@ export function createCarVoice(
       const t = s.throttle
       glide(bright.frequency, 1500 + 14000 * t * t + s.rpm * 0.1, time, 0.05)
       glide(rasp.gain, 4 * t, time, 0.05)
+      glide(exciterLevel.gain, EXCITER.level * t, time, 0.05)
       glide(engineLevel.gain, (0.4 + 0.6 * t) * Math.min(Math.max(s.rpm / 8000, 0.45), 1), time, 0.04)
 
       // Turbo spools with throttle and revs; the motor whines with road speed, more when harvesting.

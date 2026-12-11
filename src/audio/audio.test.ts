@@ -14,7 +14,7 @@ import {
   throttleOf,
 } from './engineModel'
 import { createRandom } from './random'
-import { ENGINE_LOOPS, loopRate } from './samples'
+import { ENGINE_LOOPS, loopRate, loopRpm } from './samples'
 
 describe('random', () => {
   it('repeats with the same seed and stays in [0, 1)', () => {
@@ -146,5 +146,12 @@ describe('engine recordings', () => {
     expect(loopRate(11800, 11800, 1)).toBe(1)
     expect(loopRate(5900, 11800, 1)).toBeCloseTo(0.5, 6)
     expect(loopRate(11800, 11800, 0.9)).toBeCloseTo(0.9, 6)
+  })
+
+  it('plays the firing frequency of the revs: three firings per turn of a V6', () => {
+    for (const { line } of ENGINE_LOOPS) {
+      expect(line * loopRate(12000, loopRpm(line), 1)).toBeCloseTo(600, 6)
+      expect(line * loopRate(9000, loopRpm(line), 1)).toBeCloseTo(450, 6)
+    }
   })
 })
