@@ -37,7 +37,7 @@ Mention requise par la licence :
 
 **Données du tour :** la ligne médiane, la largeur jusqu'aux lignes blanches, les hauteurs (dévers compris) et la trajectoire de course sont mesurées sur ce même modèle, sans en reprendre la géométrie : la trajectoire suit le milieu de la gomme déposée sur la piste (décalque `groove1` de l'auteur).
 
-**Marques :** le portique, les panneaux et les bâtiments du modèle peuvent porter des noms et marques réels (dont le nom du circuit). La licence CC-BY couvre le travail de modélisation de l'auteur, **pas ces marques**. Les feux de départ visibles à l'acte II et le drapeau à damier de l'acte VII sont des géométries du projet.
+**Marques :** les panneaux publicitaires du modèle portaient des marques de sponsors (carburant, boissons, pneus, transport, radios, jeu vidéo, équipementier, un autre circuit). Ils sont repeints en panneaux neutres de la même couleur (`scripts/neutralize-textures.mjs`, appliqué aussi à chaque extraction). Le nom et les panneaux du circuit lui-même restent : ils situent la scène. La licence CC-BY couvre le travail de modélisation de l'auteur, **pas ces marques**. Les feux de départ visibles à l'acte II et le drapeau à damier de l'acte VII sont des géométries du projet.
 
 ## Code et autres assets
 

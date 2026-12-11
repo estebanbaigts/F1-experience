@@ -28,6 +28,7 @@ import { MeshoptEncoder, MeshoptSimplifier } from 'meshoptimizer'
 import { mkdirSync, readFileSync, statSync } from 'node:fs'
 import sharp from 'sharp'
 import { computeFrame, materialName, primitivesOf, readFlattened, trianglesOf } from './lib/spa.mjs'
+import { neutralizeTextures } from './neutralize-textures.mjs'
 
 /**
  * The start-finish straight is a box in the grid frame (x across, z along, metres): gantry,
@@ -202,3 +203,6 @@ for (const id of ids) {
       `${(bytes / 1e6).toFixed(2)} MB of geometry, ${root.listTextures().length} textures`,
   )
 }
+
+// Sponsors' marks out of the billboards (the textures are written by the zones above).
+await neutralizeTextures('public/assets/circuit/textures')
