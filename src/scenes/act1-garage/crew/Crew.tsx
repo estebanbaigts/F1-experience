@@ -22,13 +22,14 @@ import { useReducedMotion } from '../../../lib/useMediaQuery'
 import { CAST, SCANS, type CrewMember, type ScanName } from './cast'
 import { createScanRig, poseScan, type ScanRig } from './scan'
 import { createPose, type Pose } from './skeleton'
+import { asset } from '../../../lib/asset'
 
 /** Time at which the crew freezes when the visitor prefers reduced motion. */
 const FROZEN_AT = 3.2
 /** The scans are modelled in centimetres. */
 const CENTIMETRE = 0.01
 
-const scanUrl = (name: ScanName) => `/assets/crew/${name}.glb`
+const scanUrl = (name: ScanName) => asset(`assets/crew/${name}.glb`)
 
 /**
  * The scan's own material with its clothes dyed in the crew member's kit. The colour texture's

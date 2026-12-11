@@ -1,3 +1,5 @@
+import { asset } from '../lib/asset'
+
 /**
  * The eleven 2026 entries. Names are cited for information only: the project is
  * unofficial and reproduces no team or sponsor logo.
@@ -76,7 +78,7 @@ export const TEAMS: readonly Team[] = [
     drivers: ['Charles Leclerc', 'Lewis Hamilton'],
     livery: { primary: '#C8001E', secondary: '#C8001E', accent: '#F4F4F4', pattern: 'lower-split', splitHeight: 0.2, stripeWidth: 0.05 },
     model: {
-      url: '/assets/cars/ferrari.glb',
+      url: asset('assets/cars/ferrari.glb'),
       title: '2026 Ferrari SF-26',
       author: DAVE_LOVE,
       source: 'https://sketchfab.com/3d-models/2026-ferrari-sf-26-e5ca6cecdc42449283f4bed27360f2a7',
@@ -94,7 +96,7 @@ export const TEAMS: readonly Team[] = [
     drivers: ['Max Verstappen', 'Isack Hadjar'],
     livery: { primary: '#1B2448', secondary: '#C4122F', accent: '#FFC400', pattern: 'lower-split', splitHeight: 0.24, stripeWidth: 0.04 },
     model: {
-      url: '/assets/cars/red-bull.glb',
+      url: asset('assets/cars/red-bull.glb'),
       title: '2026 Redbull RB22',
       author: DAVE_LOVE,
       source: 'https://sketchfab.com/3d-models/2026-redbull-rb22-0a3d24a58e0549d591a5a48c22eec383',
@@ -111,7 +113,7 @@ export const TEAMS: readonly Team[] = [
     drivers: ['George Russell', 'Kimi Antonelli'],
     livery: { primary: '#BFC4CA', secondary: '#0D0E10', accent: '#00D7B6', pattern: 'longitudinal-fade', splitHeight: 0.42, stripeWidth: 0.025 },
     model: {
-      url: '/assets/cars/mercedes.glb',
+      url: asset('assets/cars/mercedes.glb'),
       title: '2026 Mercedes W17',
       author: DAVE_LOVE,
       source: 'https://sketchfab.com/3d-models/2026-mercedes-w17-b806f1e70aa343219e7158169549b97b',
@@ -178,7 +180,7 @@ export const TEAMS: readonly Team[] = [
     drivers: ['Nico Hülkenberg', 'Gabriel Bortoleto'],
     livery: { primary: '#C3C7CB', secondary: '#121314', accent: '#F50537', pattern: 'lower-split', splitHeight: 0.42, stripeWidth: 0.03 },
     model: {
-      url: '/assets/cars/audi.glb',
+      url: asset('assets/cars/audi.glb'),
       title: '2026 Audi R26',
       author: DAVE_LOVE,
       source: 'https://sketchfab.com/3d-models/2026-audi-r26-32bf228264b047669b100b0f1b8769ac',

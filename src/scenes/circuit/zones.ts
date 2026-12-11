@@ -1,4 +1,5 @@
 import { useGLTF } from '@react-three/drei'
+import { asset } from '../../lib/asset'
 
 /**
  * The circuit model, cut into zones along the lap (`scripts/extract-circuit.mjs`). All zones share
@@ -26,7 +27,7 @@ export const ZONE_SPANS: Readonly<Record<ZoneId, readonly [number, number]>> = {
   'bus-stop': [6300, 7000],
 }
 
-export const zoneUrl = (id: ZoneId): string => `/assets/circuit/${id}.gltf`
+export const zoneUrl = (id: ZoneId): string => asset(`assets/circuit/${id}.gltf`)
 
 /** Starts downloading zones ahead of the act that shows them. */
 export function preloadZones(zones: readonly ZoneId[]): void {

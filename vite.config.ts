@@ -2,6 +2,8 @@ import react from '@vitejs/plugin-react'
 import { defineConfig } from 'vite'
 
 export default defineConfig({
+  // The site's path: `/` locally, `/<repository>/` on GitHub Pages (set by the deploy workflow).
+  base: process.env.BASE_PATH ?? '/',
   plugins: [react()],
   build: {
     // three.js alone is ~1 MB minified (~290 kB gzip) and cannot be split further.

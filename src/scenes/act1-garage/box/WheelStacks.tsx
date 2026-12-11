@@ -2,9 +2,10 @@ import { useGLTF } from '@react-three/drei'
 import { useEffect, useMemo } from 'react'
 import { Box3, InstancedMesh, Matrix4, Mesh } from 'three'
 import { wheelPlacements } from './wheelPlacements'
+import { asset } from '../../../lib/asset'
 
 /** One spare wheel (rim, tyre, hub), from scripts/extract-wheel.mjs: axis vertical, on y = 0. */
-const WHEEL_URL = '/assets/box/wheel.glb'
+const WHEEL_URL = asset('assets/box/wheel.glb')
 
 /** Stacks of spare wheels in the corner of the garage: one instanced mesh per part of the wheel. */
 export function WheelStacks() {

@@ -1,3 +1,5 @@
+import { asset } from '../lib/asset'
+
 /**
  * Real recordings the engines are built from: steady stretches of a V6 turbo hybrid Formula 1
  * car, cut into seamless loops (docs/01-research.md §12, CREDITS.md). Each loop is played faster
@@ -21,8 +23,8 @@ export const loopRpm = (line: number): number => (line * 60) / FIRINGS_PER_REV
  * that the two play the same note at the same revs (600 Hz at 12,000 rpm).
  */
 export const ENGINE_LOOPS: readonly EngineLoop[] = [
-  { url: '/assets/audio/v6-monza-a.wav', line: 433 },
-  { url: '/assets/audio/v6-monza-b.wav', line: 441 },
+  { url: asset('assets/audio/v6-monza-a.wav'), line: 433 },
+  { url: asset('assets/audio/v6-monza-b.wav'), line: 441 },
 ]
 
 export interface Samples {

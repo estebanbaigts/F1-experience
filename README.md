@@ -5,6 +5,8 @@ Film interactif en trois actes autour de la saison 2026 de Formule 1 : on explor
 > Projet personnel de portfolio. **Non officiel** : il n'est affilié ni à Formula 1, ni à la FIA, ni à aucune écurie.
 > Les noms d'écuries, de voitures et de pilotes sont des marques ou des noms appartenant à leurs titulaires ; ils sont cités à titre informatif.
 
+**En ligne : https://estebanbaigts.github.io/F1-experience/** (publié par GitHub Pages à chaque push sur `main`, voir `.github/workflows/deploy.yml`).
+
 ## Lancer en local
 
 Node.js 22.12 ou plus récent (voir `.nvmrc`). Avec une version plus ancienne, `npm install` échoue volontairement.
@@ -49,6 +51,8 @@ Les voitures sont animées par un simulateur déterministe : puissance 2026, asp
 Phase 6 — Interaction : le défilement de la page est remplacé par une horloge du film et par les actions du visiteur (box libre, feux de départ lancés par le visiteur, course en temps réel, pause, navigation par chapitres). La course est imaginaire ; les faits techniques des légendes sont sourcés dans [docs/01-research.md](docs/01-research.md).
 
 Phase 7 — Un tour, tiré au hasard : les cinq actes de course, qui s'arrêtaient et repartaient, sont remplacés par un seul tour continu. À chaque visite, l'ordre de la grille (deux Ferrari, deux Red Bull, deux Mercedes, deux Audi), le rythme de chaque voiture, les temps de réaction au départ et la réalisation (choix des plans) sont tirés au hasard : la voiture de tête et le vainqueur changent d'une course à l'autre.
+
+Performances (processeur graphique, processeur, FPS, téléphone) : [docs/perf.md](docs/perf.md)
 
 Suivi (demandes en cours, défauts connus) : [docs/suivi.md](docs/suivi.md)
 
