@@ -1,7 +1,7 @@
 import { useGLTF } from '@react-three/drei'
 import { useMemo } from 'react'
 import { Mesh, MeshStandardMaterial, type Material, type Object3D } from 'three'
-import { CIRCUIT_URL } from './config'
+import { zoneUrl, type ZoneId } from './zones'
 
 /** Decals painted over the asphalt (rubber lines, patches): blended, never written to depth. */
 const DECAL = /^(groove|asph_patch)/
@@ -32,8 +32,8 @@ function prepareMaterial(material: Material): void {
 
 const prepared = new WeakSet<Object3D>()
 
-/** One-time setup of the loaded circuit (the glTF scene is cached and shared). */
-function prepareCircuit(scene: Object3D): Object3D {
+/** One-time setup of a loaded zone (the glTF scene is cached and shared). */
+function prepareZone(scene: Object3D): Object3D {
   if (prepared.has(scene)) return scene
   scene.traverse((o) => {
     if (!(o instanceof Mesh)) return
@@ -45,13 +45,22 @@ function prepareCircuit(scene: Object3D): Object3D {
   return scene
 }
 
+function Zone({ id }: { id: ZoneId }) {
+  const { scene } = useGLTF(zoneUrl(id))
+  const zone = useMemo(() => prepareZone(scene), [scene])
+  return <primitive object={zone} dispose={null} />
+}
+
 /**
- * The start-finish straight of Spa-Francorchamps: gantry, grid, pit building and main
- * grandstand. Model by Dave Love, CC-BY 4.0 (see CREDITS.md), cut and optimised by
- * `scripts/extract-circuit.mjs`.
+ * Spa-Francorchamps, the zones a scene needs. Model by Dave Love, CC-BY 4.0 (see CREDITS.md),
+ * cut and optimised by `scripts/extract-circuit.mjs`.
  */
-export function Circuit() {
-  const { scene } = useGLTF(CIRCUIT_URL)
-  const circuit = useMemo(() => prepareCircuit(scene), [scene])
-  return <primitive object={circuit} dispose={null} />
+export function Circuit({ zones }: { zones: readonly ZoneId[] }) {
+  return (
+    <>
+      {zones.map((id) => (
+        <Zone key={id} id={id} />
+      ))}
+    </>
+  )
 }

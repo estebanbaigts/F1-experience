@@ -7,8 +7,8 @@ import { useCameraPath } from '../../cameras/useCameraPath'
 import { actLocal, captionAt, directorFrame, directorStore } from '../../director/director'
 import { startState, startStore } from '../../director/startSequence'
 import { useReducedMotion } from '../../lib/useMediaQuery'
-import { Circuit } from './Circuit'
-import { GRID } from './config'
+import { Circuit } from '../circuit/Circuit'
+import { CIRCUIT_ZONES, GRID } from './config'
 import { DuskSky } from './DuskSky'
 import { GridCars } from './GridCars'
 import { ACT2_CAPTIONS, ACT2_SHOTS } from './shots'
@@ -72,7 +72,7 @@ export function Act2Grid() {
   return (
     <>
       <DuskSky />
-      <Circuit />
+      <Circuit zones={CIRCUIT_ZONES} />
       <GridCars />
       <StartLights />
     </>

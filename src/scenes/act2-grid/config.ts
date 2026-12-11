@@ -6,7 +6,8 @@
  * The start gantry stands at z ≈ 0.
  */
 
-export const CIRCUIT_URL = '/assets/circuit/spa-start.glb'
+/** The zone of the circuit model this act shows. */
+export const CIRCUIT_ZONES = ['spa-start'] as const
 
 export interface GridSlot {
   readonly team: string
@@ -45,9 +46,6 @@ export const GRID = {
    * act follows it (s), and the distance after which a car has left the shot (m).
    */
   launch: { acceleration: 13, reaction: [0.18, 0.32] as const, duration: 4.5, gone: 110 },
-  /** Dusk over the Ardennes: deep blue overhead, the last light low behind the gantry. */
-  sky: { zenith: '#03060e', horizon: '#1a2440', glow: '#b86a3e', glowDirection: [-0.3, 0.06, 1] as const },
-  fog: { color: '#141b2c', near: 70, far: 520 },
   /** The act opens from the black of Act I's ending. */
   fadeIn: 0.07,
 } as const

@@ -39,7 +39,19 @@ Les 7 autres écuries utilisent la voiture procédurale APEX-26 à leurs couleur
 
 ## Circuit intégré (fourni par le porteur du projet, 9 décembre 2026)
 
-*Circuit de Spa-Francorchamps 2022 layout*, Dave Love, CC-BY 4.0 : 1,19 M de triangles et 79 textures (155 Mo) dans sa version complète. L'acte II n'en garde que la ligne droite des stands : portique de départ, grille, bâtiment des stands, tribune principale (5,2 Mo, ≈ 120 000 triangles).
+*Circuit de Spa-Francorchamps 2022 layout*, Dave Love, CC-BY 4.0 : 1,19 M de triangles et 79 textures (155 Mo) dans sa version complète. Le projet en garde sept zones, chargées acte par acte (`scripts/extract-circuit.mjs`) :
+
+| Zone | Tronçon de la trajectoire | Triangles | Géométrie | Actes |
+|---|---|---|---|---|
+| `spa-start` | grille, portique, stands, tribune principale (≈ 430 m) | 127 000 | 3,0 Mo | II, III, VII |
+| `la-source` | 100 – 760 m | 150 000 | 3,4 Mo | III |
+| `raidillon` | 760 – 1 500 m | 138 000 | 3,3 Mo | III, IV |
+| `kemmel` | 1 500 – 2 150 m | 54 000 | 1,4 Mo | IV, V |
+| `les-combes` | 2 150 – 2 800 m | 71 000 | 1,7 Mo | V |
+| `blanchimont` | 5 700 – 6 300 m | 40 000 | 1,0 Mo | VI |
+| `bus-stop` | 6 300 – 7 000 m | 48 000 | 1,1 Mo | VI, VII |
+
+Les 74 textures (3,2 Mo, WebP 1024 px) sont partagées par toutes les zones, ce qui donne ≈ 18 Mo pour l'ensemble. Chaque triangle est rattaché au point de la ligne médiane le plus proche ; une zone garde ce qui se trouve à moins de 170 m de son tronçon.
 
 Emplacements de la grille **mesurés sur le marquage peint du modèle** (vues de dessus) : deux colonnes décalées, 16 m entre deux emplacements d'une même colonne, ≈ 8 m entre deux positions successives. La piste monte d'environ 2 % vers La Source.
 

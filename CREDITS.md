@@ -26,14 +26,14 @@ Mentions requises par la licence :
 
 | Asset | Fichier | Source | Auteur | Licence | Modifications |
 |---|---|---|---|---|---|
-| Circuit de Spa-Francorchamps 2022 layout | `public/assets/circuit/spa-start.glb` | [Sketchfab](https://sketchfab.com/3d-models/circuit-de-spa-francorchamps-2022-layout-ac681fbf548144498c130c3aa0adeb54) | Dave Love ([Tyler_Dave](https://sketchfab.com/Tyler_Dave)) | [CC-BY 4.0](http://creativecommons.org/licenses/by/4.0/) | Zone découpée et optimisée (`scripts/extract-circuit.mjs`) |
+| Circuit de Spa-Francorchamps 2022 layout | `public/assets/circuit/` (7 zones `.gltf` + `.bin`, textures partagées) | [Sketchfab](https://sketchfab.com/3d-models/circuit-de-spa-francorchamps-2022-layout-ac681fbf548144498c130c3aa0adeb54) | Dave Love ([Tyler_Dave](https://sketchfab.com/Tyler_Dave)) | [CC-BY 4.0](http://creativecommons.org/licenses/by/4.0/) | Zones découpées et optimisées (`scripts/extract-circuit.mjs`) |
 | Données du tour (ligne médiane, bords, trajectoire) | `src/scenes/race/data/spa-track.json` | Même modèle | Dave Love | CC-BY 4.0 | Mesurées sur la géométrie du modèle (`scripts/extract-track.mjs`) |
 
 Mention requise par la licence :
 
 - This work is based on "Circuit de Spa-Francorchamps 2022 layout" (https://sketchfab.com/3d-models/circuit-de-spa-francorchamps-2022-layout-ac681fbf548144498c130c3aa0adeb54) by Dave Love SketchFab (https://sketchfab.com/Tyler_Dave) licensed under CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)
 
-**Modifications apportées :** seule la zone de la ligne droite des stands est conservée (≈ 430 m autour de la grille de départ), recentrée sur la piste et tournée dans le sens de la course ; décors lointains retirés (arbres d'horizon, eau, extérieurs) ; maillages fusionnés, soudés et simplifiés (≈ 150 000 → 120 000 triangles) ; textures réduites à 1024 px et réencodées en WebP ; compression meshopt. Dans la scène, la rugosité des métaux très brillants est relevée et le feuillage passe en transparence découpée. Le fichier source complet (155 Mo) n'est pas versionné.
+**Modifications apportées :** seules sept zones du tour sont conservées : la ligne droite des stands (≈ 430 m autour de la grille), La Source, Eau Rouge – Raidillon, Kemmel, Les Combes, Blanchimont et le Bus Stop. Le modèle est recentré sur la grille et tourné dans le sens de la course. Les décors lointains sont retirés (arbres d'horizon, eau, extérieurs). Les maillages sont fusionnés, soudés et simplifiés (≈ 1,19 M → 630 000 triangles pour les sept zones). Les textures sont réduites à 1024 px, réencodées en WebP et partagées entre les zones ; la compression est en meshopt. Dans la scène, la rugosité des métaux très brillants est relevée et le feuillage passe en transparence découpée. Le fichier source complet (155 Mo) n'est pas versionné.
 
 **Données du tour :** la ligne médiane, la largeur jusqu'aux lignes blanches, les hauteurs (dévers compris) et la trajectoire de course sont mesurées sur ce même modèle, sans en reprendre la géométrie : la trajectoire suit le milieu de la gomme déposée sur la piste (décalque `groove1` de l'auteur).
 
