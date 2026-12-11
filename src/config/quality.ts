@@ -15,7 +15,7 @@ export interface QualityProfile {
 
 export const QUALITY_PROFILES: Record<QualityTier, QualityProfile> = {
   high: { tier: 'high', maxDpr: 2, reflections: true, areaLights: true, bloom: true, filmGrain: true, antialias: true },
-  medium: { tier: 'medium', maxDpr: 1.5, reflections: true, areaLights: true, bloom: true, filmGrain: false, antialias: true },
+  medium: { tier: 'medium', maxDpr: 2, reflections: true, areaLights: true, bloom: true, filmGrain: false, antialias: true },
   low: { tier: 'low', maxDpr: 1.5, reflections: false, areaLights: false, bloom: false, filmGrain: false, antialias: false },
 }
 
@@ -31,7 +31,9 @@ export interface DeviceHints {
 /** First guess from cheap hints; refined at runtime by the frame-rate monitor. */
 export function pickQualityTier(hints: DeviceHints): QualityTier {
   if (hints.saveData || hints.effectiveType === 'slow-2g' || hints.effectiveType === '2g') return 'low'
-  if (hints.coarsePointer && hints.viewportWidth < 900) return hints.hardwareConcurrency >= 8 ? 'medium' : 'low'
+  // Phones start sharp and smooth-edged: the frame-rate monitor steps down if one cannot keep up.
+  // (Safari reports few cores even on fast iPhones, so the core count says little there.)
+  if (hints.coarsePointer && hints.viewportWidth < 900) return 'medium'
   if (hints.hardwareConcurrency <= 4) return 'medium'
   return 'high'
 }

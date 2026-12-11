@@ -28,6 +28,7 @@ import { TitleCard } from '../ui/TitleCard'
 import styles from './Experience.module.css'
 import { degradeQuality, useQuality } from './quality-store'
 import { uiStore } from './ui-store'
+import { useIdle } from './useIdle'
 
 /** DPR steps between 1 and the tier's maximum, as the frame rate allows. */
 const DPR_STEPS = 4
@@ -51,6 +52,9 @@ export default function Experience() {
   const dpr = 1 + (quality.maxDpr - 1) * dprFactor
   const act = useStore(filmStore, (s) => s.act)
   const revealed = useStore(uiStore, (s) => s.revealed)
+  // During the race, the interface fades out when the visitor leaves the screen alone.
+  const playing = useStore(filmStore, (s) => s.act === RACE_ACT && !s.paused && !s.ended)
+  const idle = useIdle(playing)
   // The race of this visit, around the visitor's car: a new lap when either changes.
   const { draw, team } = useStore(raceDrawStore, (s) => s)
   const race = act === RACE_ACT ? currentLap() : undefined
@@ -97,11 +101,13 @@ export default function Experience() {
           />
         </Canvas>
         <TitleCard />
-        <RaceHud />
-        <TimingTower />
-        <Captions key={act} captions={captions} />
-        <FilmTimeline slides={captions} />
-        <Controls />
+        <div className={styles.overlay} data-idle={idle}>
+          <RaceHud />
+          <TimingTower />
+          <Captions key={act} captions={captions} />
+          <FilmTimeline slides={captions} />
+          <Controls />
+        </div>
         <EndCard />
         <Loader />
       </div>

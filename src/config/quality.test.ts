@@ -11,8 +11,8 @@ describe('pickQualityTier', () => {
     expect(pickQualityTier({ ...desktop, saveData: true })).toBe('low')
     expect(pickQualityTier({ ...desktop, effectiveType: '2g' })).toBe('low')
   })
-  it('treats small touch screens as mobile', () => {
-    expect(pickQualityTier({ coarsePointer: true, viewportWidth: 400, hardwareConcurrency: 4 })).toBe('low')
+  it('starts phones on the medium tier, whatever cores they report', () => {
+    expect(pickQualityTier({ coarsePointer: true, viewportWidth: 400, hardwareConcurrency: 4 })).toBe('medium')
     expect(pickQualityTier({ coarsePointer: true, viewportWidth: 400, hardwareConcurrency: 8 })).toBe('medium')
   })
   it('never goes below low when degrading', () => {

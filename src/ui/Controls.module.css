@@ -222,9 +222,20 @@ kbd {
     display: block;
   }
   .car {
-    padding: 10px 9px;
+    padding: 8px 7px;
+    font-size: 8px;
+    letter-spacing: 0.08em;
+  }
+  .primary,
+  .secondary,
+  .signal {
+    padding: 9px 13px;
     font-size: 9px;
-    letter-spacing: 0.1em;
+    letter-spacing: 0.12em;
+  }
+  .cycle {
+    padding: 8px 10px;
+    font-size: 8px;
   }
 }
 

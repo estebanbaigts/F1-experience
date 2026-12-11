@@ -110,8 +110,14 @@
 }
 
 @media (max-width: 640px) {
+  .headline {
+    font-size: 64px;
+  }
+  .sub {
+    font-size: 10px;
+  }
   .notice {
-    display: none;
+    font-size: 9px;
   }
 }
 

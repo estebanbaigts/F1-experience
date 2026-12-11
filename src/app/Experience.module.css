@@ -10,3 +10,16 @@
   /* The visitor drags to look around: no page scroll or zoom gestures on the stage. */
   touch-action: none;
 }
+
+/* The interface over the film: it fades out while the race plays untouched (useIdle). */
+.overlay {
+  transition: opacity 0.6s var(--ease-out);
+}
+
+.overlay[data-idle='true'] {
+  opacity: 0;
+}
+
+.overlay[data-idle='true'] * {
+  pointer-events: none !important;
+}

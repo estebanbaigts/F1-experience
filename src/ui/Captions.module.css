@@ -68,3 +68,17 @@
     }
   }
 }
+
+@media (max-width: 640px) {
+  /* A phone keeps the film in view: a small title, no fact line. */
+  .title {
+    margin-bottom: 0;
+    font-size: 26px;
+  }
+  .index {
+    font-size: 9px;
+  }
+  .body {
+    display: none;
+  }
+}

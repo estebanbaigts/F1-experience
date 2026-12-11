@@ -95,7 +95,8 @@ Toujours ni saturation ni clic. Fichiers avant/après (avant, une seconde de sil
 | Plus de son après l'arrivée | **Fait** : la course s'éteint en fondu avec le carton de fin |
 | « LIGHTS OUT » en rouge | **Fait** : titre et logo du bandeau en rouge signal |
 | Évaluer le processeur graphique, le processeur, les FPS et l'adaptation au téléphone | **Fait** ([perf.md](./perf.md)) : les textures des voitures occupaient 1,2 Go de mémoire vidéo, ramenées à ≈ 240 Mo (plafond 1024 px) ; résolution sur téléphone relevée (plafond 1,5 au lieu de 1). Mise en page vérifiée sur iPhone émulé. FPS réels encore à relever sur un vrai appareil |
-| Mettre le site en ligne via GitHub | **Prêt** : publication par GitHub Pages à chaque push sur `main` (`.github/workflows/deploy.yml`). Pages est à activer une fois dans les réglages du dépôt |
+| Mettre le site en ligne via GitHub | **Fait** : https://estebanbaigts.github.io/F1-experience/, publié par GitHub Pages à chaque push sur `main` (`.github/workflows/deploy.yml`) |
+| Qualité d'image moyenne et trop de texte et de boutons sur téléphone | **Fait** : les téléphones démarrent en qualité moyenne (anticrénelage, halo, jusqu'à 2 pixels par point) et redescendent seuls si les images ralentissent. Pendant la course, l'interface s'efface après 3 s sans toucher l'écran et revient au premier geste. Sur téléphone : légendes réduites au titre, bandeau des chapitres réduit à ses barres, boutons plus compacts |
 
 ## 2. Défauts connus
 
