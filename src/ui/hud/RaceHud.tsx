@@ -4,6 +4,7 @@ import { directorStore, FILM } from '../../director/director'
 import { LIGHT_COUNT, startStore } from '../../director/startSequence'
 import { useStore } from '../../lib/store'
 import { raceStore } from '../../scenes/race/raceState'
+import { SoundToggle } from '../SoundToggle'
 import { formatClock, formatCountdown } from './format'
 import styles from './RaceHud.module.css'
 
@@ -62,6 +63,7 @@ export function RaceHud() {
             />
           ))}
         </span>
+        <SoundToggle />
       </div>
 
       <dl className={styles.data}>

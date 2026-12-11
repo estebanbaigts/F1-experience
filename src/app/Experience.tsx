@@ -2,6 +2,7 @@ import { PerformanceMonitor } from '@react-three/drei'
 import { Canvas } from '@react-three/fiber'
 import { Suspense, useEffect, useState } from 'react'
 import { SRGBColorSpace } from 'three'
+import { SoundDirector } from '../audio/SoundDirector'
 import { directorStore, type Caption } from '../director/director'
 import { DirectorFrame } from '../director/DirectorFrame'
 import { ScrollDriver } from '../director/ScrollDriver'
@@ -72,6 +73,7 @@ export default function Experience() {
         >
           <color attach="background" args={['#050506']} />
           <DirectorFrame />
+          <SoundDirector />
           {/* One act on stage at a time: the garage and the grid meet in the dark, the race acts cut. */}
           <Suspense fallback={<Waiting />}>
             {act === 0 && <Act1Garage />}

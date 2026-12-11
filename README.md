@@ -19,6 +19,8 @@ En développement, `?cam=px,py,pz,tx,ty,tz[,fov]` fixe la caméra sur un point d
 
 Validation complète : `npm run check` (typecheck, lint, tests, build).
 
+**Son** : coupé à l'arrivée. Le bouton « Activer le son » en haut de l'écran (ou la touche M) l'active et le coupe. Tout est synthétisé dans le navigateur, sans fichier audio : ambiance du box (pistolets pneumatiques, compresseur, radio, voix de l'équipe, voiture sur le limiteur dans la pit lane), moteurs, boîte de vitesses, pneus, vibreurs, vent, foule et feux de départ. Quand le scroll s'arrête, l'image se fige et le son s'étouffe.
+
 ## État
 
 Phase 1 — Recherche : [docs/01-research.md](docs/01-research.md) · [docs/asset-inventory.md](docs/asset-inventory.md) · [docs/02-architecture.md](docs/02-architecture.md)

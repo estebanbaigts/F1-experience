@@ -141,3 +141,20 @@ La course est imaginaire : les positions, les dépassements et l'écart à l'arr
 - **Aspiration** : jusqu'à 15 % de traînée en moins à moins de 45 m.
 - **Freinage et virages** : profil de vitesse calibré au §10.
 - **Récit** : positions de départ reprises de la grille de l'acte II, puis trajectoires latérales, rythmes et moments d'Overtake Mode écrits à la main.
+
+## 12. Son : choix de conception
+
+Aucun enregistrement n'est utilisé (voir §3.4). Tout est synthétisé en Web Audio (`src/audio/`), et rien n'est créé avant que le visiteur active le son.
+
+| Élément | Construction | Base factuelle ou choix |
+|---|---|---|
+| Moteur | Harmoniques d'un cycle moteur (un tous les deux tours de vilebrequin), dominées par l'ordre d'allumage d'un V6 (six allumages par cycle), plus du bruit de combustion pulsé à la fréquence d'allumage, une saturation douce et un filtre qui s'ouvre avec l'accélérateur | V6 turbo (§9). Équilibre des harmoniques : choix, vérifié sur spectrogrammes, **pas encore validé à l'écoute** |
+| Régime et rapports | Huit rapports ; passage du rapport supérieur à 11 800 tr/min ; rétrogradage dès que le rapport inférieur passe sous la zone de changement ; 10 400 tr/min tenus sur la grille feux allumés | Huit rapports avant ([F1 Chronicle – boîte 2026](https://f1chronicle.com/f1-gearbox-rules-2026), à confirmer dans l'article C9 du [règlement technique FIA](https://api.fia.com/system/files/documents/fia_2026_f1_regulations_-_section_c_technical_-_iss_17_-_2026-04-28.pdf)). Régimes et vitesses par rapport : hypothèses |
+| Turbo et MGU-K | Sifflement qui suit la pression supposée ; sifflement électrique proportionnel à la vitesse, plus fort pendant la recharge | Choix |
+| Pneus, vibreurs | Roulement (bruit grave qui croît avec la vitesse), crissement au-delà de ≈ 3,8 g latéraux, grondement haché sur les vibreurs | Choix |
+| Distance | Niveau inverse à la distance, aigus atténués par l'air, effet Doppler, échappement plus fort vu de l'arrière | Physique simplifiée |
+| Feux de départ | Claquement de relais et bip court à chaque feu, rien à l'extinction | **Convention** des habillages TV et des jeux : le portique réel est silencieux |
+| Box | Pistolets de roue, compresseur, radio, outils, voix (formants de voyelles, trop lointaines pour former des mots), voiture sur le limiteur dans la pit lane (80 km/h) | 80 km/h dans la pit lane à Spa ([RacingNews365 – amendes en essais libres 2025](https://racingnews365.com/verstappen-and-perez-fined-after-belgian-gp-first-practice)). Le reste : choix |
+| Scroll arrêté | Le son de la course s'étouffe et baisse, puis revient dès que le scroll repart | Choix de mise en scène |
+
+Contrôle : rendus hors ligne de chaque acte (OfflineAudioContext), vérifiés sur leurs spectrogrammes et leurs niveaux (crête sous −0,5 dBFS grâce au limiteur).

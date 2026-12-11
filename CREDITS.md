@@ -45,3 +45,4 @@ Mention requise par la licence :
 |---|---|---|
 | APEX-26 (voiture procédurale de repli) | Projet | Propriété du projet |
 | Archivo, JetBrains Mono | Fontsource | SIL OFL 1.1 |
+| Son (box, moteurs, pneus, foule, feux de départ) | Synthèse Web Audio du projet (`src/audio/`), sans aucun enregistrement | Propriété du projet |

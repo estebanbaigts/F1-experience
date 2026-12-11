@@ -115,6 +115,7 @@ export function RaceScene({ race }: { race: RaceAct }) {
     raceFrame.cars.forEach((c, i) => {
       if (i !== leader && (second < 0 || c.u > raceFrame.cars[second]!.u)) second = i
     })
+    raceFrame.leader = leader
     raceFrame.pastLine = race.finish === undefined ? null : raceFrame.cars[leader]!.u - race.finish
     const hero = raceFrame.cars[race.hero]!
     directorStore.set({ caption: captionAt(race.captions, localAtTime(race.timeline, t)) })

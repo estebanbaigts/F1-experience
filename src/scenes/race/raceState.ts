@@ -13,6 +13,8 @@ export const raceFrame = {
   cars: [] as CarSample[],
   /** Where the hero car is: the sun's shadows follow it. */
   hero: new Vector3(),
+  /** Index of the car in the lead. */
+  leader: 0,
   /** Distance of the leader past the finish line (metres; negative before it), or null. */
   pastLine: null as number | null,
 }
