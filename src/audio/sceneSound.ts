@@ -148,7 +148,8 @@ export function soundFrameOf(camera: Camera, time: number, delta: number): Sound
 
   frame.garage = act === GARAGE_ACT ? 1 - filmClock.exit : 0
   frame.grid = act === GRID_ACT ? stage.fade : 0
-  frame.race = live ? 1 : 0
+  // The end card is silent: the race fades out with it.
+  frame.race = live && !filmStore.get().ended ? 1 : 0
   frame.lights = 0
   frame.lightsOut = false
   frame.pace = 0

@@ -29,6 +29,7 @@
 }
 
 .mark {
+  color: var(--signal);
   font-stretch: 62%;
   font-weight: 800;
   font-size: 19px;
