@@ -4,6 +4,7 @@ import { useRef } from 'react'
 import { MathUtils, Vector3 } from 'three'
 import { uiStore } from '../../app/ui-store'
 import { filmStore, slideHandler } from '../../director/film'
+import { L, useT } from '../../i18n/lang'
 import { ACT1_CAPTIONS, ACT1_SPOTS } from './shots'
 import { garageView } from './view'
 import styles from './Hotspots.module.css'
@@ -19,6 +20,7 @@ const normal = new Vector3()
  */
 export function Hotspots() {
   const buttons = useRef<(HTMLButtonElement | null)[]>([])
+  const t = useT()
 
   useFrame(({ camera }) => {
     const shown = filmStore.get().act === ACT && uiStore.get().revealed && garageView.leftAt < 0
@@ -55,11 +57,11 @@ export function Hotspots() {
               style={{ opacity: 0, pointerEvents: 'none' }}
               tabIndex={-1}
               aria-hidden="true"
-              aria-label={`Voir : ${caption.title}`}
+              aria-label={t(L(`Show: ${t(caption.title)}`, `Voir : ${t(caption.title)}`))}
               onClick={() => slideHandler.current?.(spot.caption)}
             >
               <span className={styles.dot}>{caption.index}</span>
-              <span className={styles.label}>{caption.title}</span>
+              <span className={styles.label}>{t(caption.title)}</span>
             </button>
           </Html>
         )

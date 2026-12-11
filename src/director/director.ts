@@ -1,10 +1,11 @@
+import { L, type Text } from '../i18n/lang'
 import { createStore } from '../lib/store'
 
 /** The whole film, as announced to the visitor. `session` is the race moment shown in the HUD. */
 export const FILM = [
-  { numeral: 'I', title: 'The Garage', session: 'Avant-course' },
-  { numeral: 'II', title: 'The Grid', session: 'Grille de départ' },
-  { numeral: 'III', title: 'The Lap', session: 'Course' },
+  { numeral: 'I', title: 'The Garage', session: L('Pre-race', 'Avant-course') },
+  { numeral: 'II', title: 'The Grid', session: L('Starting grid', 'Grille de départ') },
+  { numeral: 'III', title: 'The Lap', session: L('Race', 'Course') },
 ] as const
 
 /** The acts, in film order (FILM): the garage, the grid, then one lap of racing in one take. */
@@ -15,8 +16,8 @@ export interface Caption {
   readonly from: number
   readonly to: number
   readonly index: string
-  readonly title: string
-  readonly body: string
+  readonly title: Text
+  readonly body: Text
 }
 
 /** Index of the caption covering `local`, or -1. */

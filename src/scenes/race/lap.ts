@@ -1,4 +1,5 @@
 import type { Random } from '../../lib/random'
+import { L, type Text } from '../../i18n/lang'
 import { GRID } from '../act2-grid/config'
 import { placeCar } from '../act2-grid/grid'
 import { ZONES } from '../circuit/zones'
@@ -31,19 +32,19 @@ export const GRID_START = GRID.slots.map((slot) => {
  * speed model, Eau Rouge as its deepest compression. The caption names the corner as the
  * visitor's car reaches it.
  */
-export const CORNERS: readonly { readonly u: number; readonly name: string }[] = [
-  { u: 247, name: 'La Source' },
-  { u: 952, name: 'Eau Rouge' },
-  { u: 1180, name: 'Raidillon' },
-  { u: 1750, name: 'Kemmel' },
-  { u: 2277, name: 'Les Combes' },
-  { u: 2900, name: 'Rivage' },
-  { u: 3664, name: 'Pouhon' },
-  { u: 4400, name: 'Fagnes' },
-  { u: 4788, name: 'Stavelot' },
-  { u: 6000, name: 'Blanchimont' },
-  { u: 6600, name: 'Bus Stop' },
-  { u: LAP, name: 'Arrivée' },
+export const CORNERS: readonly { readonly u: number; readonly name: Text }[] = [
+  { u: 247, name: L('La Source') },
+  { u: 952, name: L('Eau Rouge') },
+  { u: 1180, name: L('Raidillon') },
+  { u: 1750, name: L('Kemmel') },
+  { u: 2277, name: L('Les Combes') },
+  { u: 2900, name: L('Rivage') },
+  { u: 3664, name: L('Pouhon') },
+  { u: 4400, name: L('Fagnes') },
+  { u: 4788, name: L('Stavelot') },
+  { u: 6000, name: L('Blanchimont') },
+  { u: 6600, name: L('Bus Stop') },
+  { u: LAP, name: L('Finish', 'Arrivée') },
 ]
 
 /**
@@ -217,7 +218,7 @@ export function cornerCaptions(rec: Recording, hero: number, duration: number): 
     const to = Math.min(timeAt(rec, hero, corner.u + 50), duration)
     const last = captions[captions.length - 1]
     if (!Number.isFinite(from) || from >= to || (last && from <= last.to)) continue
-    captions.push({ from, to, index: String(captions.length + 1).padStart(2, '0'), title: corner.name, body: '' })
+    captions.push({ from, to, index: String(captions.length + 1).padStart(2, '0'), title: corner.name, body: L('') })
   }
   return captions
 }

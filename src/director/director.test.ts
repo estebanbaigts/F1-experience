@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { ACTS, captionAt, damp } from './director'
+import { L } from '../i18n/lang'
 import { filmClock, filmStore, goToAct, nextAct, setPaused, tickFilm } from './film'
 
 describe('damp', () => {
@@ -15,8 +16,8 @@ describe('damp', () => {
 
 describe('captionAt', () => {
   const captions = [
-    { from: 0.1, to: 0.2, index: '01', title: 'a', body: '' },
-    { from: 0.3, to: 0.4, index: '02', title: 'b', body: '' },
+    { from: 0.1, to: 0.2, index: '01', title: L('a'), body: L('') },
+    { from: 0.3, to: 0.4, index: '02', title: L('b'), body: L('') },
   ]
   it('finds the caption covering a point, or -1 between captions', () => {
     expect(captionAt(captions, 0.15)).toBe(0)

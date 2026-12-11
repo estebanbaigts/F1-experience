@@ -112,6 +112,8 @@ Toujours ni saturation ni clic. Fichiers avant/après (avant, une seconde de sil
 
 ## 3. Fait récemment
 
+- Site en anglais par défaut, avec un bouton EN / FR dans la barre du haut ; le choix est retenu d'une visite à l'autre (`src/i18n/lang.ts`).
+- Départ sans coupure : la course prend le relais trois dixièmes de seconde après l'extinction des feux, et les voitures ne s'élancent qu'une fois.
 - Un seul tour de course continu, tiré au hasard à chaque visite, à la place des cinq actes de course. Trois zones du circuit ajoutées (Rivage, Pouhon, Stavelot) : le tour entier est maintenant modélisé.
 - Circuit découpé en sept zones chargées acte par acte, panneaux de sponsors repeints en panneaux neutres.
 - Dernier plan de l'acte VII : il était presque noir, car La Source n'était pas chargée alors que les voitures y roulent après la ligne. Corrigé.

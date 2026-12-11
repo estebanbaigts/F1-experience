@@ -89,6 +89,11 @@
   }
 }
 
+/* The language switch shares the button: the current language lit. */
+.option[data-on='true'] {
+  color: var(--white);
+}
+
 @media (max-width: 1180px) {
   /* Out of sight when the top bar is short of room, still the button's name. */
   .label {

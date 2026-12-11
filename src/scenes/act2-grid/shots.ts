@@ -1,5 +1,6 @@
 import type { Shot } from '../../cameras/shots'
 import type { Caption } from '../../director/director'
+import { L } from '../../i18n/lang'
 
 /**
  * Act II camera. Cars park with their origin between the axles, nose towards +Z.
@@ -27,28 +28,28 @@ export const ACT2_CAPTIONS: readonly Caption[] = [
     from: 0.08,
     to: 0.2,
     index: '01',
-    title: 'Spa-Francorchamps',
-    body: '7,004 km : le plus long circuit du calendrier.',
+    title: L('Spa-Francorchamps'),
+    body: L('7.004 km: the longest track on the calendar.', '7,004 km : le plus long circuit du calendrier.'),
   },
   {
     from: 0.38,
     to: 0.5,
     index: '02',
-    title: '350 kW électriques',
-    body: 'Presque autant que le V6.',
+    title: L('350 kW electric', '350 kW électriques'),
+    body: L('Almost as much as the V6.', 'Presque autant que le V6.'),
   },
   {
     from: 0.62,
     to: 0.82,
     index: '03',
-    title: 'Cinq feux rouges',
-    body: '',
+    title: L('Five red lights', 'Cinq feux rouges'),
+    body: L(''),
   },
   {
     from: 0.84,
     to: 0.92,
     index: '04',
-    title: 'Extinction des feux',
-    body: 'C’est vous qui choisissez le moment.',
+    title: L('Lights out'),
+    body: L('You choose the moment.', 'C’est vous qui choisissez le moment.'),
   },
 ]

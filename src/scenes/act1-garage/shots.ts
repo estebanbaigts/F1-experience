@@ -1,5 +1,6 @@
 import type { Shot } from '../../cameras/shots'
 import type { Caption } from '../../director/director'
+import { L } from '../../i18n/lang'
 import { GARAGE } from './config'
 
 /**
@@ -24,43 +25,43 @@ export const ACT1_CAPTIONS: readonly Caption[] = [
     from: 0.1,
     to: 0.22,
     index: '01',
-    title: 'Aileron avant',
-    body: 'S’ouvre en ligne droite, se referme au freinage.',
+    title: L('Front wing', 'Aileron avant'),
+    body: L('Opens on the straights, closes under braking.', 'S’ouvre en ligne droite, se referme au freinage.'),
   },
   {
     from: 0.25,
     to: 0.37,
     index: '02',
-    title: 'Roues de 18 pouces',
-    body: 'Pneus plus étroits : 280 mm devant, 375 mm derrière.',
+    title: L('18-inch wheels', 'Roues de 18 pouces'),
+    body: L('Narrower tyres: 280 mm at the front, 375 mm at the rear.', 'Pneus plus étroits : 280 mm devant, 375 mm derrière.'),
   },
   {
     from: 0.4,
     to: 0.52,
     index: '03',
-    title: 'Une voiture plus compacte',
-    body: '3,40 m d’empattement, 1,90 m de large, 768 kg.',
+    title: L('A more compact car', 'Une voiture plus compacte'),
+    body: L('3.40 m wheelbase, 1.90 m wide, 768 kg.', '3,40 m d’empattement, 1,90 m de large, 768 kg.'),
   },
   {
     from: 0.55,
     to: 0.67,
     index: '04',
-    title: 'Le cockpit',
-    body: 'Derrière le pilote, près de la moitié de la puissance est électrique.',
+    title: L('The cockpit', 'Le cockpit'),
+    body: L('Behind the driver, almost half the power is electric.', 'Derrière le pilote, près de la moitié de la puissance est électrique.'),
   },
   {
     from: 0.7,
     to: 0.82,
     index: '05',
-    title: 'Aileron arrière',
-    body: 'S’ouvre aussi en ligne droite : −55 % de traînée visés.',
+    title: L('Rear wing', 'Aileron arrière'),
+    body: L('Opens on the straights too: −55 % drag targeted.', 'S’ouvre aussi en ligne droite : −55 % de traînée visés.'),
   },
   {
     from: 0.85,
     to: 0.95,
     index: '06',
-    title: 'Prête',
-    body: '',
+    title: L('Ready', 'Prête'),
+    body: L(''),
   },
 ]
 

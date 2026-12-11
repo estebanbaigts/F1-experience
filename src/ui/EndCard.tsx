@@ -1,3 +1,4 @@
+import { L, useT } from '../i18n/lang'
 import { useStore } from '../lib/store'
 import { filmStore, goToAct } from '../director/film'
 import { getTeam } from '../data/teams'
@@ -15,12 +16,15 @@ export function EndCard() {
   const winner = tower[0] ? getTeam(tower[0].team) : undefined
   const team = useStore(raceDrawStore, (s) => s.team)
   const place = tower.findIndex((row) => row.team === team)
+  const t = useT()
 
   return (
     <section className={styles.root} data-visible={visible} aria-hidden={!visible}>
-      <p className={styles.kicker}>Arrivée</p>
+      <p className={styles.kicker}>{t(L('Finish', 'Arrivée'))}</p>
       <h2 className={styles.title}>{winner ? winner.name : 'Lights Out'}</h2>
-      {place >= 0 && <p className={styles.next}>Votre voiture : P{place + 1}</p>}
+      {place >= 0 && <p className={styles.next}>
+          {t(L('Your car', 'Votre voiture'))} : P{place + 1}
+        </p>}
       <div className={styles.actions}>
         <button
           className={styles.replay}
@@ -31,13 +35,13 @@ export function EndCard() {
           }}
           tabIndex={visible ? 0 : -1}
         >
-          Nouvelle course
+          {t(L('New race', 'Nouvelle course'))}
         </button>
         <button className={styles.replay} type="button" onClick={() => goToAct(GRID_ACT)} tabIndex={visible ? 0 : -1}>
-          Revoir celle-ci
+          {t(L('Watch it again', 'Revoir celle-ci'))}
         </button>
         <button className={styles.replay} type="button" onClick={() => goToAct(0)} tabIndex={visible ? 0 : -1}>
-          Changer de voiture
+          {t(L('Change car', 'Changer de voiture'))}
         </button>
       </div>
     </section>

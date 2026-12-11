@@ -3,8 +3,10 @@ import { uiStore } from '../../app/ui-store'
 import { FILM } from '../../director/director'
 import { filmStore } from '../../director/film'
 import { LIGHT_COUNT, startStore } from '../../director/startSequence'
+import { L, useT } from '../../i18n/lang'
 import { useStore } from '../../lib/store'
 import { raceStore } from '../../scenes/race/raceState'
+import { LangToggle } from '../LangToggle'
 import { SoundToggle } from '../SoundToggle'
 import { formatCountdown } from './format'
 import styles from './RaceHud.module.css'
@@ -36,7 +38,10 @@ export function RaceHud() {
   const countdown = useRaceClock()
   const start = useStore(startStore, (s) => s)
   const race = useStore(raceStore, (s) => s)
-  const session = race.live ? (race.finished ? 'Arrivée' : `Tour ${race.lap} / ${LAPS}`) : (FILM[act]?.session ?? FILM[0].session)
+  const t = useT()
+  const session = race.live
+    ? t(race.finished ? L('Finish', 'Arrivée') : L(`Lap ${race.lap} / ${LAPS}`, `Tour ${race.lap} / ${LAPS}`))
+    : t((FILM[act] ?? FILM[0]).session)
 
   // In the garage the five lights are the brand mark, lit at the reveal. On the grid they mirror
   // the gantry, which the visitor runs.
@@ -49,8 +54,8 @@ export function RaceHud() {
       : !onGrid
         ? countdown
         : start.lit > 0
-          ? `Feux ${start.lit} / ${LIGHT_COUNT}`
-          : 'Grille formée'
+          ? t(L(`Lights ${start.lit} / ${LIGHT_COUNT}`, `Feux ${start.lit} / ${LIGHT_COUNT}`))
+          : t(L('Grid formed', 'Grille formée'))
 
   return (
     <header className={styles.root} data-revealed={revealed}>
@@ -67,6 +72,7 @@ export function RaceHud() {
           ))}
         </span>
         <SoundToggle />
+        <LangToggle />
       </div>
 
       <dl className={styles.data}>
@@ -77,19 +83,19 @@ export function RaceHud() {
         {race.live ? (
           <>
             <div className={styles.cell}>
-              <dt>Vitesse</dt>
+              <dt>{t(L('Speed', 'Vitesse'))}</dt>
               <dd className={styles.tabular}>
                 {race.speed} km/h{race.overtake && <span className={styles.badge}>Overtake</span>}
               </dd>
             </div>
             <div className={styles.cell} data-priority="low">
-              <dt>Écart P1-P2</dt>
+              <dt>{t(L('Gap P1-P2', 'Écart P1-P2'))}</dt>
               <dd className={`${styles.tabular} ${styles.live}`}>{race.gap < 0 ? '—' : `+${race.gap.toFixed(2)} s`}</dd>
             </div>
           </>
         ) : (
           <div className={styles.cell}>
-            <dt>Départ</dt>
+            <dt>{t(L('Start', 'Départ'))}</dt>
             <dd className={`${styles.tabular} ${styles.live}`}>{departure}</dd>
           </div>
         )}

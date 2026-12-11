@@ -81,7 +81,7 @@ describe('the lap', () => {
       expect(c.from).toBeGreaterThanOrEqual(0)
       expect(c.to).toBeLessThanOrEqual(1)
       expect(c.from).toBeLessThan(c.to)
-      expect(c.body).toBe('')
+      expect(c.body.en).toBe('')
       if (i > 0) expect(c.from).toBeGreaterThan(race.captions[i - 1]!.to)
     })
   })

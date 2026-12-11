@@ -2,6 +2,7 @@ import { useEffect } from 'react'
 import { useQuality } from '../app/quality-store'
 import { audioStore, setVoiceCount, toggleSound } from '../audio/audio'
 import type { QualityTier } from '../config/quality'
+import { L, useT } from '../i18n/lang'
 import { useStore } from '../lib/store'
 import styles from './SoundToggle.module.css'
 
@@ -15,6 +16,7 @@ const VOICES: Readonly<Record<QualityTier, number>> = { high: 8, medium: 6, low:
 export function SoundToggle() {
   const { supported, enabled } = useStore(audioStore, (s) => s)
   const { tier } = useQuality()
+  const t = useT()
 
   useEffect(() => {
     setVoiceCount(VOICES[tier])
@@ -39,7 +41,7 @@ export function SoundToggle() {
       data-on={enabled}
       onClick={toggleSound}
       aria-keyshortcuts="M"
-      title="Raccourci : M"
+      title={t(L('Shortcut: M', 'Raccourci : M'))}
     >
       <svg className={styles.speaker} viewBox="0 0 12 12" aria-hidden="true">
         <path d="M1 4.2h2.4L6.6 1.5v9L3.4 7.8H1z" fill="currentColor" />
@@ -51,7 +53,7 @@ export function SoundToggle() {
         <span />
         <span />
       </span>
-      <span className={styles.label}>{enabled ? 'Couper le son' : 'Activer le son'}</span>
+      <span className={styles.label}>{t(enabled ? L('Mute', 'Couper le son') : L('Enable sound', 'Activer le son'))}</span>
     </button>
   )
 }

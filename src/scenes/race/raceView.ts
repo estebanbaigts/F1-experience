@@ -1,3 +1,4 @@
+import { L, type Text } from '../../i18n/lang'
 import { createStore } from '../../lib/store'
 
 /**
@@ -6,12 +7,12 @@ import { createStore } from '../../lib/store'
  */
 export type RaceView = 'director' | 'chase' | 'onboard' | 'tv' | 'free'
 
-export const VIEWS: readonly { readonly id: RaceView; readonly label: string }[] = [
-  { id: 'director', label: 'Réalisation' },
-  { id: 'chase', label: 'Poursuite' },
-  { id: 'onboard', label: 'Embarquée' },
-  { id: 'tv', label: 'Bord de piste' },
-  { id: 'free', label: 'Libre' },
+export const VIEWS: readonly { readonly id: RaceView; readonly label: Text }[] = [
+  { id: 'director', label: L('Director', 'Réalisation') },
+  { id: 'chase', label: L('Chase', 'Poursuite') },
+  { id: 'onboard', label: L('Onboard', 'Embarquée') },
+  { id: 'tv', label: L('Trackside', 'Bord de piste') },
+  { id: 'free', label: L('Free', 'Libre') },
 ]
 
 export const raceView = createStore({

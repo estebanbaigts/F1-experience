@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { getTeam } from '../../data/teams'
 import { filmStore } from '../../director/film'
+import { L, useT } from '../../i18n/lang'
 import { useStore } from '../../lib/store'
 import { currentLap, RACE_ACT } from '../../scenes/race/lap'
 import { raceStore } from '../../scenes/race/raceState'
@@ -20,6 +21,7 @@ export function TimingTower() {
   const race = act === RACE_ACT && live ? currentLap() : undefined
   const teams = race?.scenario.cars.map((c) => c.team) ?? []
   const [open, setOpen] = useState(false)
+  const t = useT()
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -35,9 +37,9 @@ export function TimingTower() {
   if (!live || !race || tower.length === 0) return null
 
   return (
-    <aside className={styles.root} data-open={open} aria-label="Classement : choisir la voiture suivie">
+    <aside className={styles.root} data-open={open} aria-label={t(L('Standings: pick the car to follow', 'Classement : choisir la voiture suivie'))}>
       <button type="button" className={styles.head} aria-expanded={open} onClick={() => setOpen(!open)}>
-        Tour {race.lap}
+        {t(L('Lap', 'Tour'))} {race.lap}
         <span className={styles.more} aria-hidden="true">
           {open ? '−' : '+'}
         </span>
@@ -64,7 +66,7 @@ export function TimingTower() {
                   {team.code}
                   {twin && <span className={styles.nth}>{nth}</span>}
                 </span>
-                <span className={styles.gap}>{position === 0 ? 'Tête' : `+${row.gap.toFixed(1)}`}</span>
+                <span className={styles.gap}>{position === 0 ? t(L('Leader', 'Tête')) : `+${row.gap.toFixed(1)}`}</span>
               </button>
             </li>
           )
