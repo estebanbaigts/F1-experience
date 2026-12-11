@@ -39,11 +39,21 @@
 
 ### 1.2 Le son
 
-**Fait :** ambiance du box, moteurs, pneus, vibreurs, vent, foule et feux de départ, entièrement synthétisés (`src/audio/`, choix détaillés dans [01-research.md §12](./01-research.md)).
+**Fait :** moteurs tirés d'un vrai V6 turbo hybride (boucles de Monza 2014, CC0) ; ambiance du box, turbo, moteur électrique, pneus, vibreurs, vent, foule et feux de départ synthétisés (`src/audio/`, choix détaillés dans [01-research.md §12](./01-research.md)).
+
+**Contrôle du 11 décembre 2026.** Chaque scène est rendue hors ligne par le moteur sonore du site lui-même (mêmes voitures, mêmes caméras), puis mesurée. Fichiers d'écoute envoyés au porteur du projet : box, grille et départ, actes III à VII, et l'acte IV en caméra embarquée et en poursuite.
+
+| Mesure | Résultat |
+|---|---|
+| Saturation, clics, trous | Aucun ; crêtes entre −5,5 et −1,1 dBFS |
+| Volume perçu (LUFS intégré) | Box −18,6 ; grille et départ −12,8 ; actes III à VII −14,0 à −16,7 ; embarquée −11,9 et poursuite −11,5 (acte IV, −14,9 en réalisation) |
+| Répétition des boucles | Pas de motif régulier décelable dans l'enveloppe (corrélation ≤ 0,10) |
+| Équilibre | 70 à 80 % de l'énergie des courses entre 250 et 1 000 Hz (la fréquence d'allumage d'un V6 à 10 000–12 000 tr/min est de 500 à 600 Hz) ; **presque rien au-dessus de 4 kHz** (0,7 à 2,5 %) et rien au-dessus de 12 kHz. Cela vient des boucles elles-mêmes, pas du site |
 
 **Reste :**
 
-- Validation **à l'écoute** : seuls les spectrogrammes et les niveaux ont été contrôlés.
+- Validation **à l'écoute** par le porteur du projet, avec ces questions : le moteur sonne-t-il comme une F1 ou comme un enregistrement lointain et étouffé (aigus) ? Le passage du box (calme) à la grille (+6 LU) est-il trop brusque ? Les caméras embarquée et poursuite, 3 LU plus fortes que la réalisation, doivent-elles être ramenées au même niveau ? La foule synthétique sonne-t-elle comme un souffle ?
+- Si les aigus manquent : refaire les boucles depuis l'enregistrement d'origine en filtrant moins, ou ajouter une couche d'harmoniques aiguës au moteur.
 - Mesure du coût processeur sur téléphone : quatre voitures audibles à la fois en qualité basse.
 - Option : une ambiance de foule enregistrée, depuis Freesound et en CC0 seulement, si la foule synthétique sonne trop comme un souffle.
 
