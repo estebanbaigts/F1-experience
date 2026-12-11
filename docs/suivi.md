@@ -90,8 +90,10 @@ Toujours ni saturation ni clic. Fichiers avant/après (avant, une seconde de sil
 |---|---|
 | Les moteurs sont trop étouffés, il faudrait un son plus aigu | **Fait** (voir 1.2) : boucles lues à leur vraie fréquence d'allumage et aigus reconstruits |
 | Le film fait des pauses, s'arrête et repart : il faudrait un tour entier, généré au hasard, pas toujours la Red Bull devant ni la Mercedes en tête | **Fait** : un seul tour continu de Spa, du départ au drapeau, sans coupure entre les actes. À chaque visite, la grille (deux voitures par écurie), le rythme de chaque voiture, les temps de réaction et la réalisation sont tirés au hasard ; `?course=<nombre>` rejoue un tirage. Le simulateur fait la course lui-même après le départ : aspiration, dépassements en sortie de sillage, Overtake Mode dans ses zones. Sur 200 tirages : le poleman gagne un peu plus d'une fois sur deux, 1,5 changement de place en moyenne, chaque écurie gagne entre 43 et 58 fois, aucune voiture ne se touche |
-| Pouvoir choisir la voiture du box : Red Bull, Ferrari, Audi ou Mercedes | En cours |
-| Beaucoup trop de texte à l'écran | En cours |
+| Pouvoir choisir la voiture du box : Red Bull, Ferrari, Audi ou Mercedes | **Fait** : quatre boutons au box ; la voiture choisie est aussi celle suivie en course. La voiture de départ du box est tirée au hasard |
+| Beaucoup trop de texte à l'écran | **Fait** : légendes du box réduites à une ligne, grille ramenée de six à quatre légendes, plus de surtitre « Acte I », bandeau du haut réduit à la session et au départ (puis vitesse et écart), aide du box masquée après le premier geste, plus de phrase d'aide sur la grille |
+| Plus de son après l'arrivée | **Fait** : la course s'éteint en fondu avec le carton de fin |
+| « LIGHTS OUT » en rouge | **Fait** : titre et logo du bandeau en rouge signal |
 | Évaluer le processeur graphique, le processeur, les FPS et l'adaptation au téléphone | En cours |
 
 ## 2. Défauts connus

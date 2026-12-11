@@ -6,7 +6,7 @@ import { LIGHT_COUNT, startStore } from '../../director/startSequence'
 import { useStore } from '../../lib/store'
 import { raceStore } from '../../scenes/race/raceState'
 import { SoundToggle } from '../SoundToggle'
-import { formatClock, formatCountdown } from './format'
+import { formatCountdown } from './format'
 import styles from './RaceHud.module.css'
 
 /** Fictional pre-race countdown: the start is 24 minutes after the visitor arrives. */
@@ -23,17 +23,17 @@ function useRaceClock() {
     const id = window.setInterval(() => setState((s) => ({ ...s, now: new Date() })), 1000)
     return () => window.clearInterval(id)
   }, [])
-  return { clock: formatClock(state.now), countdown: formatCountdown((state.startAt - state.now.getTime()) / 1000) }
+  return formatCountdown((state.startAt - state.now.getTime()) / 1000)
 }
 
 /**
- * Broadcast-style top bar: wordmark, race session, local time, start countdown, conditions.
+ * Broadcast-style top bar: wordmark, race session, start countdown; speed and gap in the race.
  * Stays for the whole film; the session follows the act.
  */
 export function RaceHud() {
   const revealed = useStore(uiStore, (s) => s.revealed)
   const act = useStore(filmStore, (s) => s.act)
-  const { clock, countdown } = useRaceClock()
+  const countdown = useRaceClock()
   const start = useStore(startStore, (s) => s)
   const race = useStore(raceStore, (s) => s)
   const session = race.live ? (race.finished ? 'Arrivée' : `Tour ${race.lap} / ${LAPS}`) : (FILM[act]?.session ?? FILM[0].session)
@@ -74,10 +74,6 @@ export function RaceHud() {
           <dt>Session</dt>
           <dd>{session}</dd>
         </div>
-        <div className={styles.cell} data-priority="low">
-          <dt>Heure locale</dt>
-          <dd className={styles.tabular}>{clock}</dd>
-        </div>
         {race.live ? (
           <>
             <div className={styles.cell}>
@@ -97,10 +93,6 @@ export function RaceHud() {
             <dd className={`${styles.tabular} ${styles.live}`}>{departure}</dd>
           </div>
         )}
-        <div className={styles.cell} data-priority="low">
-          <dt>Piste / Air</dt>
-          <dd className={styles.tabular}>31° / 24°</dd>
-        </div>
       </dl>
     </header>
   )

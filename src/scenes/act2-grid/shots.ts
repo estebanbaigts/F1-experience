@@ -3,9 +3,9 @@ import type { Caption } from '../../director/director'
 
 /**
  * Act II camera. Cars park with their origin between the axles, nose towards +Z.
- * P1 (Mercedes) at (−4.9, −25.0), P2 (Red Bull) at (1.9, −33.6), P4 (Audi) at (1.0, −49.4).
+ * P1 at (−4.9, −25.0), P2 at (1.9, −33.6), P4 at (1.0, −49.4).
  * From the dark: a high wide shot over the grid, down along the right-hand column, close on the
- * Red Bull, a long lens up the grid from ahead of the pole, then the pole driver's view of the
+ * P2 car, a long lens up the grid from ahead of the pole, then the pole driver's view of the
  * gantry while the lights come on and go out. The flyover runs on its own; the visitor switches
  * the lights on and calls lights out (procedure.ts).
  */
@@ -28,41 +28,27 @@ export const ACT2_CAPTIONS: readonly Caption[] = [
     to: 0.2,
     index: '01',
     title: 'Spa-Francorchamps',
-    body: '7,004 km à travers les Ardennes : le plus long circuit du calendrier 2026.',
-  },
-  {
-    from: 0.23,
-    to: 0.35,
-    index: '02',
-    title: 'Onze écuries',
-    body: '22 monoplaces sur la grille en 2026 : Cadillac devient la onzième équipe.',
+    body: '7,004 km : le plus long circuit du calendrier.',
   },
   {
     from: 0.38,
     to: 0.5,
-    index: '03',
+    index: '02',
     title: '350 kW électriques',
-    body: 'Le MGU-K passe de 120 à 350 kW, presque autant que le V6 thermique (environ 400 kW). Le MGU-H disparaît.',
-  },
-  {
-    from: 0.52,
-    to: 0.6,
-    index: '04',
-    title: 'Carburant 100 % durable',
-    body: 'Il provient de carbone capté, de déchets ou de biomasse non alimentaire.',
+    body: 'Presque autant que le V6.',
   },
   {
     from: 0.62,
     to: 0.82,
-    index: '05',
+    index: '03',
     title: 'Cinq feux rouges',
-    body: 'Ils s’allument un par un, à une seconde d’intervalle.',
+    body: '',
   },
   {
     from: 0.84,
     to: 0.92,
-    index: '06',
+    index: '04',
     title: 'Extinction des feux',
-    body: 'Ils s’éteignent tous ensemble, après un délai que personne ne connaît à l’avance. Ce moment, c’est vous qui le choisissez.',
+    body: 'C’est vous qui choisissez le moment.',
   },
 ]

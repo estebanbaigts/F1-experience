@@ -22,8 +22,8 @@ const path = new CameraPath(ACT2_SHOTS)
 /** A whole circuit in view: the lens reaches much further than in the garage. */
 const CLIP = { near: 0.2, far: 1600 }
 /** Captions shown while the lights come on, and once they are all on. */
-const LIGHTS_CAPTION = 4
-const ARMED_CAPTION = 5
+const LIGHTS_CAPTION = 2
+const ARMED_CAPTION = 3
 /** Seconds from the first light to the moment lights out may be called. */
 const TO_ARMED = (LIGHT_COUNT - 1) * START.gap + START.hold
 

@@ -36,6 +36,8 @@ function primaryAction(): void {
  */
 export function Controls() {
   const revealed = useStore(uiStore, (s) => s.revealed)
+  // The garage hint goes once the visitor has tried the camera.
+  const explored = useStore(uiStore, (s) => s.explored)
   const { act, paused, ended } = useStore(filmStore, (s) => s)
   const start = useStore(startStore, (s) => s)
   const view = useStore(raceView, (s) => s.view)
@@ -90,7 +92,7 @@ export function Controls() {
                 )
               })}
             </div>
-            <p className={styles.hint}>Glisser : tourner · Molette : zoom · Points : détails</p>
+            {!explored && <p className={styles.hint}>Glisser : tourner · Molette : zoom</p>}
             <button type="button" className={styles.primary} onClick={leaveGarage}>
               Rejoindre la grille
             </button>
@@ -98,12 +100,9 @@ export function Controls() {
         )}
 
         {act === GRID_ACT && start.phase === 'waiting' && (
-          <>
-            <p className={styles.hint}>Vous êtes le directeur de course</p>
-            <button type="button" className={styles.primary} onClick={askForLights} aria-keyshortcuts="Space">
-              Allumer les feux <kbd>Espace</kbd>
-            </button>
-          </>
+          <button type="button" className={styles.primary} onClick={askForLights} aria-keyshortcuts="Space">
+            Allumer les feux <kbd>Espace</kbd>
+          </button>
         )}
         {act === GRID_ACT && start.phase === 'lighting' && (
           <button type="button" className={styles.primary} disabled aria-live="polite">

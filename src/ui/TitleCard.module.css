@@ -27,26 +27,6 @@
   padding-bottom: clamp(24px, 5vh, 64px);
 }
 
-.act {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  margin: 0 0 18px;
-  font-family: var(--font-mono);
-  font-size: 12px;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  color: var(--white);
-}
-
-.signal {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: var(--signal);
-  box-shadow: 0 0 12px var(--signal);
-}
-
 .headline {
   margin: 0;
   color: var(--signal);
@@ -86,7 +66,6 @@
 }
 
 /* Reveal choreography: everything waits for the lights. */
-.act,
 .sub,
 .bottom {
   opacity: 0;
@@ -110,14 +89,11 @@
   transition-delay: 0.22s;
 }
 
-.root[data-revealed='true'] :is(.act, .sub, .bottom) {
+.root[data-revealed='true'] :is(.sub, .bottom) {
   opacity: 1;
   transform: none;
 }
 
-.root[data-revealed='true'] .act {
-  transition-delay: 0.5s;
-}
 .root[data-revealed='true'] .sub {
   transition-delay: 0.8s;
 }
@@ -141,7 +117,6 @@
 
 @media (prefers-reduced-motion: reduce) {
   .line > span,
-  .act,
   .sub,
   .bottom {
     transition-duration: 0.4s;

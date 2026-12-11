@@ -18,7 +18,7 @@ export function Captions({ captions }: { captions: readonly Caption[] }) {
             {caption.index} <span>/ {String(captions.length).padStart(2, '0')}</span>
           </p>
           <h2 className={styles.title}>{caption.title}</h2>
-          <p className={styles.body}>{caption.body}</p>
+          {caption.body && <p className={styles.body}>{caption.body}</p>}
         </article>
       )}
     </div>

@@ -14,10 +14,6 @@ export function TitleCard() {
   return (
     <div className={styles.root} data-revealed={revealed} data-left={left}>
       <div className={styles.title}>
-        <p className={styles.act}>
-          <span className={styles.signal} aria-hidden="true" />
-          Acte I — The Garage
-        </p>
         <h1 className={styles.headline}>
           <span className={styles.line}>
             <span>Lights</span>

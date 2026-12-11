@@ -1,11 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { formatClock, formatCountdown } from './format'
-
-describe('formatClock', () => {
-  it('pads hours, minutes and seconds', () => {
-    expect(formatClock(new Date(2026, 2, 8, 7, 4, 9))).toBe('07:04:09')
-  })
-})
+import { formatCountdown } from './format'
 
 describe('formatCountdown', () => {
   it('shows minutes and seconds under an hour', () => {
