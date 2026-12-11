@@ -62,8 +62,6 @@ export const OVERTAKE_ZONES: readonly OvertakeZone[] = [
 const SIMULATED = 150
 /** Seconds the race goes on once the visitor's car has crossed the line. */
 const AFTER_LINE = 6
-/** Seconds of the start shown from the grid before the race takes over (act2-grid/procedure.ts). */
-export const FROM_GRID = 2
 /** Light at the start of the race; the sun is already low over the Ardennes. */
 const DUSK = 0.15
 

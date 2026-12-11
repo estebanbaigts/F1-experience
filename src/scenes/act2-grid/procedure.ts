@@ -12,8 +12,11 @@ export const GRID_VIEW = {
   lights: 0.66,
   /** Path position once all five lights are on. */
   armed: 0.8,
-  /** Seconds of launch shown from the grid before the race cuts in (Act III picks up at this time). */
-  hold: 2,
+  /**
+   * Seconds between lights out and the race taking over (Act III picks up at this time): just
+   * long enough to see the gantry go dark and hear it. The cars launch in the race, once.
+   */
+  hold: 0.3,
   /** Fade in from Act I's black, seconds. */
   fadeIn: 1.6,
 } as const
