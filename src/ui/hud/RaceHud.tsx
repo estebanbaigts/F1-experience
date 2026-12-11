@@ -3,6 +3,7 @@ import { uiStore } from '../../app/ui-store'
 import { directorStore, FILM } from '../../director/director'
 import { LIGHT_COUNT, startStore } from '../../director/startSequence'
 import { useStore } from '../../lib/store'
+import { raceStore } from '../../scenes/race/raceState'
 import { formatClock, formatCountdown } from './format'
 import styles from './RaceHud.module.css'
 
@@ -10,6 +11,8 @@ import styles from './RaceHud.module.css'
 const START_IN = 24 * 60
 /** Index of the grid act, where the HUD follows the start sequence. */
 const GRID_ACT = 1
+/** Race distance at Spa (docs/01-research.md). */
+const LAPS = 44
 
 /** Ticks once per second; the start time is fixed on mount. */
 function useRaceClock() {
@@ -30,12 +33,13 @@ export function RaceHud() {
   const act = useStore(directorStore, (s) => s.act)
   const { clock, countdown } = useRaceClock()
   const start = useStore(startStore, (s) => s)
-  const session = FILM[act]?.session ?? FILM[0].session
+  const race = useStore(raceStore, (s) => s)
+  const session = race.live ? (race.finished ? 'Arrivée' : `Tour ${race.lap} / ${LAPS}`) : (FILM[act]?.session ?? FILM[0].session)
 
   // In the garage the five lights are the brand mark, lit at the reveal. On the grid they mirror
   // the gantry, and the countdown runs with the scroll down to the start.
   const onGrid = act === GRID_ACT
-  const lights = Array.from({ length: LIGHT_COUNT }, (_, i) => (onGrid ? !start.out && i < start.lit : revealed))
+  const lights = Array.from({ length: LIGHT_COUNT }, (_, i) => (onGrid ? !start.out && i < start.lit : revealed && !race.live))
   const departure = !onGrid
     ? countdown
     : start.out
@@ -69,10 +73,25 @@ export function RaceHud() {
           <dt>Heure locale</dt>
           <dd className={styles.tabular}>{clock}</dd>
         </div>
-        <div className={styles.cell}>
-          <dt>Départ</dt>
-          <dd className={`${styles.tabular} ${styles.live}`}>{departure}</dd>
-        </div>
+        {race.live ? (
+          <>
+            <div className={styles.cell}>
+              <dt>Vitesse</dt>
+              <dd className={styles.tabular}>
+                {race.speed} km/h{race.overtake && <span className={styles.badge}>Overtake</span>}
+              </dd>
+            </div>
+            <div className={styles.cell} data-priority="low">
+              <dt>Écart P1-P2</dt>
+              <dd className={`${styles.tabular} ${styles.live}`}>{race.gap < 0 ? '—' : `+${race.gap.toFixed(2)} s`}</dd>
+            </div>
+          </>
+        ) : (
+          <div className={styles.cell}>
+            <dt>Départ</dt>
+            <dd className={`${styles.tabular} ${styles.live}`}>{departure}</dd>
+          </div>
+        )}
         <div className={styles.cell} data-priority="low">
           <dt>Piste / Air</dt>
           <dd className={styles.tabular}>31° / 24°</dd>

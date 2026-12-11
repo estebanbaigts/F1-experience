@@ -5,19 +5,24 @@ export const FILM = [
   { numeral: 'I', title: 'The Garage', session: 'Box · Avant-course' },
   { numeral: 'II', title: 'The Starting Grid', session: 'Grille de départ' },
   { numeral: 'III', title: 'Lights Out', session: 'Tour 1' },
-  { numeral: 'IV', title: 'The Battle', session: 'Tour 38' },
-  { numeral: 'V', title: 'The Overtake', session: 'Tour 51' },
+  { numeral: 'IV', title: 'The Battle', session: 'Tour 31' },
+  { numeral: 'V', title: 'The Overtake', session: 'Tour 42' },
   { numeral: 'VI', title: 'The Final Lap', session: 'Dernier tour' },
   { numeral: 'VII', title: 'The Finish', session: 'Arrivée' },
 ] as const
 
 /**
- * The acts produced so far, in order. Each occupies `screens` viewport heights of scroll.
- * Acts not built yet are not listed: the page never scrolls into an empty scene.
+ * The acts, in film order (FILM). Each occupies `screens` viewport heights of scroll; a race act
+ * plays about two and a half seconds of race per screen.
  */
 export const ACTS = [
   { id: 'garage', screens: 7 },
   { id: 'grid', screens: 7 },
+  { id: 'lights-out', screens: 8 },
+  { id: 'battle', screens: 5 },
+  { id: 'overtake', screens: 6 },
+  { id: 'final-lap', screens: 5 },
+  { id: 'finish', screens: 6 },
 ] as const
 
 /** A technical caption shown over a stretch of an act (`from`/`to` in act-local progress). */

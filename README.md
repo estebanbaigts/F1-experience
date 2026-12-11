@@ -27,6 +27,16 @@ Phase 2 — Direction artistique : [docs/03-art-direction.md](docs/03-art-direct
 
 Phase 3 — Prototype : acte I jouable dans un box d'écurie animé (équipe au travail, écrans de télémétrie en direct, équipements, pit lane de nuit), caméra pilotée par le scroll, HUD façon retransmission, chapitres en bas d'écran.
 
-Phase 4 — Acte II : la grille de départ de Spa-Francorchamps au crépuscule, huit voitures dans leurs emplacements, les cinq feux pilotés par le scroll (synchronisés avec le HUD), puis l'extinction des feux et le départ. Actes III à VII en production.
+Phase 4 — Acte II : la grille de départ de Spa-Francorchamps au crépuscule, huit voitures dans leurs emplacements, les cinq feux pilotés par le scroll (synchronisés avec le HUD), puis l'extinction des feux et le départ.
+
+Phase 5 — Actes III à VII : la course, sur sept zones du vrai tracé.
+
+- **III, Lights Out** : départ et premier virage.
+- **IV, The Battle** : Eau Rouge et Kemmel.
+- **V, The Overtake** : en Overtake Mode, aux Combes.
+- **VI, The Final Lap** : Blanchimont et le Bus Stop.
+- **VII, The Finish** : recharge, drapeau à damier, carton de fin.
+
+Les voitures sont animées par un simulateur déterministe : puissance 2026, aspiration, freinage, voitures qui ne se touchent pas. Le scroll pilote le temps de la course, et la caméra enchaîne des plans façon retransmission. La course est imaginaire ; les faits techniques des légendes sont sourcés dans [docs/01-research.md](docs/01-research.md).
 
 Crédits et licences des assets : [CREDITS.md](CREDITS.md)

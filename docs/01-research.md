@@ -115,3 +115,29 @@ Choix de mise en scène, sans valeur documentaire : le crépuscule (les courses 
 | Monoplace 2026 : ≈ 400 kW (V6) + 350 kW (MGU-K) | voir §9 |
 
 Hypothèses du modèle, sans valeur documentaire : adhérence et appui calibrés sur ce temps (plafond latéral de 6 g), freinage de 1,2 g plus l'appui, vitesse de pointe de 331 km/h. Le rythme de course (`RACE_PACE`, 1:44.2) suppose le carburant à bord et des pneus usés ; ce n'est pas une mesure.
+
+## 11. Actes III à VII : faits utilisés dans les légendes
+
+La course est imaginaire : les positions, les dépassements et l'écart à l'arrivée sont mis en scène. Les légendes n'affirment comme faits que les points ci-dessous ; les vitesses suivies de « dans notre modèle » sont des sorties du simulateur, pas des mesures.
+
+| Fait | Source |
+|---|---|
+| Grand Prix de Belgique : 44 tours de 7,004 km (308 km) | [F1 – circuit 2026](https://www.formula1.com/en/racing/2026/belgium/circuit) |
+| Pneus 280 / 375 mm, masse minimale 768 kg, −30 % d'appui et −55 % de traînée visés | voir §1 |
+| Eau Rouge – Raidillon : jusqu'à 17 % de pente, environ 40 m de dénivelé, passé à fond | [Ferrari – Spa-Francorchamps](https://www.ferrari.com/hypercar/spa-francorchamps), [Motorsport – Eau Rouge reste à fond](https://www.motorsport.com/f1/news/eau-rouge-remains-flat-out-revamped-spa/10356968/) |
+| *Corner Mode* (ailerons en position d'appui) et *Straight Mode* (ailerons avant et arrière ouverts sur les lignes droites désignées, pour tous) | [Motor Sport – les noms des modes](https://www.motorsportmagazine.com/articles/single-seaters/f1/explained-the-new-mode-names-for-active-aero-and-energy-boost-for-f1-2026/), [Silverstone – l'aéro active](https://www.silverstone.co.uk/news/active-aero-explained-f101-beginners-guide-f1s-aerodynamics-2026) |
+| *Overtake Mode* : énergie électrique supplémentaire à moins d'une seconde de la voiture de devant ; il remplace le DRS | [McLaren – le règlement 2026](https://www.mclaren.com/racing/formula-1/2026/explaining-f1s-new-2026-regulations/), [Silverstone – Overtake Mode](https://www.silverstone.co.uk/index.php/news/overtake-mode-explained-f101-beginners-guide-f1s-new-overtaking-aid) |
+| La puissance du MGU-K décroît à haute vitesse ; en Overtake Mode, les 350 kW restent disponibles plus longtemps (jusque vers 337–340 km/h, puis décroissance jusqu'à 355 km/h) | [PlanetF1 – Overtake Mode](https://www.planetf1.com/news/explained-how-f1-new-overtaking-mode-will-work), [The Race – les moteurs 2026](https://www.the-race.com/formula-1/f1-2026-new-power-unit-engine-rules-explained/) |
+| Les feux arrière clignotent quand la voiture recharge sa batterie (le MGU-K récupère pendant que le V6 pousse) | [The Race – les feux arrière](https://www.the-race.com/formula-1/f1-2026-cars-what-flashing-rear-lights-mean/), [Motorsport – feux LED et énergie](https://www.motorsport.com/f1/news/how-rear-led-lights-can-indicate-energy-levels-on-f1-2026-cars/10802543/), [Honda – le règlement 2026](https://global.honda/en/F1/features/2026_Commentary/regulations/) |
+| L'énergie récupérable par tour est plafonnée, et ce plafond a été revu en cours de saison | [F1 – ajustements du règlement 2026](https://www.formula1.com/en/latest/article/refinements-to-2026-f1-regulations-agreed-by-all-stakeholders.1xA0TRau0DvyId6R7oZjFv), [Motor Sport – les changements de mi-saison](https://www.motorsportmagazine.com/articles/single-seaters/f1/2026-f1-mid-season-rules-changes-whats-been-agreed-and-why/) |
+
+**Points non tranchés.** Les sources divergent sur les seuils exacts de l'Overtake Mode (337, 338 ou 340 km/h) et sur la valeur du plafond d'énergie (7, 8 ou 8,5 MJ selon l'article et le circuit). Les légendes ne citent donc aucun de ces chiffres. Le texte du règlement technique de la FIA reste la référence à vérifier.
+
+**Hypothèses du simulateur** (`src/scenes/race/sim.ts`), sans valeur documentaire :
+
+- **Moteur** : ≈ 400 kW (V6) + 350 kW (MGU-K) pour ≈ 850 kg avec carburant.
+- **MGU-K** : décroissance linéaire de 290 à 345 km/h, ou de 337 à 355 km/h en Overtake Mode.
+- **Recharge** : réduit la part électrique.
+- **Aspiration** : jusqu'à 15 % de traînée en moins à moins de 45 m.
+- **Freinage et virages** : profil de vitesse calibré au §10.
+- **Récit** : positions de départ reprises de la grille de l'acte II, puis trajectoires latérales, rythmes et moments d'Overtake Mode écrits à la main.

@@ -12,6 +12,9 @@ import { ACT1_CAPTIONS } from '../scenes/act1-garage/shots'
 import { Act2Grid } from '../scenes/act2-grid/Act2Grid'
 import { preloadGrid } from '../scenes/act2-grid/preload'
 import { ACT2_CAPTIONS } from '../scenes/act2-grid/shots'
+import { RACE_ACTS, raceActOf } from '../scenes/race/acts'
+import { preloadRace } from '../scenes/race/preload'
+import { RaceScene } from '../scenes/race/RaceScene'
 import { Captions } from '../ui/Captions'
 import { EndCard } from '../ui/EndCard'
 import { FilmTimeline } from '../ui/FilmTimeline'
@@ -26,7 +29,7 @@ import { uiStore } from './ui-store'
 const DPR_STEPS = 4
 
 /** Captions of each act, in film order (ACTS). */
-const CAPTIONS: readonly (readonly Caption[])[] = [ACT1_CAPTIONS, ACT2_CAPTIONS]
+const CAPTIONS: readonly (readonly Caption[])[] = [ACT1_CAPTIONS, ACT2_CAPTIONS, ...RACE_ACTS.map((r) => r.captions)]
 
 /** Rendered while an act's assets download: lets the loader show itself. */
 function Waiting() {
@@ -45,11 +48,17 @@ export default function Experience() {
   const act = useStore(directorStore, (s) => s.act)
   const revealed = useStore(uiStore, (s) => s.revealed)
   const captions = CAPTIONS[act] ?? ACT1_CAPTIONS
+  const race = raceActOf(act)
 
-  // Once the garage is on screen, the next act downloads in the background.
+  // Once the garage is on screen, the next act downloads in the background; from the grid on,
+  // each act fetches the circuit zones and cars of the one after it.
   useEffect(() => {
     if (revealed) preloadGrid()
   }, [revealed])
+  useEffect(() => {
+    const next = raceActOf(act + 1)
+    if (act >= 1 && next) preloadRace(next)
+  }, [act])
 
   return (
     <>
@@ -63,10 +72,11 @@ export default function Experience() {
         >
           <color attach="background" args={['#050506']} />
           <DirectorFrame />
-          {/* One act on stage at a time; both are dark where they meet, so the swap is invisible. */}
+          {/* One act on stage at a time: the garage and the grid meet in the dark, the race acts cut. */}
           <Suspense fallback={<Waiting />}>
             {act === 0 && <Act1Garage />}
             {act === 1 && <Act2Grid />}
+            {race && <RaceScene key={race.act} race={race} />}
           </Suspense>
           <PostFX />
           <PerformanceMonitor

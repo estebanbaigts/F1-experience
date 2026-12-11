@@ -98,6 +98,16 @@
   color: var(--signal) !important;
 }
 
+/* Overtake Mode engaged on the car the HUD follows. */
+.badge {
+  margin-left: 8px;
+  padding: 1px 5px;
+  font-size: 9px;
+  letter-spacing: 0.14em;
+  color: var(--ink, #050506);
+  background: var(--signal);
+}
+
 @media (max-width: 860px) {
   .cell[data-priority='low'] {
     display: none;

@@ -1,6 +1,20 @@
 import { describe, expect, it } from 'vitest'
 import data from './data/spa-track.json'
-import { CENTRE_LAP, LAP, QUALI_PACE, RACE_PACE, ROW_COUNT, curvatureAt, distanceAtTime, newPose, poseAt, roomAt, speedAt, speedProfile } from './track'
+import {
+  CENTRE_LAP,
+  LAP,
+  QUALI_PACE,
+  RACE_PACE,
+  ROW_COUNT,
+  curvatureAt,
+  distanceAtTime,
+  locateOnLine,
+  newPose,
+  poseAt,
+  roomAt,
+  speedAt,
+  speedProfile,
+} from './track'
 
 const kmh = (v: number) => v * 3.6
 
@@ -103,6 +117,23 @@ describe('speed profile', () => {
       // Never faster than the top speed.
       expect(u - previous).toBeLessThanOrEqual(QUALI_PACE.topSpeed * 0.1 + 1e-6)
       previous = u
+    }
+  })
+})
+
+describe('locateOnLine', () => {
+  it('finds a point of the racing line, and how far to its left a point lies', () => {
+    const pose = newPose()
+    for (const [u, d] of [
+      [120, 0],
+      [1500, 2.5],
+      [4000, -3],
+      [6900, 1],
+    ] as const) {
+      poseAt(u, d, pose)
+      const found = locateOnLine(pose.x, pose.z)
+      expect(found.u).toBeCloseTo(u, 0)
+      expect(found.d).toBeCloseTo(d, 1)
     }
   })
 })

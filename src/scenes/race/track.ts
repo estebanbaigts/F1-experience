@@ -310,3 +310,43 @@ export function distanceAtTime(profile: SpeedProfile, t: number): number {
   const along = Math.abs(a) < 1e-6 ? v0 * dt : Math.min(ds, v0 * dt + 0.5 * a * dt * dt)
   return laps * LAP + DISTANCE[lo]! + Math.max(0, along)
 }
+
+/**
+ * The point of the racing line nearest to (x, z): its distance `u` (0 to LAP) and how far
+ * (x, z) lies to its left (`d`, negative to the right). For placing things measured on the
+ * model, such as the grid boxes; not meant for per-frame use.
+ */
+export function locateOnLine(x: number, z: number): { readonly u: number; readonly d: number } {
+  let best = 0
+  let bestDistance = Infinity
+  for (let i = 0; i < N; i++) {
+    const p = point(i)
+    const distance = (p.x - x) ** 2 + (p.z - z) ** 2
+    if (distance < bestDistance) {
+      bestDistance = distance
+      best = i
+    }
+  }
+  // Refine on the segment either side of the nearest point.
+  let u = DISTANCE[best]!
+  let d = 0
+  let nearest = Infinity
+  for (const i of [best - 1, best]) {
+    const a = point(i)
+    const b = point(i + 1)
+    const sx = b.x - a.x
+    const sz = b.z - a.z
+    const length = Math.hypot(sx, sz)
+    const along = Math.min(Math.max(((x - a.x) * sx + (z - a.z) * sz) / length, 0), length)
+    const px = a.x + (sx / length) * along
+    const pz = a.z + (sz / length) * along
+    const gap = Math.hypot(x - px, z - pz)
+    if (gap < nearest) {
+      nearest = gap
+      u = (((i < 0 ? DISTANCE[wrap(i)]! : DISTANCE[i]!) + along) % LAP + LAP) % LAP
+      // Left normal of the segment: (tz, −tx).
+      d = ((x - px) * sz - (z - pz) * sx) / length
+    }
+  }
+  return { u, d }
+}

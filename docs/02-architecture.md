@@ -44,9 +44,11 @@ src/
   director/            # timeline maîtresse, store de progression, remappage du temps
   scenes/
     act1-garage/       # index.tsx + config.ts + shots.ts
-    act2-grid/
-    ...
-    act7-finish/
+    act2-grid/         # grille, feux de départ, crépuscule
+    circuit/           # zones du circuit chargées à la demande
+    sky/               # ciel et brouillard partagés (crépuscule → nuit)
+    race/              # actes III à VII : tracé, simulateur, tête de lecture, caméra de course
+      acts/            # un scénario par acte : voitures, plans, légendes
   cameras/             # CameraRig, rails sur spline, shake, FOV dynamique
   cars/                # modèle APEX-26, matériaux, livrées, roues, aéro active
   track/               # spline du circuit, asphalte, vibreurs, tribunes (instancing)
