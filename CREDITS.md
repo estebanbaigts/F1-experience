@@ -39,6 +39,30 @@ Mention requise par la licence :
 
 **Marques :** les panneaux publicitaires du modèle portaient des marques de sponsors (carburant, boissons, pneus, transport, radios, jeu vidéo, équipementier, un autre circuit). Ils sont repeints en panneaux neutres de la même couleur (`scripts/neutralize-textures.mjs`, appliqué aussi à chaque extraction). Le nom et les panneaux du circuit lui-même restent : ils situent la scène. La licence CC-BY couvre le travail de modélisation de l'auteur, **pas ces marques**. Les feux de départ visibles à l'acte II et le drapeau à damier de l'acte VII sont des géométries du projet.
 
+## Équipe du box (acte I)
+
+| Asset | Fichier | Source | Auteur | Licence | Modifications |
+|---|---|---|---|---|---|
+| Eric Rigged 001 - Rigged 3D Business Man | `public/assets/crew/eric.glb` | [Sketchfab](https://sketchfab.com/3d-models/eric-rigged-001-rigged-3d-business-man-a46bc9f67aaa415bb4f3241eef900e7f) | [Renderpeople](https://sketchfab.com/renderpeople) | [CC-BY 4.0](http://creativecommons.org/licenses/by/4.0/) | Allégé et habillé en tenue d'équipe (`scripts/optimize-crew.mjs`) |
+| Carla Rigged 001 - Rigged 3D Business Women | `public/assets/crew/carla.glb` | [Sketchfab](https://sketchfab.com/3d-models/carla-rigged-001-rigged-3d-business-women-acf520f450d14dd799f98a6fede3edf5) | [Renderpeople](https://sketchfab.com/renderpeople) | [CC-BY 4.0](http://creativecommons.org/licenses/by/4.0/) | idem |
+| Claudia Rigged 002 - 3D Rigged Business Women | `public/assets/crew/claudia.glb` | [Sketchfab](https://sketchfab.com/3d-models/claudia-rigged-002-3d-rigged-business-women-c659bd0accab47c6bbe390cf822a2b92) | [Renderpeople](https://sketchfab.com/renderpeople) | [CC-BY 4.0](http://creativecommons.org/licenses/by/4.0/) | idem |
+| Nathan Animated 003 - Walking 3D Man | `public/assets/crew/nathan.glb` | [Sketchfab](https://sketchfab.com/3d-models/nathan-animated-003-walking-3d-man-143a2b1ea5eb4385ae90a73657aca3bc) | [Renderpeople](https://sketchfab.com/renderpeople) | [CC-BY 4.0](http://creativecommons.org/licenses/by/4.0/) | idem, animation retirée |
+| Sophia Animated 003 - Animated 3D Woman | `public/assets/crew/sophia.glb` | [Sketchfab](https://sketchfab.com/3d-models/sophia-animated-003-animated-3d-woman-dc448c3be0e74f96a55fb475a13433cf) | [Renderpeople](https://sketchfab.com/renderpeople) | [CC-BY 4.0](http://creativecommons.org/licenses/by/4.0/) | idem, animation retirée |
+| Manuel Animated 001 - 3D Dancing Man | `public/assets/crew/manuel.glb` | [Sketchfab](https://sketchfab.com/3d-models/manuel-animated-001-3d-dancing-man-e65e0fef4e0743868c8d5bff36d61116) | [Renderpeople](https://sketchfab.com/renderpeople) | [CC-BY 4.0](http://creativecommons.org/licenses/by/4.0/) | idem, animation retirée |
+
+Mentions requises par la licence :
+
+- This work is based on "Eric Rigged 001 - Rigged 3D Business Man" (https://sketchfab.com/3d-models/eric-rigged-001-rigged-3d-business-man-a46bc9f67aaa415bb4f3241eef900e7f) by Renderpeople (https://sketchfab.com/renderpeople) licensed under CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)
+- This work is based on "Carla Rigged 001 - Rigged 3D Business Women" (https://sketchfab.com/3d-models/carla-rigged-001-rigged-3d-business-women-acf520f450d14dd799f98a6fede3edf5) by Renderpeople (https://sketchfab.com/renderpeople) licensed under CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)
+- This work is based on "Claudia Rigged 002 - 3D Rigged Business Women" (https://sketchfab.com/3d-models/claudia-rigged-002-3d-rigged-business-women-c659bd0accab47c6bbe390cf822a2b92) by Renderpeople (https://sketchfab.com/renderpeople) licensed under CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)
+- This work is based on "Nathan Animated 003 - Walking 3D Man" (https://sketchfab.com/3d-models/nathan-animated-003-walking-3d-man-143a2b1ea5eb4385ae90a73657aca3bc) by Renderpeople (https://sketchfab.com/renderpeople) licensed under CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)
+- This work is based on "Sophia Animated 003 - Animated 3D Woman" (https://sketchfab.com/3d-models/sophia-animated-003-animated-3d-woman-dc448c3be0e74f96a55fb475a13433cf) by Renderpeople (https://sketchfab.com/renderpeople) licensed under CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)
+- This work is based on "Manuel Animated 001 - 3D Dancing Man" (https://sketchfab.com/3d-models/manuel-animated-001-3d-dancing-man-e65e0fef4e0743868c8d5bff36d61116) by Renderpeople (https://sketchfab.com/renderpeople) licensed under CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)
+
+**Modifications apportées :** les animations d'exemple sont retirées ; le squelette est remis dans sa pose de liaison et animé par le site (assis au bureau, à genoux devant une roue, accroupi aux pneus, debout, en marche). Les vêtements sont **recolorés** : le haut, le pantalon et les chaussures deviennent un dégradé gris (leurs plis) que le site teinte aux couleurs de l'équipe fictive du box ; la peau, les cheveux, le visage et les mains restent tels que scannés. Maillages simplifiés (≈ −40 % de triangles, 10 000 à 14 000 par personnage), textures réduites à 1024 px (couleur) et 512 px (relief) et réencodées en WebP, compression meshopt : ≈ 2 Mo pour les six. Les fichiers sources ne sont pas versionnés. Une même personne peut jouer deux rôles (Eric et Nathan).
+
+**Personnes :** ce sont des scans de modèles photographiés par Renderpeople, publiés par le studio lui-même sous CC-BY 4.0. Dans le film, ils jouent une équipe fictive ; ils ne représentent ni ne désignent aucun membre réel d'une écurie de Formule 1.
+
 ## Code et autres assets
 
 | Asset | Source | Licence |

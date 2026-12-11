@@ -6,9 +6,14 @@
 
 ### 1.1 Un vrai box F1 avec des ingénieurs en 3D
 
-**Ce qui existe :** le box de l'acte I est construit par le code (`src/scenes/act1-garage/box/`). L'équipe est faite de silhouettes procédurales animées (`crew/`).
+**Ce qui existe :** le box de l'acte I est construit par le code (`src/scenes/act1-garage/box/`). **L'équipe est jouée par six scans 3D de Renderpeople** (CC-BY 4.0, voir `CREDITS.md`), habillés aux couleurs de l'équipe fictive et animés par le site (`crew/`).
 
-**Recherche du 11 décembre 2026 (deuxième passe) :** recherche par l'API publique de Sketchfab (modèles téléchargeables, licence lue sur la fiche de chaque modèle), dans le catalogue de Poly Haven et dans la bibliothèque Microsoft Rocketbox. Aucun fichier n'est encore téléchargé ni intégré.
+**Recherche du 11 décembre 2026 (deuxième passe) :** recherche par l'API publique de Sketchfab (modèles téléchargeables, licence lue sur la fiche de chaque modèle), dans le catalogue de Poly Haven et dans la bibliothèque Microsoft Rocketbox.
+
+**Intégration (11 décembre 2026, accès Sketchfab par jeton d'API) :**
+
+- **Équipe : fait.** Eric, Carla, Claudia, Nathan, Sophia et Manuel (Renderpeople) remplacent les silhouettes. `scripts/optimize-crew.mjs` retire l'animation d'exemple, remet le squelette en pose de liaison, allège le maillage et range dans la texture quel vêtement est où (haut, pantalon et chaussures, ou laissé tel que scanné) ; le site teinte les vêtements aux couleurs du box et anime le squelette avec ses propres gestes (`crew/scan.ts`). Environ 2 Mo pour les six.
+- **Box : non intégré.** Le « F1 Pit Garage – Free Scene » a été téléchargé et examiné : c'est surtout un atelier générique (620 000 de ses 859 000 triangles sont des piles de roues), avec des marques sur les établis, le marquage Pirelli sur les pneus, un jerrycan rouillé et un extincteur étiqueté en coréen ; une de ses textures utilise un quatrième jeu de coordonnées que three.js ne lit pas. Le box construit par le code reste : il est plus propre et propre à la F1. On pourra en reprendre les piles de roues, une fois le marquage effacé.
 
 **Le box**
 
@@ -30,11 +35,7 @@
 
 **À ne pas utiliser :** les modèles de pilotes réels, Mixamo (licence non libre), les personnages MetaHuman (licence Epic) et les personnages de dessins animés.
 
-**Pour télécharger :** Sketchfab exige un compte gratuit. Deux façons de faire :
-- tu télécharges les fichiers retenus au format glTF et tu les déposes dans le dépôt ;
-- tu crées un jeton d'API Sketchfab, enregistré par le formulaire sécurisé de la session et jamais écrit dans la conversation, et je télécharge moi-même.
-
-Ensuite : vérification de la licence fichier par fichier, allègement (gltf-transform), intégration dans l'acte I, mise à jour de `CREDITS.md`.
+**Téléchargement :** par l'API de Sketchfab, avec un jeton enregistré dans les secrets de l'environnement de la session (jamais dans le dépôt ni dans la conversation). Licence vérifiée sur la fiche de chaque modèle avant téléchargement. Les fichiers sources ne sont pas versionnés : seules les versions allégées le sont.
 
 ### 1.2 Le son
 

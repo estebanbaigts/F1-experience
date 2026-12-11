@@ -37,6 +37,21 @@ Quatre modèles CC-BY 4.0 de Dave Love (Sketchfab). Conformité aux cotes 2026 *
 Poids après optimisation : ≈ 5,3 Mo par voiture (contre 30 Mo), ≈ 148 000 triangles.
 Les 7 autres écuries utilisent la voiture procédurale APEX-26 à leurs couleurs tant qu'aucun modèle n'est disponible.
 
+## Équipe du box intégrée (téléchargée par l'API de Sketchfab, 11 décembre 2026)
+
+Six scans riggés de Renderpeople, CC-BY 4.0 (détail et mentions dans `CREDITS.md`), préparés par `scripts/optimize-crew.mjs` :
+
+| Personnage | Rôles dans le box | Triangles (source → site) | Fichier |
+|---|---|---|---|
+| Eric | ingénieur de course, ingénieur systèmes | 20 500 → 12 300 | 366 ko |
+| Carla | cheffe mécanicienne | 20 000 → 12 000 | 434 ko |
+| Claudia | ingénieure performance | 21 500 → 12 900 | 331 ko |
+| Nathan | technicien pneus, membre d'une autre équipe dans la pit lane | 21 500 → 12 900 | 329 ko |
+| Sophia | mécanicienne qui traverse le box | 16 500 → 9 900 | 254 ko |
+| Manuel | mécanicien de la roue avant gauche | 23 400 → 14 000 | 355 ko |
+
+Le squelette Renderpeople est animé par les gestes du site (`src/scenes/act1-garage/crew/scan.ts`), et les vêtements sont teints aux couleurs du box. Les fichiers sources ne sont pas versionnés.
+
 ## Circuit intégré (fourni par le porteur du projet, 9 décembre 2026)
 
 *Circuit de Spa-Francorchamps 2022 layout*, Dave Love, CC-BY 4.0 : 1,19 M de triangles et 79 textures (155 Mo) dans sa version complète. Le projet en garde sept zones, chargées acte par acte (`scripts/extract-circuit.mjs`) :

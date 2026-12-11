@@ -88,7 +88,8 @@ describe('walkBackAndForth', () => {
 
 describe('CAST', () => {
   it('keeps everyone inside the garage, except the pit lane walker', () => {
-    const inside = CAST.filter((m) => m.stripe > 0)
+    expect(CAST.filter((m) => !m.ownTeam).map((m) => m.role)).toEqual(['Another team, walking down the pit lane'])
+    const inside = CAST.filter((m) => m.ownTeam)
     for (const member of inside) {
       for (const t of TIMES) {
         member.activity(pose, t)

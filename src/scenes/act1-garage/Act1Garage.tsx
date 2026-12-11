@@ -181,7 +181,7 @@ export function Act1Garage() {
       <GarageSet rig={rig} />
       <PitBox accent={hero.livery.accent} rig={rig} />
       <Ambience accent={hero.livery.accent} rig={rig} />
-      <Crew accent={hero.livery.accent} />
+      <Crew />
       <TeamCar teamId={GARAGE.heroTeam} />
       <Hotspots />
     </>

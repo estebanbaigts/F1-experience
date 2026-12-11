@@ -1,48 +1,62 @@
+import { useGLTF } from '@react-three/drei'
 import { useFrame } from '@react-three/fiber'
-import { useEffect } from 'react'
+import { useEffect, useMemo } from 'react'
 import {
   CanvasTexture,
   Color,
   DynamicDrawUsage,
-  InstancedBufferAttribute,
+  Group,
   InstancedMesh,
   Matrix4,
   MeshBasicMaterial,
   MeshStandardMaterial,
   PlaneGeometry,
   Quaternion,
+  SkinnedMesh,
   Vector3,
+  type Object3D,
   type WebGLProgramParametersWithUniforms,
 } from 'three'
+import { clone } from 'three/examples/jsm/utils/SkeletonUtils.js'
 import { useReducedMotion } from '../../../lib/useMediaQuery'
-import { CAST, type CrewMember } from './cast'
-import { PARTS, type Fabric } from './parts'
-import { applyPose, buildSkeleton, createPose } from './skeleton'
+import { CAST, SCANS, type CrewMember, type ScanName } from './cast'
+import { createScanRig, poseScan, type ScanRig } from './scan'
+import { createPose, type Pose } from './skeleton'
 
 /** Time at which the crew freezes when the visitor prefers reduced motion. */
 const FROZEN_AT = 3.2
+/** The scans are modelled in centimetres. */
+const CENTIMETRE = 0.01
+
+const scanUrl = (name: ScanName) => `/assets/crew/${name}.glb`
 
 /**
- * Shirt with team-coloured side panels, drawn in the torso's own space.
- * The per-instance `stripe` attribute (0–1) switches the panels off for other teams' crew.
+ * The scan's own material with its clothes dyed in the crew member's kit. The colour texture's
+ * alpha marks the garments (1/3 top, 2/3 trousers, 1 as scanned) and its colour holds their folds,
+ * a grey shade centred on 0.5 (see scripts/optimize-crew.mjs). Where filtering blends two codes,
+ * the weights still add up to one, so the bare grey never shows along a hem.
  */
-function shirtMaterial(accent: { value: Color }): MeshStandardMaterial {
-  const material = new MeshStandardMaterial({ roughness: 0.78 })
+function kitMaterial(source: MeshStandardMaterial, member: CrewMember): MeshStandardMaterial {
+  const material = source.clone()
+  const top = { value: new Color(member.kit) }
+  const bottom = { value: new Color(member.trousers) }
   material.onBeforeCompile = (shader: WebGLProgramParametersWithUniforms) => {
-    shader.uniforms.uAccent = accent
-    shader.vertexShader = shader.vertexShader
-      .replace('#include <common>', '#include <common>\nattribute float stripe;\nvarying vec3 vTorso;\nvarying float vStripe;')
-      .replace('#include <begin_vertex>', '#include <begin_vertex>\nvTorso = position;\nvStripe = stripe;')
+    shader.uniforms.uTop = top
+    shader.uniforms.uBottom = bottom
     shader.fragmentShader = shader.fragmentShader
-      .replace('#include <common>', '#include <common>\nuniform vec3 uAccent;\nvarying vec3 vTorso;\nvarying float vStripe;')
+      .replace('#include <common>', '#include <common>\nuniform vec3 uTop;\nuniform vec3 uBottom;')
       .replace(
-        '#include <color_fragment>',
-        `#include <color_fragment>
-        float side = smoothstep(0.155, 0.17, abs(vTorso.x)) * smoothstep(0.02, 0.08, vTorso.y);
-        diffuseColor.rgb = mix(diffuseColor.rgb, uAccent * 0.8, side * vStripe);`,
+        '#include <map_fragment>',
+        `#include <map_fragment>
+        float garment = sampledDiffuseColor.a;
+        float isTop = 1.0 - smoothstep(0.42, 0.58, garment);
+        float isBottom = smoothstep(0.42, 0.58, garment) * (1.0 - smoothstep(0.75, 0.92, garment));
+        vec3 folds = diffuseColor.rgb * 2.0;
+        diffuseColor.rgb = diffuseColor.rgb * (1.0 - isTop - isBottom) + folds * (uTop * isTop + uBottom * isBottom);
+        diffuseColor.a = 1.0;`,
       )
   }
-  material.customProgramCacheKey = () => 'crew-shirt'
+  material.customProgramCacheKey = () => 'crew-kit'
   return material
 }
 
@@ -61,80 +75,51 @@ function shadowTexture(): CanvasTexture {
   return new CanvasTexture(canvas)
 }
 
-function fabricColor(member: CrewMember, fabric: Fabric): string {
-  switch (fabric) {
-    case 'top':
-    case 'sleeve':
-      return member.kit
-    case 'trousers':
-      return member.trousers
-    case 'skin':
-      return member.skin
-    case 'gloves':
-      return member.hands
-    case 'shoes':
-      return '#0a0a0b'
-    case 'headgear':
-      return '#0e0f11'
-  }
+interface Actor {
+  /** Placed and turned where the crew member stands; scaled from centimetres. */
+  readonly root: Group
+  readonly rig: ScanRig
+  readonly pose: Pose
+  readonly material: MeshStandardMaterial
 }
 
-/**
- * Built once, outside React: skeletons are posed every frame and the instanced meshes copy the
- * joints' world matrices. One draw call per body part for the whole crew.
- */
-function buildCrew() {
-  const accent = { value: new Color() }
-  const materials: Record<Fabric, MeshStandardMaterial> = {
-    top: shirtMaterial(accent),
-    sleeve: new MeshStandardMaterial({ roughness: 0.78 }),
-    trousers: new MeshStandardMaterial({ roughness: 0.85 }),
-    skin: new MeshStandardMaterial({ roughness: 0.62 }),
-    gloves: new MeshStandardMaterial({ roughness: 0.7 }),
-    shoes: new MeshStandardMaterial({ roughness: 0.45, metalness: 0.1 }),
-    headgear: new MeshStandardMaterial({ roughness: 0.6, metalness: 0.15 }),
-  }
-  const color = new Color()
-  const meshes = PARTS.map((part) => {
-    const geometry = part.build()
-    if (part.fabric === 'top') {
-      geometry.setAttribute('stripe', new InstancedBufferAttribute(new Float32Array(CAST.map((m) => m.stripe)), 1))
-    }
-    const mesh = new InstancedMesh(geometry, materials[part.fabric], CAST.length * part.joints.length)
-    mesh.name = `crew-${part.name}`
-    mesh.instanceMatrix.setUsage(DynamicDrawUsage)
-    // Instances move around the garage: the geometry's own bounds say nothing about where they are.
-    mesh.frustumCulled = false
-    CAST.forEach((member, i) => {
-      color.set(fabricColor(member, part.fabric))
-      part.joints.forEach((_, k) => mesh.setColorAt(i * part.joints.length + k, color))
-    })
-    return mesh
+/** A crew member played by their scan: own copy of the body and skeleton, clothes in their kit. */
+function cast(scan: Object3D, member: CrewMember): Actor {
+  const body = clone(scan)
+  let mesh: SkinnedMesh | null = null
+  body.traverse((o) => {
+    if (o instanceof SkinnedMesh) mesh = o
   })
-  const shadowGeometry = new PlaneGeometry(1, 1)
-  shadowGeometry.rotateX(-Math.PI / 2)
-  const shadows = new InstancedMesh(
-    shadowGeometry,
+  const skinned = mesh as SkinnedMesh | null
+  if (!skinned || !(skinned.material instanceof MeshStandardMaterial)) throw new Error(`${member.scan}: no skinned mesh`)
+  // The joints' nodes hold the bind pose (written by scripts/optimize-crew.mjs). Not skeleton.pose():
+  // the mesh is quantized, and its inverse bind matrices are in the quantized units.
+  const material = kitMaterial(skinned.material, member)
+  skinned.material = material
+  // Bounds are those of the bind pose: kneeling or walking, the body leaves them.
+  skinned.frustumCulled = false
+  const root = new Group()
+  root.name = `crew-${member.role}`
+  root.scale.setScalar(CENTIMETRE)
+  root.add(body)
+  return { root, rig: createScanRig(body, skinned.skeleton.bones), pose: createPose(), material }
+}
+
+/** Soft contact shadows under the crew, one instance each. Built once, outside React. */
+let shadowMesh: InstancedMesh | null = null
+function getShadows(): InstancedMesh {
+  if (shadowMesh) return shadowMesh
+  const geometry = new PlaneGeometry(1, 1)
+  geometry.rotateX(-Math.PI / 2)
+  shadowMesh = new InstancedMesh(
+    geometry,
     new MeshBasicMaterial({ map: shadowTexture(), transparent: true, depthWrite: false, color: '#000000' }),
     CAST.length,
   )
-  shadows.instanceMatrix.setUsage(DynamicDrawUsage)
-  shadows.frustumCulled = false
-  shadows.renderOrder = 1
-
-  return {
-    accent,
-    meshes,
-    shadows,
-    skeletons: CAST.map(() => buildSkeleton()),
-    poses: CAST.map(() => createPose()),
-  }
-}
-
-let crew: ReturnType<typeof buildCrew> | null = null
-function getCrew() {
-  crew ??= buildCrew()
-  return crew
+  shadowMesh.instanceMatrix.setUsage(DynamicDrawUsage)
+  shadowMesh.frustumCulled = false
+  shadowMesh.renderOrder = 1
+  return shadowMesh
 }
 
 const matrix = new Matrix4()
@@ -143,43 +128,47 @@ const rotation = new Quaternion()
 const scale = new Vector3()
 
 /** The people in the garage: engineers at the desk, mechanics at work, someone crossing the pit lane. */
-export function Crew({ accent }: { accent: string }) {
+export function Crew() {
   const reducedMotion = useReducedMotion()
-  const { meshes, shadows } = getCrew()
+  const scans = useGLTF(SCANS.map(scanUrl))
 
-  useEffect(() => {
-    getCrew().accent.value.set(accent)
-  }, [accent])
+  const actors = useMemo(
+    () => CAST.map((member) => cast(scans[SCANS.indexOf(member.scan)]!.scene, member)),
+    [scans],
+  )
+  const shadows = getShadows()
+
+  useEffect(
+    () => () => {
+      for (const actor of actors) actor.material.dispose()
+    },
+    [actors],
+  )
 
   useFrame(({ clock }) => {
-    const c = getCrew()
     const t = reducedMotion ? FROZEN_AT : clock.elapsedTime
     CAST.forEach((member, i) => {
-      const pose = c.poses[i]!
-      const skeleton = c.skeletons[i]!
+      const { root, rig, pose } = actors[i]!
       member.activity(pose, t)
-      applyPose(skeleton, pose)
-      PARTS.forEach((part, p) => {
-        const mesh = c.meshes[p]!
-        part.joints.forEach((joint, k) => mesh.setMatrixAt(i * part.joints.length + k, skeleton.joints[joint].matrixWorld))
-      })
+      poseScan(rig, pose)
+      root.position.set(pose.x, 0, pose.z)
+      root.rotation.set(0, pose.yaw, 0)
       // Soft contact shadow under each figure; wider when crouching or kneeling.
       const size = 0.85 - pose.lift * 0.9
       matrix.compose(position.set(pose.x, 0.004, pose.z), rotation, scale.set(size, 1, size))
-      c.shadows.setMatrixAt(i, matrix)
+      getShadows().setMatrixAt(i, matrix)
     })
-    c.meshes.forEach((mesh) => {
-      mesh.instanceMatrix.needsUpdate = true
-    })
-    c.shadows.instanceMatrix.needsUpdate = true
+    getShadows().instanceMatrix.needsUpdate = true
   })
 
   return (
     <group dispose={null}>
-      {meshes.map((mesh) => (
-        <primitive key={mesh.name} object={mesh} />
+      {actors.map((actor) => (
+        <primitive key={actor.root.name} object={actor.root} />
       ))}
       <primitive object={shadows} />
     </group>
   )
 }
+
+for (const name of SCANS) useGLTF.preload(scanUrl(name))
