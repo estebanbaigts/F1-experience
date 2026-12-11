@@ -11,7 +11,8 @@ import { ChequeredFlag } from './ChequeredFlag'
 import { localAtTime, raceTimeAt, stepPlayhead } from './playhead'
 import type { RaceAct } from './raceAct'
 import { frameShot, newCameraFrame, shotAt } from './raceCamera'
-import { fitRearLights, raceCars } from './carParts'
+import { raceCars } from './carParts'
+import { rigOf, rollWheels, setRearLights } from '../../cars/carRig'
 import { RaceCars } from './RaceCars'
 import { raceFrame, raceStore, sizeRaceFrame } from './raceState'
 import { RaceSky } from './RaceSky'
@@ -76,10 +77,10 @@ export function RaceScene({ race }: { race: RaceAct }) {
       if (group) {
         group.position.set(pose.x, pose.y, pose.z)
         group.rotation.set(pose.pitch, pose.yaw, pose.roll, 'YXZ')
-        const lights = raceCars.lights[i]
-        if (lights) {
-          if (lights.visible || sample.recharging) fitRearLights(group, lights)
-          lights.visible = sample.recharging && Math.floor(t * FLASH_HZ * 2) % 2 === 0
+        const rig = rigOf(group)
+        if (rig) {
+          rollWheels(rig, sample.u)
+          setRearLights(rig, sample.recharging && Math.floor(t * FLASH_HZ * 2) % 2 === 0)
         }
       }
       if (i === race.hero) raceFrame.hero.set(pose.x, pose.y, pose.z)

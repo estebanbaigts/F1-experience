@@ -2,6 +2,7 @@ import { useGLTF } from '@react-three/drei'
 import { useMemo, type Ref } from 'react'
 import { Mesh, type Group } from 'three'
 import { getTeam, type TeamModel } from '../data/teams'
+import { carRigs, rigInstance, rigWheels } from './carRig'
 import { ApexCar } from './ApexCar'
 
 export interface TeamCarProps {
@@ -31,6 +32,8 @@ function ModelCar({
   // A clone per instance: the same car can appear several times on the grid.
   // Geometry and materials stay shared with the cached original.
   const instance = useMemo(() => {
+    // The cached original is rigged once (wheels on axles); its clones inherit the rig.
+    rigWheels(scene)
     const clone = scene.clone(true)
     clone.traverse((o) => {
       if (o instanceof Mesh) {
@@ -38,6 +41,7 @@ function ModelCar({
         o.receiveShadow = true
       }
     })
+    carRigs.set(clone, rigInstance(clone))
     return clone
   }, [scene])
 

@@ -51,10 +51,10 @@ Ensuite : vérification de la licence fichier par fichier, allègement (gltf-tra
 | Retour | État |
 |---|---|
 | Logos des sponsors sur les voitures | **Gardés** (décision du porteur du projet) |
-| Le son des moteurs ne ressemble pas à une F1 actuelle : trouver de vrais enregistrements de F1 2026 | En cours |
+| Le son des moteurs ne ressemble pas à une F1 actuelle : trouver de vrais enregistrements de F1 2026 | **Fait** : boucles tirées d'un vrai V6 turbo hybride (Monza 2014, CC0). Aucun enregistrement libre de 2026 trouvé ; le moteur 2026 garde le même V6 1,6 L |
 | Le défilement ralentit la course et empêche de regarder où l'on veut : visite libre du box à la souris, départ déclenché par le visiteur, course en temps réel, choix de la voiture suivie | En cours |
-| Les feux arrière flottent à côté de l'aileron arrière | En cours |
-| Les roues ne tournent pas | En cours |
+| Les feux arrière flottent à côté de l'aileron arrière | **Fait** : ce sont maintenant les feux du modèle lui-même (feu de pluie et bords des dérives) qui s'allument |
+| Les roues ne tournent pas | **Fait** : chaque essieu tourne de la distance parcourue divisée par le rayon du pneu |
 | Pas d'étincelles au Raidillon | En cours |
 
 ## 2. Défauts connus
