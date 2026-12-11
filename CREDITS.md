@@ -63,6 +63,21 @@ Mentions requises par la licence :
 
 **Personnes :** ce sont des scans de modèles photographiés par Renderpeople, publiés par le studio lui-même sous CC-BY 4.0. Dans le film, ils jouent une équipe fictive ; ils ne représentent ni ne désignent aucun membre réel d'une écurie de Formule 1.
 
+## Accessoires du box (acte I)
+
+| Asset | Fichier | Source | Auteur | Licence | Modifications |
+|---|---|---|---|---|---|
+| Roue de rechange (jante, pneu, moyeu) | `public/assets/box/wheel.glb` | [F1 TYRES PACK 2022 - HARD - MEDIUM - SOFT](https://sketchfab.com/3d-models/f1-tyres-pack-2022-hard-medium-soft-307a0557dde44cf1a7f6f2d1958c383d), repris dans [F1 Pit Garage - Free Scene](https://sketchfab.com/3d-models/f1-pit-garage-free-scene-4fc3fcbab7bc45f688c69914e2ff2fdf) | [zordew](https://sketchfab.com/zordewgfx) (roue), [xabokhlo](https://sketchfab.com/xabokhlo) (scène) | [CC-BY 4.0](http://creativecommons.org/licenses/by/4.0/) | Extraite et allégée (`scripts/extract-wheel.mjs`), marquage du fabricant effacé |
+
+Mentions requises par la licence :
+
+- This work is based on "F1 TYRES PACK 2022 - HARD - MEDIUM - SOFT" (https://sketchfab.com/3d-models/f1-tyres-pack-2022-hard-medium-soft-307a0557dde44cf1a7f6f2d1958c383d) by zordew (https://sketchfab.com/zordewgfx) licensed under CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)
+- This work is based on "F1 Pit Garage - Free Scene" (https://sketchfab.com/3d-models/f1-pit-garage-free-scene-4fc3fcbab7bc45f688c69914e2ff2fdf) by xabokhlo (https://sketchfab.com/xabokhlo) licensed under CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)
+
+**Modifications apportées :** une seule roue est gardée sur les neuf de la scène, sans son frein ni son écrou ; le reste de la scène n'est pas utilisé. Maillage simplifié par pièce (≈ 40 500 → 9 400 triangles), textures réduites à 512 px et réencodées en WebP, compression meshopt (89 ko). Les cartes de relief et de rugosité du pneu, uniformes, sont remplacées par des valeurs fixes. Le site empile cette roue en deux piles (4 et 3) au fond du box. Le fichier source (77 Mo) n'est pas versionné.
+
+**Marques :** le flanc du pneu portait le marquage « PIRELLI » et « P ZERO », dans sa texture de couleur et dans sa texture de brillance. Il est effacé : chaque flanc garde une bande jaune continue, la couleur du mélange medium, sans aucun nom.
+
 ## Code et autres assets
 
 | Asset | Source | Licence |

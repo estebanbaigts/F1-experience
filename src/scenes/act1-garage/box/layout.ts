@@ -15,11 +15,17 @@ export const BOX = {
   panelWidth: 1.95,
 } as const
 
+/** Tyre sets wrapped in their heating blankets, four to a column. */
 export const TYRE_STACKS = [
-  { x: -5.7, z: -6.6, blanket: true },
-  { x: -5.7, z: -5.6, blanket: true },
-  { x: -4.7, z: -6.6, blanket: true },
-  { x: -5.7, z: -4.4, blanket: false },
+  { x: -5.7, z: -6.6 },
+  { x: -5.7, z: -5.6 },
+  { x: -4.7, z: -6.6 },
+] as const
+
+/** Spare wheels lying flat, rim and tyre (model: public/assets/box/wheel.glb). */
+export const WHEEL_STACKS = [
+  { x: -5.7, z: -4.35, wheels: 4 },
+  { x: -4.85, z: -4.2, wheels: 3 },
 ] as const
 
 export const TROLLEYS = [

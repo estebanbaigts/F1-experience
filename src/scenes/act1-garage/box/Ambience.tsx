@@ -35,7 +35,7 @@ interface Led {
 
 const LEDS: readonly Led[] = [
   // Tyre blanket controllers, on the side facing the car.
-  ...TYRE_STACKS.filter((s) => s.blanket).flatMap((s, i) => [
+  ...TYRE_STACKS.flatMap((s, i) => [
     { position: [s.x + 0.4, 1.12, s.z - 0.04] as const, blink: 0, color: GREEN, warns: true },
     { position: [s.x + 0.4, 1.12, s.z + 0.04] as const, blink: 0.9 + i * 0.27, color: RED },
   ]),

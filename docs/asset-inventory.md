@@ -52,6 +52,10 @@ Six scans riggés de Renderpeople, CC-BY 4.0 (détail et mentions dans `CREDITS.
 
 Le squelette Renderpeople est animé par les gestes du site (`src/scenes/act1-garage/crew/scan.ts`), et les vêtements sont teints aux couleurs du box. Les fichiers sources ne sont pas versionnés.
 
+## Roues de rechange du box (téléchargées par l'API de Sketchfab, 11 décembre 2026)
+
+Une roue de F1 de 18 pouces (0,72 m), tirée de la scène « F1 Pit Garage – Free Scene » (xabokhlo), elle-même reprise du « F1 TYRES PACK 2022 » (zordew), CC-BY 4.0. `scripts/extract-wheel.mjs` en garde la jante, le pneu et le moyeu, efface le marquage du fabricant et l'allège : 9 400 triangles, 89 ko. Le site l'empile en deux piles (4 et 3 roues) avec un seul maillage instancié par pièce.
+
 ## Circuit intégré (fourni par le porteur du projet, 9 décembre 2026)
 
 *Circuit de Spa-Francorchamps 2022 layout*, Dave Love, CC-BY 4.0 : 1,19 M de triangles et 79 textures (155 Mo) dans sa version complète. Le projet en garde sept zones, chargées acte par acte (`scripts/extract-circuit.mjs`) :

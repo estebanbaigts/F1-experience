@@ -1,5 +1,5 @@
 import { CylinderGeometry, type BufferGeometry } from 'three'
-import { box, tube, tyre, type Vec3 } from '../../../cars/geometry/shapes'
+import { box, tube, type Vec3 } from '../../../cars/geometry/shapes'
 import { mergeAll } from '../../../lib/geometry'
 import { BLOWER, BOX, CABINETS, CHAIRS, DESK, SCREENS, TROLLEYS, TYRE_STACKS, WHEEL_GUNS } from './layout'
 
@@ -22,7 +22,7 @@ export interface PitBoxGeometry {
   readonly paint: BufferGeometry
   /** Brushed metal: trolleys, jacks, rails, wheel guns. */
   readonly metal: BufferGeometry
-  /** Tyre rubber. */
+  /** Rubber: floor cables, feet. */
   readonly rubber: BufferGeometry
   /** Tyre blankets (fabric). */
   readonly blankets: BufferGeometry
@@ -91,26 +91,16 @@ function floorPaint(): BufferGeometry[] {
   ]
 }
 
+/** Four tyres wrapped in their heating blankets: a soft-edged column. Spare wheels: WheelStacks. */
 function tyreStacks() {
-  const rubber: BufferGeometry[] = []
   const blankets: BufferGeometry[] = []
   const radius = 0.36
   const width = 0.36
   for (const stack of TYRE_STACKS) {
-    if (stack.blanket) {
-      // Four tyres wrapped in their heating blankets: a soft-edged column.
-      blankets.push(cylinderY(radius + 0.025, width * 4, [stack.x, (width * 4) / 2, stack.z], 40))
-      blankets.push(cylinderY(radius - 0.05, 0.02, [stack.x, width * 4 + 0.01, stack.z], 40))
-    } else {
-      for (let k = 0; k < 4; k++) {
-        const t = tyre(radius, 0.229, width - 0.01, 48)
-        t.rotateZ(Math.PI / 2) // axis vertical: tyres lie flat
-        t.translate(stack.x, width / 2 + k * width, stack.z)
-        rubber.push(t)
-      }
-    }
+    blankets.push(cylinderY(radius + 0.025, width * 4, [stack.x, (width * 4) / 2, stack.z], 40))
+    blankets.push(cylinderY(radius - 0.05, 0.02, [stack.x, width * 4 + 0.01, stack.z], 40))
   }
-  return { rubber, blankets }
+  return { blankets }
 }
 
 function trolleys(): BufferGeometry[] {
@@ -275,7 +265,7 @@ export function buildPitBox(): PitBoxGeometry {
     led: mergeAll(w.led),
     paint: mergeAll(floorPaint()),
     metal: mergeAll([...trolleys(), ...jacksAndGuns(), ...f.metal]),
-    rubber: mergeAll([...t.rubber, ...f.rubber]),
+    rubber: mergeAll(f.rubber),
     blankets: mergeAll(t.blankets),
     bezels: mergeAll(bezels()),
     concrete: mergeAll(o.concrete),

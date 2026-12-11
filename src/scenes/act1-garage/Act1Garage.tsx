@@ -12,6 +12,7 @@ import { useReducedMotion } from '../../lib/useMediaQuery'
 import { Ambience } from './box/Ambience'
 import { BOX } from './box/layout'
 import { PitBox } from './box/PitBox'
+import { WheelStacks } from './box/WheelStacks'
 import { GARAGE } from './config'
 import { Crew } from './crew/Crew'
 import { GarageSet } from './GarageSet'
@@ -181,6 +182,7 @@ export function Act1Garage() {
       <GarageSet rig={rig} />
       <PitBox accent={hero.livery.accent} rig={rig} />
       <Ambience accent={hero.livery.accent} rig={rig} />
+      <WheelStacks />
       <Crew />
       <TeamCar teamId={GARAGE.heroTeam} />
       <Hotspots />
