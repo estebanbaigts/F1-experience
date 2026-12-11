@@ -51,6 +51,7 @@ Ensuite : vérification de la licence fichier par fichier, allègement (gltf-tra
 | Retour | État |
 |---|---|
 | Logos des sponsors sur les voitures | **Gardés** (décision du porteur du projet) |
+| Prendre des F1 V6 turbo hybrides de 2014, pour aller avec le son de 2014 | **Non : on garde les modèles 2026** (décision du porteur du projet). Le film parle de la saison 2026, et le son vient du même type de moteur, un V6 1,6 L turbo hybride |
 | Le son des moteurs ne ressemble pas à une F1 actuelle : trouver de vrais enregistrements de F1 2026 | **Fait** : boucles tirées d'un vrai V6 turbo hybride (Monza 2014, CC0). Aucun enregistrement libre de 2026 trouvé ; le moteur 2026 garde le même V6 1,6 L |
 | Le défilement ralentit la course et empêche de regarder où l'on veut : visite libre du box à la souris, départ déclenché par le visiteur, course en temps réel, choix de la voiture suivie | **Fait** : plus de défilement ; box libre à la souris avec des points cliquables sur la voiture (la caméra vole vers la pièce, sans jamais traverser la carrosserie), feux allumés puis éteints par le visiteur, course en temps réel, pause, actes enchaînés seuls ; classement cliquable pour choisir la voiture suivie (touches 1 à 9) et cinq caméras : réalisation, poursuite, embarquée, bord de piste, libre (touche C) |
 | Les feux arrière flottent à côté de l'aileron arrière | **Fait** : ce sont maintenant les feux du modèle lui-même (feu de pluie et bords des dérives) qui s'allument |
