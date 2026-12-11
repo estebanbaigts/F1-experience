@@ -51,10 +51,11 @@ export function DuskSky() {
   useFrame(({ scene, camera }) => {
     const f = stage.fade
     setSky(camera.position, f)
-    scene.environmentIntensity = f * 1.1
-    if (hemi.current) hemi.current.intensity = f * 0.85
-    sun.intensity = f * 2.0
-    for (const flood of floods) flood.intensity = f * 2.6
+    // Dusk, not night: on a phone screen anything darker reads as black.
+    scene.environmentIntensity = f * 1.7
+    if (hemi.current) hemi.current.intensity = f * 1.4
+    sun.intensity = f * 2.8
+    for (const flood of floods) flood.intensity = f * 3.6
   })
 
   return (
@@ -66,7 +67,7 @@ export function DuskSky() {
       <Environment resolution={256} frames={1}>
         <color attach="background" args={['#070b16']} />
         <Lightformer form="rect" intensity={2.2} color={DUSK.glow} position={[-40, 4, 120]} scale={[260, 18, 1]} />
-        <Lightformer form="rect" intensity={0.7} color="#3c4a6e" position={[0, 90, 0]} rotation-x={Math.PI / 2} scale={[300, 300, 1]} />
+        <Lightformer form="rect" intensity={1.3} color="#4a5a82" position={[0, 90, 0]} rotation-x={Math.PI / 2} scale={[300, 300, 1]} />
         <Lightformer form="rect" intensity={1.6} color="#dce6ff" position={[24, 18, -40]} rotation-y={-Math.PI / 2} scale={[40, 4, 1]} />
         <Lightformer form="rect" intensity={0.9} color="#dce6ff" position={[-24, 14, -60]} rotation-y={Math.PI / 2} scale={[40, 3, 1]} />
       </Environment>

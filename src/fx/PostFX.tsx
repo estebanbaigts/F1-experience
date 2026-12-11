@@ -13,7 +13,7 @@ export function PostFX() {
     <EffectComposer multisampling={quality.antialias ? 4 : 0}>
       {quality.bloom ? <Bloom mipmapBlur luminanceThreshold={1} intensity={0.55} radius={0.7} /> : <></>}
       <ToneMapping mode={ToneMappingMode.ACES_FILMIC} />
-      <Vignette offset={0.28} darkness={0.78} />
+      <Vignette offset={0.34} darkness={0.55} />
       {grain ? <Noise blendFunction={BlendFunction.OVERLAY} opacity={0.045} /> : <></>}
     </EffectComposer>
   )

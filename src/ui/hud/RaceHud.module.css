@@ -111,6 +111,23 @@
   background: var(--signal);
 }
 
+@media (max-width: 640px) {
+  /* The brand lights and the gaps go: the bar must hold the toggles and one figure. */
+  .root {
+    gap: 10px;
+  }
+  .brand {
+    gap: 8px;
+  }
+  .lights {
+    display: none;
+  }
+  .cell dd {
+    font-size: 11px;
+    white-space: nowrap;
+  }
+}
+
 @media (max-width: 860px) {
   .cell[data-priority='low'] {
     display: none;

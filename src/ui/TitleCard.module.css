@@ -110,6 +110,16 @@
 }
 
 @media (max-width: 640px) {
+  /* The actions take the bottom of a phone: the title goes under the top bar. */
+  .root {
+    padding-top: calc(var(--edge) + 64px);
+    padding-bottom: calc(var(--edge) + 140px);
+  }
+  .title {
+    grid-row: 1;
+    align-self: start;
+    padding-bottom: 0;
+  }
   .headline {
     font-size: 64px;
   }

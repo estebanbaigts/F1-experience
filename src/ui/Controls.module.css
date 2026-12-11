@@ -200,14 +200,28 @@ kbd {
 }
 
 @media (max-width: 640px) {
-  /* The captions take the bottom of a phone screen: the controls go under the top bar. */
+  /* On a phone the actions sit at the bottom, full width, under the thumb; the captions above. */
   .root {
-    top: calc(var(--edge) + 56px);
-    bottom: auto;
-    max-width: calc(100vw - 2 * var(--edge));
+    left: var(--edge);
+    bottom: calc(var(--edge) + 30px);
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+  }
+  .cars {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+  }
+  .car {
+    justify-content: center;
+  }
+  .primary,
+  .secondary,
+  .signal {
+    justify-content: center;
   }
   .cameras {
-    top: calc(var(--edge) + 120px);
+    top: calc(var(--edge) + 52px);
   }
   .hint {
     display: none;
@@ -229,9 +243,9 @@ kbd {
   .primary,
   .secondary,
   .signal {
-    padding: 9px 13px;
-    font-size: 9px;
-    letter-spacing: 0.12em;
+    padding: 13px 14px;
+    font-size: 10px;
+    letter-spacing: 0.14em;
   }
   .cycle {
     padding: 8px 10px;

@@ -11,7 +11,7 @@ const SUN_DISTANCE = 120
 const towardsSun = new Vector3(glowDirection.x, 0.22, glowDirection.z).normalize()
 
 /** Light levels at the start of the race (dusk 0). */
-const LIGHT = { sky: 2.4, environment: 1.7, sun: 4.2 }
+const LIGHT = { sky: 3.4, environment: 2.5, sun: 5.2 }
 
 /** The last direct sunlight; its shadow box travels with the hero car. */
 const sun = new DirectionalLight('#ffb98f', 0)
@@ -39,7 +39,7 @@ export function RaceSky({ dusk }: { dusk: number }) {
   useFrame(({ scene, camera }) => {
     setSky(camera.position, 1, dusk)
     // No floodlights out on the lap: the sky does the work, dimming as the evening goes on.
-    const light = 1 - 0.4 * dusk
+    const light = 1 - 0.25 * dusk
     scene.environmentIntensity = LIGHT.environment * light
     if (hemi.current) hemi.current.intensity = LIGHT.sky * light
     sun.intensity = LIGHT.sun * light * light
@@ -55,7 +55,7 @@ export function RaceSky({ dusk }: { dusk: number }) {
       <Environment resolution={256} frames={1}>
         <color attach="background" args={['#070b16']} />
         <Lightformer form="rect" intensity={2.2 * (1 - 0.6 * dusk)} color={DUSK.glow} position={[-40, 4, 120]} scale={[260, 18, 1]} />
-        <Lightformer form="rect" intensity={0.7} color="#3c4a6e" position={[0, 90, 0]} rotation-x={Math.PI / 2} scale={[300, 300, 1]} />
+        <Lightformer form="rect" intensity={1.3} color="#4a5a82" position={[0, 90, 0]} rotation-x={Math.PI / 2} scale={[300, 300, 1]} />
       </Environment>
       <hemisphereLight ref={hemi} args={['#8796c2', '#2b241d', 0]} />
       <primitive object={sun} castShadow={quality.tier !== 'low'} />
