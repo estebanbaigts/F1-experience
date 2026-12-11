@@ -55,7 +55,7 @@ Ensuite : vérification de la licence fichier par fichier, allègement (gltf-tra
 | Le défilement ralentit la course et empêche de regarder où l'on veut : visite libre du box à la souris, départ déclenché par le visiteur, course en temps réel, choix de la voiture suivie | En cours |
 | Les feux arrière flottent à côté de l'aileron arrière | **Fait** : ce sont maintenant les feux du modèle lui-même (feu de pluie et bords des dérives) qui s'allument |
 | Les roues ne tournent pas | **Fait** : chaque essieu tourne de la distance parcourue divisée par le rayon du pneu |
-| Pas d'étincelles au Raidillon | En cours |
+| Pas d'étincelles au Raidillon | **Fait** : quand la charge verticale dépasse environ 0,8 g (le fond d'Eau Rouge), le patin frotte et lance des gerbes d'étincelles par à-coups ; quelques bosses font aussi étinceler à pleine vitesse |
 
 ## 2. Défauts connus
 

@@ -231,6 +231,15 @@ export function curvatureAt(u: number): number {
   return CURVATURE.plan[i]! + (CURVATURE.plan[wrap(i + 1)]! - CURVATURE.plan[i]!) * f
 }
 
+/**
+ * Vertical curvature of the racing line at distance `u` (1/m): positive in a dip, where the
+ * car is pressed into the ground (the bottom of Eau Rouge), negative over a crest.
+ */
+export function verticalCurvatureAt(u: number): number {
+  const [i, f] = locate(u)
+  return CURVATURE.vertical[i]! + (CURVATURE.vertical[wrap(i + 1)]! - CURVATURE.vertical[i]!) * f
+}
+
 export interface SpeedProfile {
   /** Speed at each row of the racing line, m/s. */
   readonly speed: Float64Array

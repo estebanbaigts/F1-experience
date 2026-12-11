@@ -1,6 +1,6 @@
 import { useFrame, useThree } from '@react-three/fiber'
 import { useEffect, useMemo } from 'react'
-import { PerspectiveCamera } from 'three'
+import { Matrix4, PerspectiveCamera, Vector2 } from 'three'
 import { uiStore } from '../../app/ui-store'
 import { debugCamera } from '../../cameras/debugCamera'
 import { fitFov } from '../../cameras/lens'
@@ -16,6 +16,8 @@ import { rigOf, rollWheels, setRearLights } from '../../cars/carRig'
 import { RaceCars } from './RaceCars'
 import { raceFrame, raceStore, sizeRaceFrame } from './raceState'
 import { RaceSky } from './RaceSky'
+import { createSparkMesh, drawSparks } from './sparkMesh'
+import { createSparkPool, emitSparks, stepSparks } from './sparks'
 import { recordingOf } from './recordings'
 import { sampleCar, timeGap } from './sim'
 import { newPose, poseAt } from './track'
@@ -28,6 +30,13 @@ const FLASH_HZ = 4
 const playhead = { time: 0, started: false }
 const shot = newCameraFrame()
 const pose = newPose()
+const SPARKS = 1200
+const sparkPool = createSparkPool(SPARKS)
+const sparkMesh = createSparkMesh(SPARKS)
+/** Race time of the last frame, for the sparks' step; NaN until the first frame of an act. */
+const sparkClock = { time: Number.NaN }
+const carMatrix = new Matrix4()
+const buffer = new Vector2()
 
 /** One of Acts III to VII: a stretch of race, played back with the scroll. */
 export function RaceScene({ race }: { race: RaceAct }) {
@@ -47,6 +56,8 @@ export function RaceScene({ race }: { race: RaceAct }) {
     // Entered directly (page reloaded mid-film): the interface must show without Act I's intro.
     uiStore.set({ revealed: true })
     playhead.started = false
+    sparkPool.count = 0
+    sparkClock.time = Number.NaN
     return () => {
       if (camera instanceof PerspectiveCamera) {
         camera.near = previous.near
@@ -58,7 +69,7 @@ export function RaceScene({ race }: { race: RaceAct }) {
     }
   }, [get, race])
 
-  useFrame(({ camera }, delta) => {
+  useFrame(({ camera, gl }, delta) => {
     sizeRaceFrame(race.scenario.cars.length)
     // The race follows where the scroll is going, not the damped film position: the playhead
     // already smooths it, at the pace of real time.
@@ -68,6 +79,9 @@ export function RaceScene({ race }: { race: RaceAct }) {
     playhead.started = true
     const t = playhead.time
     raceFrame.time = t
+    // Race time since the last frame: nothing moves while the race is paused or played back.
+    const step = Number.isNaN(sparkClock.time) ? 0 : Math.min(Math.max(t - sparkClock.time, 0), 0.05)
+    sparkClock.time = t
 
     // Cars.
     race.scenario.cars.forEach((_, i) => {
@@ -82,9 +96,17 @@ export function RaceScene({ race }: { race: RaceAct }) {
           rollWheels(rig, sample.u)
           setRearLights(rig, sample.recharging && Math.floor(t * FLASH_HZ * 2) % 2 === 0)
         }
+        group.updateMatrix()
+        if (group.parent) carMatrix.multiplyMatrices(group.parent.matrixWorld, group.matrix)
+        else carMatrix.copy(group.matrix)
+        emitSparks(sparkPool, i, carMatrix, sample.u, sample.v, step)
       }
       if (i === race.hero) raceFrame.hero.set(pose.x, pose.y, pose.z)
     })
+
+    stepSparks(sparkPool, step)
+    gl.getDrawingBufferSize(buffer)
+    drawSparks(sparkMesh, sparkPool, buffer.x, buffer.y, gl.getPixelRatio())
 
     // Camera.
     const { index, local } = shotAt(race.shots, t, race.scenario.duration)
@@ -138,6 +160,7 @@ export function RaceScene({ race }: { race: RaceAct }) {
       <RaceSky dusk={race.dusk} />
       <Circuit zones={race.zones} />
       <RaceCars teams={teams} />
+      <primitive object={sparkMesh.mesh} />
       {race.finish !== undefined && <ChequeredFlag line={race.finish} />}
     </>
   )
