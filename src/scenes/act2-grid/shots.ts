@@ -6,7 +6,8 @@ import type { Caption } from '../../director/director'
  * P1 (Mercedes) at (−4.9, −25.0), P2 (Red Bull) at (1.9, −33.6), P4 (Audi) at (1.0, −49.4).
  * From the dark: a high wide shot over the grid, down along the right-hand column, close on the
  * Red Bull, a long lens up the grid from ahead of the pole, then the pole driver's view of the
- * gantry while the lights come on, and a raised shot from the pit wall for the start.
+ * gantry while the lights come on and go out. The flyover runs on its own; the visitor switches
+ * the lights on and calls lights out (procedure.ts).
  */
 export const ACT2_SHOTS: readonly Shot[] = [
   { at: 0, position: [7, 15, -122], target: [-2, 0.5, -38], fov: 30 },
@@ -62,6 +63,6 @@ export const ACT2_CAPTIONS: readonly Caption[] = [
     to: 0.92,
     index: '06',
     title: 'Extinction des feux',
-    body: 'Puis, après un délai que personne ne connaît à l’avance, ils s’éteignent tous ensemble.',
+    body: 'Ils s’éteignent tous ensemble, après un délai que personne ne connaît à l’avance. Ce moment, c’est vous qui le choisissez.',
   },
 ]

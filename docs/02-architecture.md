@@ -18,6 +18,8 @@ Pas de gestionnaire d'état global : un petit store maison (`useSyncExternalStor
 
 ## Principe central : « le Directeur »
 
+> **Révision du 11 décembre 2026** : le scroll ne pilote plus le film. Il ralentissait la course et empêchait de regarder où l'on voulait. Le Directeur suit désormais une **horloge du film** (`src/director/film.ts`) : chaque acte a son temps propre, qui avance en temps réel sauf en pause. Les actions du visiteur font avancer l'histoire : visite libre du box (`camera-controls`, murs du box comme butées), feux de départ allumés puis éteints par le visiteur (`src/director/startSequence.ts`), course jouée en temps réel et enchaînement automatique des actes. Le schéma ci-dessous décrit le plan d'origine.
+
 ```
 scroll ──► ScrollTrigger (scrub) ──► progress ∈ [0,1]
                                          │
@@ -67,8 +69,8 @@ docs/                  # recherche, DA, architecture, crédits
 - **Connexion lente** (`navigator.connection.effectiveType`) → assets basse définition, préchargement réduit.
 - **Pas de WebGL** → version « storyboard » : images fixes rendues par nos soins + texte, même narration.
 - **`prefers-reduced-motion`** → pas de tremblement ni de blur, transitions en fondu, caméras adoucies.
-- **Mobile** → plans recadrés en portrait, scènes allégées, gestes tactiles natifs (pas de détournement du scroll).
-- Le scroll n'est **jamais bloqué** ; « Passer » et « Revoir » appellent `scrollTo` sur les labels de la timeline.
+- **Mobile** → plans recadrés en portrait, scènes allégées ; la scène prend les gestes (glisser, pincer), la page ne défile pas.
+- Le bandeau de chapitres ouvre n'importe quel acte ; « Rejouer le départ » et « Retour au garage » relancent le film.
 
 ## Validation (scripts npm)
 

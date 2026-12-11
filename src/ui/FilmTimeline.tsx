@@ -1,6 +1,6 @@
 import { uiStore } from '../app/ui-store'
-import { ACTS, directorStore, FILM, globalProgress, locateAct } from '../director/director'
-import { scrollToProgress } from '../director/scrollTo'
+import { ACTS, directorStore, FILM } from '../director/director'
+import { filmStore, goToAct, slideHandler } from '../director/film'
 import { useStore } from '../lib/store'
 import styles from './FilmTimeline.module.css'
 
@@ -15,13 +15,14 @@ type ActState = 'current' | 'done' | 'ready' | 'pending'
 
 /**
  * The film as a chapter strip along the bottom edge: seven acts, the current one opened up into
- * its slides. Slides are buttons: clicking one scrolls to it, the camera follows.
+ * its slides. Acts and slides are buttons: an act opens from its start, a slide shows its moment
+ * (a part of the car in the garage, a moment of the race).
  */
 export function FilmTimeline({ slides }: { slides: readonly Slide[] }) {
   const revealed = useStore(uiStore, (s) => s.revealed)
-  const progress = useStore(directorStore, (s) => s.progress)
+  const act = useStore(filmStore, (s) => s.act)
+  const local = useStore(directorStore, (s) => s.local)
   const caption = useStore(directorStore, (s) => s.caption)
-  const { act, local } = locateAct(progress)
   const current = FILM[act]
 
   return (
@@ -30,13 +31,24 @@ export function FilmTimeline({ slides }: { slides: readonly Slide[] }) {
         {FILM.map((entry, i) => {
           const state: ActState = i >= ACTS.length ? 'pending' : i === act ? 'current' : i < act ? 'done' : 'ready'
           const fill = state === 'current' ? local : state === 'done' ? 1 : 0
+          const head = (
+            <>
+              <span className={styles.numeral}>{entry.numeral}</span>
+              <span className={styles.title}>{entry.title}</span>
+              {state === 'pending' && <span className="visually-hidden"> (en production)</span>}
+            </>
+          )
           return (
             <li key={entry.numeral} className={styles.act} data-state={state}>
-              <p className={styles.head}>
-                <span className={styles.numeral}>{entry.numeral}</span>
-                <span className={styles.title}>{entry.title}</span>
-                {state === 'pending' && <span className="visually-hidden"> (en production)</span>}
-              </p>
+              {state === 'done' || state === 'ready' ? (
+                <button type="button" className={`${styles.head} ${styles.jump}`} onClick={() => goToAct(i)} aria-label={`Acte ${entry.numeral} · ${entry.title}`}>
+                  {head}
+                </button>
+              ) : (
+                <p className={styles.head} aria-current={state === 'current' ? 'step' : undefined}>
+                  {head}
+                </p>
+              )}
               <div className={styles.track}>
                 <span className={styles.fill} style={{ transform: `scaleX(${fill})` }} />
                 {state === 'current' &&
@@ -49,7 +61,7 @@ export function FilmTimeline({ slides }: { slides: readonly Slide[] }) {
                       data-active={k === caption}
                       aria-current={k === caption ? 'step' : undefined}
                       aria-label={`${String(k + 1).padStart(2, '0')} · ${slide.title}`}
-                      onClick={() => scrollToProgress(globalProgress(i, (slide.from + slide.to) / 2))}
+                      onClick={() => slideHandler.current?.(k)}
                     />
                   ))}
               </div>

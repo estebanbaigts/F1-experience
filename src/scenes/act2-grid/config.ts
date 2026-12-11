@@ -42,10 +42,8 @@ export const GRID = {
   /** Start gantry: centre of the light cluster, facing the grid (−Z). */
   gantry: { x: 0.02, y: 5.5, z: -0.42 },
   /**
-   * Launch after the lights go out: acceleration (m/s²), reaction time spread (s), how long the
-   * act follows it (s), and the distance after which a car has left the shot (m).
+   * Launch after the lights go out: acceleration (m/s²), reaction time spread (s), and the
+   * distance after which a car has left the shot (m).
    */
-  launch: { acceleration: 13, reaction: [0.18, 0.32] as const, duration: 4.5, gone: 110 },
-  /** The act opens from the black of Act I's ending. */
-  fadeIn: 0.07,
+  launch: { acceleration: 13, reaction: [0.18, 0.32] as const, gone: 110 },
 } as const

@@ -1,4 +1,5 @@
-import { ACTS, directorStore, FILM, globalProgress } from '../director/director'
+import { ACTS, FILM } from '../director/director'
+import { filmStore, goToAct } from '../director/film'
 import { useStore } from '../lib/store'
 import styles from './EndCard.module.css'
 
@@ -6,17 +7,12 @@ type FilmEntry = (typeof FILM)[number]
 const last: FilmEntry = FILM[ACTS.length - 1]!
 /** The act after the last one produced, if the film is not complete. */
 const next: FilmEntry | undefined = (FILM as readonly FilmEntry[])[ACTS.length]
-/** Once the last act's race has stopped on its final image. */
-const SHOW_AT = globalProgress(ACTS.length - 1, 0.9)
+/** The grid: replaying the race starts from the lights. */
+const GRID_ACT = 1
 
-/** Shown once the last act ends: what the film was, and a way to watch it again. */
+/** Shown once the last act ends: what the film was, and ways to watch it again. */
 export function EndCard() {
-  const visible = useStore(directorStore, (s) => s.progress >= SHOW_AT)
-
-  const replay = () => {
-    const smooth = !window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    window.scrollTo({ top: 0, behavior: smooth ? 'smooth' : 'auto' })
-  }
+  const visible = useStore(filmStore, (s) => s.ended)
 
   return (
     <section className={styles.root} data-visible={visible} aria-hidden={!visible}>
@@ -34,9 +30,14 @@ export function EndCard() {
           <p className={styles.next}>Projet indépendant, sans lien avec la Formule 1, la FIA ou les écuries.</p>
         </>
       )}
-      <button className={styles.replay} type="button" onClick={replay} tabIndex={visible ? 0 : -1}>
-        Revoir le film
-      </button>
+      <div className={styles.actions}>
+        <button className={styles.replay} type="button" onClick={() => goToAct(GRID_ACT)} tabIndex={visible ? 0 : -1}>
+          Rejouer le départ
+        </button>
+        <button className={styles.replay} type="button" onClick={() => goToAct(0)} tabIndex={visible ? 0 : -1}>
+          Retour au garage
+        </button>
+      </div>
     </section>
   )
 }

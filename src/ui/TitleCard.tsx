@@ -1,13 +1,15 @@
 import { uiStore } from '../app/ui-store'
-import { directorStore } from '../director/director'
+import { filmStore } from '../director/film'
 import { useStore } from '../lib/store'
 import styles from './TitleCard.module.css'
 
 /** Opening title, revealed once the studio lights have struck. */
 export function TitleCard() {
   const revealed = useStore(uiStore, (s) => s.revealed)
-  // The title belongs to the opening shot: it leaves as soon as the camera starts moving.
-  const left = useStore(directorStore, (s) => s.progress > 0.015)
+  // The title belongs to the opening shot: it leaves as soon as the visitor takes the camera.
+  const explored = useStore(uiStore, (s) => s.explored)
+  const act = useStore(filmStore, (s) => s.act)
+  const left = explored || act > 0
 
   return (
     <div className={styles.root} data-revealed={revealed} data-left={left}>
@@ -29,10 +31,6 @@ export function TitleCard() {
 
       <footer className={styles.bottom}>
         <p className={styles.notice}>Projet indépendant de portfolio — non affilié à la Formula 1, à la FIA ou aux écuries.</p>
-        <p className={styles.cue}>
-          Faites défiler pour entrer
-          <span className={styles.cueLine} aria-hidden="true" />
-        </p>
       </footer>
     </div>
   )

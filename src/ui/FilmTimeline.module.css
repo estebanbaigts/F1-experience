@@ -69,6 +69,24 @@
   color: var(--mute);
 }
 
+/* The other acts are buttons: open the act from its start. */
+.jump {
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  letter-spacing: inherit;
+  text-transform: inherit;
+  text-align: left;
+  cursor: pointer;
+  pointer-events: auto;
+}
+
+.act .jump:hover {
+  color: var(--white);
+}
+
 .act[data-state='current'] .numeral {
   color: var(--signal);
 }

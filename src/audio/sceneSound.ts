@@ -1,5 +1,5 @@
 import type { Camera } from 'three'
-import { directorFrame, locateAct } from '../director/director'
+import { filmClock, filmStore } from '../director/film'
 import { startStore } from '../director/startSequence'
 import { GRID } from '../scenes/act2-grid/config'
 import { forward, launchDistance, placeCar, reactionTime } from '../scenes/act2-grid/grid'
@@ -52,11 +52,6 @@ const cars: SoundCar[] = []
 const pose = newPose()
 /** What the director remembers between frames: race time, launch clock, leader, finish. */
 const memory = { raceTime: 0, live: false, launch: -1, out: false, leader: -1, finished: false, act: -1 }
-
-const smoothstep = (x: number, a: number, b: number) => {
-  const t = Math.min(Math.max((x - a) / (b - a), 0), 1)
-  return t * t * (3 - 2 * t)
-}
 
 function sized(count: number): SoundCar[] {
   while (cars.length < count) cars.push(newCar())
@@ -119,7 +114,7 @@ export function raceCars(): readonly SoundCar[] {
  */
 export function soundFrameOf(camera: Camera, time: number, delta: number): SoundFrame {
   const dt = Math.min(Math.max(delta, 1e-3), 0.1)
-  const { act, local } = locateAct(directorFrame.progress)
+  const { act } = filmStore.get()
   const race = raceActOf(act)
   const live = race !== undefined && raceStore.get().live && raceFrame.cars.length === race.scenario.cars.length
   frame.dt = dt
@@ -143,7 +138,7 @@ export function soundFrameOf(camera: Camera, time: number, delta: number): Sound
   frame.listener.ry = e[1]!
   frame.listener.rz = e[2]!
 
-  frame.garage = act === GARAGE_ACT ? 1 - smoothstep(local, 0.93, 1) : 0
+  frame.garage = act === GARAGE_ACT ? 1 - filmClock.exit : 0
   frame.grid = act === GRID_ACT ? stage.fade : 0
   frame.race = live ? 1 : 0
   frame.lights = 0

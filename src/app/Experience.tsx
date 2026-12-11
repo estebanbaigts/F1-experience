@@ -3,9 +3,9 @@ import { Canvas } from '@react-three/fiber'
 import { Suspense, useEffect, useState } from 'react'
 import { SRGBColorSpace } from 'three'
 import { SoundDirector } from '../audio/SoundDirector'
-import { directorStore, type Caption } from '../director/director'
+import { type Caption } from '../director/director'
 import { DirectorFrame } from '../director/DirectorFrame'
-import { ScrollDriver } from '../director/ScrollDriver'
+import { filmStore } from '../director/film'
 import { PostFX } from '../fx/PostFX'
 import { useStore } from '../lib/store'
 import { Act1Garage } from '../scenes/act1-garage/Act1Garage'
@@ -17,6 +17,7 @@ import { RACE_ACTS, raceActOf } from '../scenes/race/acts'
 import { preloadRace } from '../scenes/race/preload'
 import { RaceScene } from '../scenes/race/RaceScene'
 import { Captions } from '../ui/Captions'
+import { Controls } from '../ui/Controls'
 import { EndCard } from '../ui/EndCard'
 import { FilmTimeline } from '../ui/FilmTimeline'
 import { RaceHud } from '../ui/hud/RaceHud'
@@ -46,7 +47,7 @@ export default function Experience() {
   // Sharpness first: start at the tier's full pixel ratio, step down only if frames drop.
   const [dprFactor, setDprFactor] = useState(1)
   const dpr = 1 + (quality.maxDpr - 1) * dprFactor
-  const act = useStore(directorStore, (s) => s.act)
+  const act = useStore(filmStore, (s) => s.act)
   const revealed = useStore(uiStore, (s) => s.revealed)
   const captions = CAPTIONS[act] ?? ACT1_CAPTIONS
   const race = raceActOf(act)
@@ -95,10 +96,10 @@ export default function Experience() {
         <RaceHud />
         <Captions key={act} captions={captions} />
         <FilmTimeline slides={captions} />
+        <Controls />
         <EndCard />
         <Loader />
       </div>
-      <ScrollDriver />
     </>
   )
 }

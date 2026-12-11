@@ -1,0 +1,125 @@
+.root {
+  position: fixed;
+  right: var(--edge);
+  /* Above the chapter strip, opposite the captions. */
+  bottom: calc(var(--edge) + 56px);
+  z-index: 3;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px 14px;
+  max-width: calc(100vw - 2 * var(--edge));
+  opacity: 0;
+  transform: translateY(8px);
+  pointer-events: none;
+  transition:
+    opacity 1s var(--ease-out) 1.6s,
+    transform 1s var(--ease-out) 1.6s;
+}
+
+.root[data-revealed='true'] {
+  opacity: 1;
+  transform: none;
+}
+
+.root[data-revealed='true'] > * {
+  pointer-events: auto;
+}
+
+.hint {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--mute);
+  text-shadow: 0 0 12px rgb(5 5 6 / 0.9);
+}
+
+.primary,
+.secondary,
+.signal {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 13px 20px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  transition:
+    background-color 0.3s,
+    border-color 0.3s,
+    color 0.3s,
+    opacity 0.3s;
+}
+
+.primary {
+  color: var(--black);
+  background: var(--white);
+}
+
+.primary:hover {
+  background: #fff;
+}
+
+.primary:disabled {
+  cursor: default;
+  color: var(--white);
+  background: rgb(5 5 6 / 0.6);
+  border: 1px solid var(--steel);
+}
+
+.secondary {
+  border: 1px solid var(--steel);
+  background: rgb(5 5 6 / 0.55);
+}
+
+.secondary:hover {
+  border-color: var(--white);
+}
+
+.signal {
+  color: var(--white);
+  background: var(--signal);
+  animation: armed 1.2s ease-in-out infinite;
+}
+
+@keyframes armed {
+  50% {
+    box-shadow: 0 0 0 6px rgb(255 42 31 / 0.25);
+  }
+}
+
+kbd {
+  padding: 2px 5px;
+  font: inherit;
+  font-size: 9px;
+  border: 1px solid currentColor;
+  opacity: 0.55;
+}
+
+@media (max-width: 640px) {
+  /* The captions take the bottom of a phone screen: the controls go under the top bar. */
+  .root {
+    top: calc(var(--edge) + 56px);
+    bottom: auto;
+  }
+  .hint {
+    display: none;
+  }
+  kbd {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .root {
+    transition-duration: 0.3s;
+    transition-delay: 0s;
+  }
+  .signal {
+    animation: none;
+  }
+}

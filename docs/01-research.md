@@ -168,6 +168,6 @@ Les fichiers viennent des extraits « HQ » publics des fiches Freesound (MP3 à
 | Distance | Niveau inverse à la distance, aigus atténués par l'air, effet Doppler, échappement plus fort vu de l'arrière | Physique simplifiée |
 | Feux de départ | Claquement de relais et bip court à chaque feu, rien à l'extinction | **Convention** des habillages TV et des jeux : le portique réel est silencieux |
 | Box | Pistolets de roue, compresseur, radio, outils, voix (formants de voyelles, trop lointaines pour former des mots), voiture sur le limiteur dans la pit lane (80 km/h) | 80 km/h dans la pit lane à Spa ([RacingNews365 – amendes en essais libres 2025](https://racingnews365.com/verstappen-and-perez-fined-after-belgian-gp-first-practice)). Le reste : choix |
-| Scroll arrêté | Le son de la course s'étouffe et baisse, puis revient dès que le scroll repart | Choix de mise en scène |
+| Pause | Le son de la course s'étouffe et baisse, puis revient à la reprise | Choix de mise en scène |
 
 Contrôle : rendus hors ligne de chaque acte (OfflineAudioContext), vérifiés sur leurs spectrogrammes et leurs niveaux (crête sous −0,5 dBFS grâce au limiteur).

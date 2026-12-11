@@ -4,11 +4,11 @@ import { Matrix4, PerspectiveCamera, Vector2 } from 'three'
 import { uiStore } from '../../app/ui-store'
 import { debugCamera } from '../../cameras/debugCamera'
 import { fitFov } from '../../cameras/lens'
-import { actLocal, captionAt, directorFrame, directorStore } from '../../director/director'
-import { useReducedMotion } from '../../lib/useMediaQuery'
+import { captionAt, directorStore } from '../../director/director'
+import { filmClock, filmStore, nextAct, slideHandler } from '../../director/film'
 import { Circuit } from '../circuit/Circuit'
 import { ChequeredFlag } from './ChequeredFlag'
-import { localAtTime, raceTimeAt, stepPlayhead } from './playhead'
+import { localAtTime, raceTimeAt } from './playhead'
 import type { RaceAct } from './raceAct'
 import { frameShot, newCameraFrame, shotAt } from './raceCamera'
 import { raceCars } from './carParts'
@@ -27,7 +27,8 @@ const CLIP = { near: 0.2, far: 1600 }
 /** Rear lights flash at about 4 Hz while the battery recharges. */
 const FLASH_HZ = 4
 
-const playhead = { time: 0, started: false }
+/** Seconds on the act's last image before the next act cuts in. */
+const HOLD = 1.6
 const shot = newCameraFrame()
 const pose = newPose()
 const SPARKS = 1200
@@ -38,9 +39,8 @@ const sparkClock = { time: Number.NaN }
 const carMatrix = new Matrix4()
 const buffer = new Vector2()
 
-/** One of Acts III to VII: a stretch of race, played back with the scroll. */
+/** One of Acts III to VII: a stretch of race, played in real time. */
 export function RaceScene({ race }: { race: RaceAct }) {
-  const reducedMotion = useReducedMotion()
   const get = useThree((s) => s.get)
   const rec = useMemo(() => recordingOf(race), [race])
   const teams = useMemo(() => race.scenario.cars.map((c) => c.team), [race])
@@ -55,10 +55,15 @@ export function RaceScene({ race }: { race: RaceAct }) {
     }
     // Entered directly (page reloaded mid-film): the interface must show without Act I's intro.
     uiStore.set({ revealed: true })
-    playhead.started = false
     sparkPool.count = 0
     sparkClock.time = Number.NaN
+    // A caption's slide jumps to its moment of the race.
+    slideHandler.current = (index) => {
+      const caption = race.captions[index]
+      if (caption) filmClock.time = raceTimeAt(race.timeline, caption.from)
+    }
     return () => {
+      slideHandler.current = null
       if (camera instanceof PerspectiveCamera) {
         camera.near = previous.near
         camera.far = previous.far
@@ -69,16 +74,16 @@ export function RaceScene({ race }: { race: RaceAct }) {
     }
   }, [get, race])
 
-  useFrame(({ camera, gl }, delta) => {
+  useFrame(({ camera, gl }) => {
+    // The film has already moved on; this act only waits to be taken down.
+    if (filmStore.get().act !== race.act) return
     sizeRaceFrame(race.scenario.cars.length)
-    // The race follows where the scroll is going, not the damped film position: the playhead
-    // already smooths it, at the pace of real time.
-    const target = raceTimeAt(race.timeline, actLocal(race.act, directorFrame.target))
-    if (!playhead.started || reducedMotion) playhead.time = target
-    else playhead.time = stepPlayhead(playhead.time, target, Math.min(delta, 0.1))
-    playhead.started = true
-    const t = playhead.time
+    // Real time: the act's clock is the race's, held on the last image before the next act.
+    const duration = race.scenario.duration
+    const t = Math.min(Math.max(filmClock.time, 0), duration)
     raceFrame.time = t
+    filmClock.local = Math.min(filmClock.time / (duration + HOLD), 1)
+    if (filmClock.time >= duration + HOLD) nextAct()
     // Race time since the last frame: nothing moves while the race is paused or played back.
     const step = Number.isNaN(sparkClock.time) ? 0 : Math.min(Math.max(t - sparkClock.time, 0), 0.05)
     sparkClock.time = t

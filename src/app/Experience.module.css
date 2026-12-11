@@ -7,5 +7,6 @@
 .canvas {
   position: absolute;
   inset: 0;
-  touch-action: pan-y;
+  /* The visitor drags to look around: no page scroll or zoom gestures on the stage. */
+  touch-action: none;
 }

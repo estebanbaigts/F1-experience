@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { uiStore } from '../../app/ui-store'
-import { directorStore, FILM } from '../../director/director'
+import { FILM } from '../../director/director'
+import { filmStore } from '../../director/film'
 import { LIGHT_COUNT, startStore } from '../../director/startSequence'
 import { useStore } from '../../lib/store'
 import { raceStore } from '../../scenes/race/raceState'
@@ -31,14 +32,14 @@ function useRaceClock() {
  */
 export function RaceHud() {
   const revealed = useStore(uiStore, (s) => s.revealed)
-  const act = useStore(directorStore, (s) => s.act)
+  const act = useStore(filmStore, (s) => s.act)
   const { clock, countdown } = useRaceClock()
   const start = useStore(startStore, (s) => s)
   const race = useStore(raceStore, (s) => s)
   const session = race.live ? (race.finished ? 'Arrivée' : `Tour ${race.lap} / ${LAPS}`) : (FILM[act]?.session ?? FILM[0].session)
 
   // In the garage the five lights are the brand mark, lit at the reveal. On the grid they mirror
-  // the gantry, and the countdown runs with the scroll down to the start.
+  // the gantry, which the visitor runs.
   const onGrid = act === GRID_ACT
   const lights = Array.from({ length: LIGHT_COUNT }, (_, i) => (onGrid ? !start.out && i < start.lit : revealed && !race.live))
   const departure = !onGrid
@@ -47,7 +48,7 @@ export function RaceHud() {
       ? 'Lights out'
       : start.lit > 0
         ? `Feux ${start.lit} / ${LIGHT_COUNT}`
-        : formatCountdown(start.countdown)
+        : 'Grille formée'
 
   return (
     <header className={styles.root} data-revealed={revealed}>

@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
-import { ACTS, actLocal, actStart, captionAt, damp, globalProgress, locateAct } from './director'
+import { ACTS, captionAt, damp } from './director'
+import { filmClock, filmStore, goToAct, nextAct, setPaused, tickFilm } from './film'
 
 describe('damp', () => {
   it('converges to the target and is independent of the frame rate', () => {
@@ -12,43 +13,6 @@ describe('damp', () => {
   })
 })
 
-describe('locateAct', () => {
-  it('maps the start and end of the film', () => {
-    expect(locateAct(0)).toEqual({ act: 0, local: 0 })
-    const end = locateAct(1)
-    expect(end.act).toBe(ACTS.length - 1)
-    expect(end.local).toBeCloseTo(1)
-  })
-  it('starts every act where the previous one ends', () => {
-    let start = 0
-    ACTS.forEach((act, i) => {
-      expect(actStart(i)).toBeCloseTo(start)
-      start += act.screens / ACTS.reduce((n, a) => n + a.screens, 0)
-    })
-  })
-})
-
-describe('globalProgress', () => {
-  it('is the inverse of locateAct inside an act', () => {
-    for (const local of [0, 0.25, 0.5, 0.99]) {
-      expect(locateAct(globalProgress(0, local)).local).toBeCloseTo(local)
-    }
-  })
-  it('clamps the local value', () => {
-    expect(globalProgress(0, -1)).toBe(globalProgress(0, 0))
-    expect(globalProgress(0, 2)).toBe(globalProgress(0, 1))
-  })
-})
-
-describe('actLocal', () => {
-  it('matches locateAct inside the act and clamps outside it', () => {
-    const inside = globalProgress(1, 0.4)
-    expect(actLocal(1, inside)).toBeCloseTo(locateAct(inside).local)
-    expect(actLocal(1, 0)).toBe(0)
-    expect(actLocal(0, 1)).toBe(1)
-  })
-})
-
 describe('captionAt', () => {
   const captions = [
     { from: 0.1, to: 0.2, index: '01', title: 'a', body: '' },
@@ -58,5 +22,45 @@ describe('captionAt', () => {
     expect(captionAt(captions, 0.15)).toBe(0)
     expect(captionAt(captions, 0.35)).toBe(1)
     expect(captionAt(captions, 0.25)).toBe(-1)
+  })
+})
+
+describe('film clock', () => {
+  it('runs in real time and stops while paused', () => {
+    goToAct(2)
+    tickFilm(0.5)
+    tickFilm(0.25)
+    expect(filmClock.time).toBeCloseTo(0.75)
+    setPaused(true)
+    tickFilm(1)
+    expect(filmClock.time).toBeCloseTo(0.75)
+    setPaused(false)
+    tickFilm(0.25)
+    expect(filmClock.time).toBeCloseTo(1)
+  })
+
+  it('opens each act on its own clock, and can open it part way', () => {
+    goToAct(1)
+    tickFilm(3)
+    goToAct(2, 1.5)
+    expect(filmStore.get().act).toBe(2)
+    expect(filmClock.time).toBe(1.5)
+  })
+
+  it('plays the acts in order, then ends', () => {
+    goToAct(ACTS.length - 2)
+    nextAct()
+    expect(filmStore.get()).toMatchObject({ act: ACTS.length - 1, ended: false })
+    nextAct()
+    expect(filmStore.get()).toMatchObject({ act: ACTS.length - 1, ended: true })
+    goToAct(0)
+    expect(filmStore.get()).toMatchObject({ act: 0, ended: false, paused: false })
+  })
+
+  it('never opens an act that does not exist', () => {
+    goToAct(99)
+    expect(filmStore.get().act).toBe(ACTS.length - 1)
+    goToAct(-3)
+    expect(filmStore.get().act).toBe(0)
   })
 })

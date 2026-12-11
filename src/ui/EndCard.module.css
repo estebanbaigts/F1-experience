@@ -39,8 +39,15 @@
   color: var(--steel);
 }
 
-.replay {
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
   margin-top: 24px;
+}
+
+.replay {
   padding: 14px 22px;
   font-family: var(--font-mono);
   font-size: 11px;
