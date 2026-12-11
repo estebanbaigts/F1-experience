@@ -32,3 +32,29 @@
   margin: 0;
   max-width: 56ch;
 }
+
+.detail {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--white);
+  margin: 0;
+  padding: 12px 14px;
+  border-left: 2px solid var(--signal);
+  background: rgb(255 255 255 / 0.04);
+  overflow-wrap: anywhere;
+}
+
+.action {
+  justify-self: start;
+  font: inherit;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--black);
+  background: var(--white);
+  border: 0;
+  padding: 14px 22px;
+  cursor: pointer;
+}

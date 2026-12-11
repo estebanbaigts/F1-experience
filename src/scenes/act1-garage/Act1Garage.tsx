@@ -9,6 +9,7 @@ import { getTeam } from '../../data/teams'
 import { damp, directorStore } from '../../director/director'
 import { filmClock, filmStore, nextAct, slideHandler } from '../../director/film'
 import { useReducedMotion } from '../../lib/useMediaQuery'
+import { OptionalPart } from '../../ui/OptionalPart'
 import { Ambience } from './box/Ambience'
 import { BOX, CABINET_SIZE, CABINETS } from './box/layout'
 import { PitBox } from './box/PitBox'
@@ -192,8 +193,13 @@ export function Act1Garage() {
       <GarageSet rig={rig} />
       <PitBox accent={hero.livery.accent} rig={rig} />
       <Ambience accent={hero.livery.accent} rig={rig} />
-      <WheelStacks />
-      <Crew />
+      {/* Scenery: the garage still opens if one of these models fails to load. */}
+      <OptionalPart name="Wheel stacks">
+        <WheelStacks />
+      </OptionalPart>
+      <OptionalPart name="Garage crew">
+        <Crew />
+      </OptionalPart>
       <TeamCar teamId={GARAGE.heroTeam} />
       <Hotspots />
     </>
