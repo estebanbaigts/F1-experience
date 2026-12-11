@@ -41,14 +41,16 @@ export function RaceHud() {
   // In the garage the five lights are the brand mark, lit at the reveal. On the grid they mirror
   // the gantry, which the visitor runs.
   const onGrid = act === GRID_ACT
-  const lights = Array.from({ length: LIGHT_COUNT }, (_, i) => (onGrid ? !start.out && i < start.lit : revealed && !race.live))
-  const departure = !onGrid
-    ? countdown
-    : start.out
+  const lights = Array.from({ length: LIGHT_COUNT }, (_, i) => (onGrid ? !start.out && i < start.lit : act < GRID_ACT && revealed))
+  // In a race act the start is behind us, even for the frame before the race goes live.
+  const departure =
+    act > GRID_ACT || (onGrid && start.out)
       ? 'Lights out'
-      : start.lit > 0
-        ? `Feux ${start.lit} / ${LIGHT_COUNT}`
-        : 'Grille formée'
+      : !onGrid
+        ? countdown
+        : start.lit > 0
+          ? `Feux ${start.lit} / ${LIGHT_COUNT}`
+          : 'Grille formée'
 
   return (
     <header className={styles.root} data-revealed={revealed}>
