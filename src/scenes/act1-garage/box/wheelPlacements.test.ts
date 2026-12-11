@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { Vector3, type Matrix4 } from 'three'
 import { WHEEL_STACKS } from './layout'
-import { wheelPlacements } from './wheelStacks'
+import { wheelPlacements } from './wheelPlacements'
 
 const positionOf = (m: Matrix4) => new Vector3().setFromMatrixPosition(m)
 

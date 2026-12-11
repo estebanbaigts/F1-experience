@@ -1,7 +1,7 @@
 import { useGLTF } from '@react-three/drei'
 import { useEffect, useMemo } from 'react'
 import { Box3, InstancedMesh, Matrix4, Mesh } from 'three'
-import { wheelPlacements } from './wheelStacks'
+import { wheelPlacements } from './wheelPlacements'
 
 /** One spare wheel (rim, tyre, hub), from scripts/extract-wheel.mjs: axis vertical, on y = 0. */
 const WHEEL_URL = '/assets/box/wheel.glb'
