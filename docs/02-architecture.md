@@ -18,7 +18,7 @@ Pas de gestionnaire d'état global : un petit store maison (`useSyncExternalStor
 
 ## Principe central : « le Directeur »
 
-> **Révision du 11 décembre 2026** : le scroll ne pilote plus le film. Il ralentissait la course et empêchait de regarder où l'on voulait. Le Directeur suit désormais une **horloge du film** (`src/director/film.ts`) : chaque acte a son temps propre, qui avance en temps réel sauf en pause. Les actions du visiteur font avancer l'histoire : visite libre du box (`camera-controls`, murs du box comme butées), feux de départ allumés puis éteints par le visiteur (`src/director/startSequence.ts`), course jouée en temps réel et enchaînement automatique des actes. Le schéma ci-dessous décrit le plan d'origine.
+> **Révision du 11 décembre 2026** : le scroll ne pilote plus le film. Il ralentissait la course et empêchait de regarder où l'on voulait. Le Directeur suit désormais une **horloge du film** (`src/director/film.ts`) : chaque acte a son temps propre, qui avance en temps réel sauf en pause. Les actions du visiteur font avancer l'histoire : visite libre du box (`camera-controls`, murs du box comme butées), feux de départ allumés puis éteints par le visiteur (`src/director/startSequence.ts`), course jouée en temps réel et enchaînement automatique des actes. Pendant la course, le visiteur choisit la voiture suivie (classement cliquable) et la caméra (`src/scenes/race/raceView.ts`) : plans de la réalisation, poursuite, embarquée, caméras fixes de bord de piste ou orbite libre autour de la voiture. Le schéma ci-dessous décrit le plan d'origine.
 
 ```
 scroll ──► ScrollTrigger (scrub) ──► progress ∈ [0,1]

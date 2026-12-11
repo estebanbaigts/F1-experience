@@ -40,6 +40,10 @@ export interface TeamModel {
 export interface Team {
   readonly id: string
   readonly name: string
+  /** Three letters for the timing tower. */
+  readonly code: string
+  /** The team's colour in the interface (hand-picked approximation, like the liveries). */
+  readonly colour: string
   readonly chassis: string
   readonly drivers: readonly [string, string]
   /** Fallback livery for the procedural APEX-26 when no model is available. */
@@ -53,6 +57,8 @@ export const TEAMS: readonly Team[] = [
   {
     id: 'mclaren',
     name: 'McLaren',
+    code: 'MCL',
+    colour: '#FF7A00',
     chassis: 'MCL40',
     drivers: ['Lando Norris', 'Oscar Piastri'],
     livery: { primary: '#FF7A00', secondary: '#16181C', accent: '#16181C', pattern: 'lower-split', splitHeight: 0.36, stripeWidth: 0 },
@@ -60,6 +66,8 @@ export const TEAMS: readonly Team[] = [
   {
     id: 'ferrari',
     name: 'Scuderia Ferrari',
+    code: 'FER',
+    colour: '#E0102A',
     chassis: 'SF-26',
     drivers: ['Charles Leclerc', 'Lewis Hamilton'],
     livery: { primary: '#C8001E', secondary: '#C8001E', accent: '#F4F4F4', pattern: 'lower-split', splitHeight: 0.2, stripeWidth: 0.05 },
@@ -75,6 +83,8 @@ export const TEAMS: readonly Team[] = [
   {
     id: 'red-bull',
     name: 'Oracle Red Bull Racing',
+    code: 'RBR',
+    colour: '#3456C8',
     chassis: 'RB22',
     drivers: ['Max Verstappen', 'Isack Hadjar'],
     livery: { primary: '#1B2448', secondary: '#C4122F', accent: '#FFC400', pattern: 'lower-split', splitHeight: 0.24, stripeWidth: 0.04 },
@@ -89,6 +99,8 @@ export const TEAMS: readonly Team[] = [
   {
     id: 'mercedes',
     name: 'Mercedes-AMG PETRONAS',
+    code: 'MER',
+    colour: '#00D7B6',
     chassis: 'W17',
     drivers: ['George Russell', 'Kimi Antonelli'],
     livery: { primary: '#BFC4CA', secondary: '#0D0E10', accent: '#00D7B6', pattern: 'longitudinal-fade', splitHeight: 0.42, stripeWidth: 0.025 },
@@ -103,6 +115,8 @@ export const TEAMS: readonly Team[] = [
   {
     id: 'aston-martin',
     name: 'Aston Martin',
+    code: 'AMR',
+    colour: '#00866F',
     chassis: 'AMR26',
     drivers: ['Fernando Alonso', 'Lance Stroll'],
     livery: { primary: '#00483D', secondary: '#002A24', accent: '#CEDC00', pattern: 'lower-split', splitHeight: 0.3, stripeWidth: 0.03 },
@@ -110,6 +124,8 @@ export const TEAMS: readonly Team[] = [
   {
     id: 'haas',
     name: 'TGR Haas',
+    code: 'HAA',
+    colour: '#D9DCDF',
     chassis: 'VF-26',
     drivers: ['Esteban Ocon', 'Oliver Bearman'],
     livery: { primary: '#F2F2F2', secondary: '#18191B', accent: '#E3001B', pattern: 'lower-split', splitHeight: 0.4, stripeWidth: 0.04 },
@@ -117,6 +133,8 @@ export const TEAMS: readonly Team[] = [
   {
     id: 'racing-bulls',
     name: 'Visa Cash App Racing Bulls',
+    code: 'RCB',
+    colour: '#4B6FE8',
     chassis: 'VCARB 03',
     drivers: ['Liam Lawson', 'Arvid Lindblad'],
     livery: { primary: '#F4F5F7', secondary: '#1B3FD1', accent: '#E30A2E', pattern: 'longitudinal-fade', splitHeight: 0.5, stripeWidth: 0 },
@@ -124,6 +142,8 @@ export const TEAMS: readonly Team[] = [
   {
     id: 'williams',
     name: 'Atlassian Williams',
+    code: 'WIL',
+    colour: '#00A3E0',
     chassis: 'FW48',
     drivers: ['Carlos Sainz', 'Alex Albon'],
     livery: { primary: '#0B2A6F', secondary: '#05112E', accent: '#00A3E0', pattern: 'lower-split', splitHeight: 0.32, stripeWidth: 0.03 },
@@ -131,6 +151,8 @@ export const TEAMS: readonly Team[] = [
   {
     id: 'alpine',
     name: 'BWT Alpine',
+    code: 'ALP',
+    colour: '#FF5FA2',
     chassis: 'A526',
     drivers: ['Pierre Gasly', 'Franco Colapinto'],
     livery: { primary: '#0D4FB0', secondary: '#FF5FA2', accent: '#F4F5F7', pattern: 'longitudinal-fade', splitHeight: 0.5, stripeWidth: 0 },
@@ -138,6 +160,8 @@ export const TEAMS: readonly Team[] = [
   {
     id: 'audi',
     name: 'Audi Revolut',
+    code: 'AUD',
+    colour: '#F50537',
     chassis: 'R26',
     drivers: ['Nico Hülkenberg', 'Gabriel Bortoleto'],
     livery: { primary: '#C3C7CB', secondary: '#121314', accent: '#F50537', pattern: 'lower-split', splitHeight: 0.42, stripeWidth: 0.03 },
@@ -152,6 +176,8 @@ export const TEAMS: readonly Team[] = [
   {
     id: 'cadillac',
     name: 'Cadillac',
+    code: 'CAD',
+    colour: '#B5B5B5',
     chassis: 'MAC-26',
     drivers: ['Sergio Pérez', 'Valtteri Bottas'],
     livery: { primary: '#0E0E0F', secondary: '#F2F2F2', accent: '#B5B5B5', pattern: 'lateral-split', splitHeight: 0, stripeWidth: 0 },

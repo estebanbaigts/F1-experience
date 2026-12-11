@@ -1,0 +1,68 @@
+import { useEffect } from 'react'
+import { getTeam } from '../../data/teams'
+import { filmStore } from '../../director/film'
+import { useStore } from '../../lib/store'
+import { raceActOf } from '../../scenes/race/acts'
+import { raceStore } from '../../scenes/race/raceState'
+import { followCar } from '../../scenes/race/raceView'
+import styles from './TimingTower.module.css'
+
+/**
+ * Broadcast-style timing tower: the cars of the act in race order, with their gap to the leader.
+ * A car's line is a button: the cameras follow it. Keys 1 to 9 pick the car in that position.
+ */
+export function TimingTower() {
+  const live = useStore(raceStore, (s) => s.live)
+  const tower = useStore(raceStore, (s) => s.tower)
+  const focus = useStore(raceStore, (s) => s.focus)
+  const act = useStore(filmStore, (s) => s.act)
+  const race = raceActOf(act)
+  const teams = race?.scenario.cars.map((c) => c.team) ?? []
+
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.altKey || e.ctrlKey || e.metaKey || !/^Digit[1-9]$/.test(e.code)) return
+      const row = raceStore.get().tower[Number(e.code.slice(5)) - 1]
+      const current = raceActOf(filmStore.get().act)
+      if (row && current && raceStore.get().live) followCar(current.scenario.cars.map((c) => c.team), row.car)
+    }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [])
+
+  if (!live || !race || tower.length === 0) return null
+
+  return (
+    <aside className={styles.root} aria-label="Classement : choisir la voiture suivie">
+      <p className={styles.head}>Tour {race.lap}</p>
+      <ol className={styles.rows}>
+        {tower.map((row, position) => {
+          const team = getTeam(row.team)
+          // Two cars of the same team in the act: number them in grid order.
+          const twin = teams.filter((t) => t === row.team).length > 1
+          const nth = teams.slice(0, row.car).filter((t) => t === row.team).length + 1
+          return (
+            <li key={row.car}>
+              <button
+                type="button"
+                className={styles.row}
+                data-focus={row.car === focus}
+                aria-pressed={row.car === focus}
+                aria-keyshortcuts={position < 9 ? String(position + 1) : undefined}
+                onClick={() => followCar(teams, row.car)}
+              >
+                <span className={styles.position}>{position + 1}</span>
+                <span className={styles.colour} style={{ background: team.colour }} aria-hidden="true" />
+                <span className={styles.code} title={team.name}>
+                  {team.code}
+                  {twin && <span className={styles.nth}>{nth}</span>}
+                </span>
+                <span className={styles.gap}>{position === 0 ? 'Tête' : `+${row.gap.toFixed(1)}`}</span>
+              </button>
+            </li>
+          )
+        })}
+      </ol>
+    </aside>
+  )
+}

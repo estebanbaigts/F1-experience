@@ -5,7 +5,7 @@
  */
 import { Euler, Vector3 } from 'three'
 import type { CarSample } from './sim'
-import { newPose, poseAt } from './track'
+import { newPose, poseAt, roomAt } from './track'
 
 /**
  * A camera placed relative to a car along the track: `along` metres ahead of it (negative:
@@ -134,5 +134,62 @@ export function frameShot(shot: RaceShot, local: number, t: number, cars: readon
     out.position.y += buzz(t, 2) * shake
     out.target.y += buzz(t, 3) * shake * 0.5
   }
+  return out
+}
+
+// ---------------------------------------------------------------------------------------------
+// The visitor's cameras: on the car they follow.
+
+/** Behind the car, a little above its rear wing: the chase camera of the games. */
+export const chaseShot = (car: number): FollowShot => ({
+  kind: 'follow',
+  at: 0,
+  car,
+  rig: { along: -7.2, side: 0, height: 1.6, lookAlong: 14, lookSide: 0, lookHeight: 0.8 },
+  latch: 0.92,
+  fov: 42,
+  shake: 0.015,
+})
+
+export const onboardShot = (car: number): OnboardShot => ({ kind: 'onboard', at: 0, car, fov: 58, shake: 0.006 })
+
+/** Trackside cameras, one every TV_SPACING metres, alternately left and right of the track. */
+const TV_SPACING = 130
+/** A camera keeps the car until it is this far past, then the next one ahead takes over. */
+const TV_PAST = 45
+/** Half the height kept in frame around the car by the zoom, metres. */
+const TV_FRAME = 3.2
+
+/** Fixed pseudo-random value in [0, 1) for a camera position. */
+function spotNoise(k: number): number {
+  const x = Math.sin(k * 91.7 + 3.3) * 43758.5453
+  return x - Math.floor(x)
+}
+
+/** The trackside camera that films the car at distance `u`: the first one it has not passed by more than TV_PAST. */
+export function tvShot(u: number, car: number): FixedShot {
+  const k = Math.ceil((u - TV_PAST) / TV_SPACING)
+  const spot = k * TV_SPACING
+  const room = roomAt(spot)
+  const left = k % 2 === 0
+  const side = left ? room.left + 5 + 4 * spotNoise(k) : -(room.right + 5 + 4 * spotNoise(k + 7))
+  return { kind: 'fixed', at: 0, car, spot: { u: spot, side, height: 2.2 + 2.5 * spotNoise(k + 3) }, look: { along: 0, side: 0, height: 0.55 }, fov: 20 }
+}
+
+/** The long lens of a trackside camera: zoomed so that the car fills the same part of the frame. */
+export function tvFov(frame: RaceCameraFrame): number {
+  const distance = frame.position.distanceTo(frame.target)
+  return Math.min(Math.max((2 * Math.atan(TV_FRAME / distance) * 180) / Math.PI, 4), 40)
+}
+
+/** Around the car, as the visitor turned it: `yaw` from behind the car, `pitch` above the ground. */
+export function frameOrbit(car: CarSample, view: { yaw: number; pitch: number; distance: number }, out: RaceCameraFrame): RaceCameraFrame {
+  poseAt(car.u, car.d, pose)
+  const heading = pose.yaw + Math.PI + view.yaw
+  const flat = Math.cos(view.pitch) * view.distance
+  out.target.set(pose.x, pose.y + 0.55, pose.z)
+  out.position.set(pose.x + Math.sin(heading) * flat, pose.y + 0.55 + Math.sin(view.pitch) * view.distance, pose.z + Math.cos(heading) * flat)
+  out.fov = 40
+  out.roll = 0
   return out
 }

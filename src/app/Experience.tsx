@@ -21,6 +21,7 @@ import { Controls } from '../ui/Controls'
 import { EndCard } from '../ui/EndCard'
 import { FilmTimeline } from '../ui/FilmTimeline'
 import { RaceHud } from '../ui/hud/RaceHud'
+import { TimingTower } from '../ui/hud/TimingTower'
 import { Loader } from '../ui/Loader'
 import { TitleCard } from '../ui/TitleCard'
 import styles from './Experience.module.css'
@@ -94,6 +95,7 @@ export default function Experience() {
         </Canvas>
         <TitleCard />
         <RaceHud />
+        <TimingTower />
         <Captions key={act} captions={captions} />
         <FilmTimeline slides={captions} />
         <Controls />

@@ -25,18 +25,31 @@ export function sizeRaceFrame(count: number): void {
   raceFrame.cars.length = count
 }
 
+/** A line of the timing tower: a car of the act, in race order. */
+export interface TowerRow {
+  /** Index of the car in the act's scenario. */
+  readonly car: number
+  readonly team: string
+  /** Seconds behind the leader (0 for the leader). */
+  readonly gap: number
+}
+
 /** For the HUD: changes a few times per second, not every frame. */
 export const raceStore = createStore({
+  /** Race order with the gaps, refreshed a few times a second. */
+  tower: [] as readonly TowerRow[],
+  /** Index of the car the camera follows (the HUD's speed is this car's). */
+  focus: 0,
   /** A race act is on stage. */
   live: false,
   lap: 0,
-  /** Speed of the act's hero car, km/h, and its team. */
+  /** Speed of the followed car, km/h, and its team. */
   speed: 0,
   team: '',
   /** Leader's team, and the gap to the second car in seconds (hundredths; −1 when not known). */
   leader: '',
   gap: 0,
-  /** The hero car is in Overtake Mode. */
+  /** The followed car is in Overtake Mode. */
   overtake: false,
   /** The leader has taken the chequered flag. */
   finished: false,

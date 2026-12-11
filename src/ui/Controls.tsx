@@ -6,6 +6,7 @@ import { callLightsOut, LIGHT_COUNT, startStore } from '../director/startSequenc
 import { useStore } from '../lib/store'
 import { leaveGarage } from '../scenes/act1-garage/view'
 import { askForLights } from '../scenes/act2-grid/procedure'
+import { nextView, raceView, setView, VIEWS } from '../scenes/race/raceView'
 import styles from './Controls.module.css'
 
 const GARAGE_ACT = 0
@@ -29,13 +30,15 @@ function primaryAction(): void {
 
 /**
  * What the visitor can do at this moment of the film: leave the garage, switch the start lights
- * on, call lights out, pause the race or move on to the next act. Keyboard: Space for the main
- * action, → for the next act during the race.
+ * on, call lights out, pause the race, change camera or move on to the next act. Keyboard: Space
+ * for the main action; during the race C for the next camera, → for the next act (and 1 to 9 in
+ * the timing tower for the car).
  */
 export function Controls() {
   const revealed = useStore(uiStore, (s) => s.revealed)
   const { act, paused, ended } = useStore(filmStore, (s) => s)
   const start = useStore(startStore, (s) => s)
+  const view = useStore(raceView, (s) => s.view)
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -43,8 +46,9 @@ export function Controls() {
       if (e.code === 'Space' && !isTyping(e.target)) {
         e.preventDefault()
         primaryAction()
-      } else if (e.code === 'ArrowRight' && filmStore.get().act > GRID_ACT && !filmStore.get().ended) {
-        nextAct()
+      } else if (filmStore.get().act > GRID_ACT && !filmStore.get().ended) {
+        if (e.code === 'ArrowRight') nextAct()
+        else if (e.code === 'KeyC') nextView()
       }
     }
     window.addEventListener('keydown', onKey)
@@ -52,49 +56,69 @@ export function Controls() {
   }, [])
 
   if (ended) return null
+  const racing = act > GRID_ACT
+  const current = VIEWS.find((v) => v.id === view)
 
   return (
-    <div className={styles.root} data-revealed={revealed} role="toolbar" aria-label="Commandes du film">
-      {act === GARAGE_ACT && (
-        <>
-          <p className={styles.hint}>Glisser : tourner · Molette : zoom</p>
-          <button type="button" className={styles.primary} onClick={leaveGarage}>
-            Rejoindre la grille
+    <>
+      {racing && (
+        <div className={styles.cameras} data-revealed={revealed}>
+          <div className={styles.views} role="group" aria-label="Caméra" aria-keyshortcuts="C">
+            {VIEWS.map((v) => (
+              <button key={v.id} type="button" className={styles.view} aria-pressed={v.id === view} onClick={() => setView(v.id)}>
+                {v.label}
+              </button>
+            ))}
+          </div>
+          {/* A phone has no room for five buttons: one button goes through the cameras. */}
+          <button type="button" className={styles.cycle} onClick={nextView} aria-label={`Caméra suivante (actuelle : ${current?.label ?? ''})`}>
+            Caméra : {current?.label}
           </button>
-        </>
+          {view === 'free' && <p className={styles.hint}>Glisser : tourner autour · Molette : distance</p>}
+        </div>
       )}
-
-      {act === GRID_ACT && start.phase === 'waiting' && (
-        <>
-          <p className={styles.hint}>Vous êtes le directeur de course</p>
-          <button type="button" className={styles.primary} onClick={askForLights} aria-keyshortcuts="Space">
-            Allumer les feux <kbd>Espace</kbd>
-          </button>
-        </>
-      )}
-      {act === GRID_ACT && start.phase === 'lighting' && (
-        <button type="button" className={styles.primary} disabled aria-live="polite">
-          Feux {start.lit} / {LIGHT_COUNT}
-        </button>
-      )}
-      {act === GRID_ACT && start.phase === 'armed' && (
-        <button type="button" className={styles.signal} onClick={callLightsOut} aria-keyshortcuts="Space">
-          Extinction des feux <kbd>Espace</kbd>
-        </button>
-      )}
-
-      {act > GRID_ACT && (
-        <>
-          <button type="button" className={styles.secondary} onClick={() => setPaused(!paused)} aria-keyshortcuts="Space" aria-pressed={paused}>
-            {paused ? 'Reprendre' : 'Pause'} <kbd>Espace</kbd>
-          </button>
-          {act < ACTS.length - 1 && (
-            <button type="button" className={styles.secondary} onClick={() => nextAct()} aria-keyshortcuts="ArrowRight">
-              Acte suivant <kbd>→</kbd>
+      <div className={styles.root} data-revealed={revealed} role="toolbar" aria-label="Commandes du film">
+        {act === GARAGE_ACT && (
+          <>
+            <p className={styles.hint}>Glisser : tourner · Molette : zoom</p>
+            <button type="button" className={styles.primary} onClick={leaveGarage}>
+              Rejoindre la grille
             </button>
-          )}
-        </>
-      )}
-    </div>
+          </>
+        )}
+
+        {act === GRID_ACT && start.phase === 'waiting' && (
+          <>
+            <p className={styles.hint}>Vous êtes le directeur de course</p>
+            <button type="button" className={styles.primary} onClick={askForLights} aria-keyshortcuts="Space">
+              Allumer les feux <kbd>Espace</kbd>
+            </button>
+          </>
+        )}
+        {act === GRID_ACT && start.phase === 'lighting' && (
+          <button type="button" className={styles.primary} disabled aria-live="polite">
+            Feux {start.lit} / {LIGHT_COUNT}
+          </button>
+        )}
+        {act === GRID_ACT && start.phase === 'armed' && (
+          <button type="button" className={styles.signal} onClick={callLightsOut} aria-keyshortcuts="Space">
+            Extinction des feux <kbd>Espace</kbd>
+          </button>
+        )}
+
+        {racing && (
+          <>
+            <button type="button" className={styles.secondary} onClick={() => setPaused(!paused)} aria-keyshortcuts="Space" aria-pressed={paused}>
+              {paused ? 'Reprendre' : 'Pause'} <kbd>Espace</kbd>
+            </button>
+            {act < ACTS.length - 1 && (
+              <button type="button" className={styles.secondary} onClick={() => nextAct()} aria-keyshortcuts="ArrowRight">
+                Acte suivant <kbd>→</kbd>
+              </button>
+            )}
+          </>
+        )}
+      </div>
+    </>
   )
 }
