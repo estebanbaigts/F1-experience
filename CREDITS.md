@@ -20,7 +20,7 @@ Mentions requises par la licence :
 
 **Modifications apportées :** fusion et soudure des maillages, simplification (≈ −45 % de triangles, erreur max. 0,04 %), compression meshopt, textures redimensionnées à 2048 px max. et réencodées en WebP. La W17, filmée en gros plan à l'acte I, garde des textures 4096 px et une simplification plus légère (≈ −25 %).
 
-**Marques :** les livrées de ces modèles reproduisent des logos d'écuries et de sponsors. La licence CC-BY couvre le travail de modélisation de l'auteur, **pas les marques**, qui restent la propriété de leurs titulaires. Le projet est non officiel et non commercial ; il n'est affilié à aucun d'entre eux.
+**Marques :** les livrées de ces modèles reproduisent des logos d'écuries et de sponsors. La licence CC-BY couvre le travail de modélisation de l'auteur, **pas les marques**, qui restent la propriété de leurs titulaires. Le projet est non officiel et non commercial ; il n'est affilié à aucun d'entre eux. Ces logos sont conservés à la demande du porteur du projet (décision du 11 décembre 2026), contrairement aux panneaux du circuit.
 
 ## Circuit
 

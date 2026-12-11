@@ -8,18 +8,33 @@
 
 **Ce qui existe :** le box de l'acte I est construit par le code (`src/scenes/act1-garage/box/`). L'équipe est faite de silhouettes procédurales animées (`crew/`).
 
-**Recherche du 11 décembre 2026 :** aucun modèle de box de F1 ni de mécanicien de F1 sous licence libre et téléchargeable n'a été trouvé. Les box F1 complets sont vendus sur CGTrader ou TurboSquid, sous des licences « royalty free » à lire au cas par cas ; aucun n'a été évalué. Les pistes libres :
+**Recherche du 11 décembre 2026 (deuxième passe) :** recherche par l'API publique de Sketchfab (modèles téléchargeables, licence lue sur la fiche de chaque modèle), dans le catalogue de Poly Haven et dans la bibliothèque Microsoft Rocketbox. Aucun fichier n'est encore téléchargé ni intégré.
 
-| Besoin | Candidat | Licence annoncée | Remarques |
+**Le box**
+
+| Modèle | Auteur | Licence | Taille | Avis |
+|---|---|---|---|---|
+| [F1 Pit Garage – Free Scene](https://sketchfab.com/3d-models/f1-pit-garage-free-scene-4fc3fcbab7bc45f688c69914e2ff2fdf) | xabokhlo | CC-BY 4.0 | 8,5 × 10,2 × 4,3 m ; 859 000 triangles, 35 matériaux | **Le meilleur candidat.** Box à l'échelle réelle, centre vide pour la voiture : piles de pneus, rack, établis, servantes, chandelle, poutre treillis, tubes lumineux, portes sectionnelles. C'est un assemblage dont les sources sont créditées sur la fiche ; trois ont été vérifiées en CC-BY ([coque](https://sketchfab.com/3d-models/scifi-garage-low-poly-a23ecd253ec447de8290dee291e6e7ca), [établi](https://sketchfab.com/3d-models/drawer-mobile-workbench-4463458a5e6d4c5e884d4b9c3b456814), [treillis](https://sketchfab.com/3d-models/square-truss-straight-segment-21-f43719b6267645a587a9d3959b5f2d2b)). À alléger (cible : moins de 150 000 triangles) ; on garde nos éléments propres à la F1 (portique d'écrans, télémétrie). Les pneus portent le marquage Pirelli |
+| [F1 Garage](https://sketchfab.com/3d-models/f1-garage-6b2a72503e4249d3a4cc25f86d206dac) | kevinnavarrolazcano | CC-BY 4.0 | 16 500 triangles | Trop sommaire pour des gros plans |
+| [Red Bull F1 Garage](https://sketchfab.com/3d-models/red-bull-f1-garage-086dda7566f64c6c930354687e2ec274) | paman0744 | CC-BY 4.0 | 272 000 triangles | **Écarté** : reproduit le box d'une écurie réelle |
+
+**Accessoires, au cas par cas** (tous en CC-BY 4.0) : [rack à pneus](https://sketchfab.com/3d-models/tire-rack-3e4fdc69fe5f428082242a32a343c28a), [servante avec coffre](https://sketchfab.com/3d-models/mechanics-tool-chest-with-top-box-03ec67298100408ea87689059a45d865) (4 100 triangles), [chariot à outils](https://sketchfab.com/3d-models/mechanic-tool-cart-b6845c7028ff4c73a0b62e78ef2b3500), [chandelle](https://sketchfab.com/3d-models/car-jack-stand-8269a1918e9c4a78bb95bd2f3dd50259), [cric rouleur](https://sketchfab.com/3d-models/trolley-jack-lo-poly-c4ea505c9a6942bd9bd192602d18ce81), [casque audio](https://sketchfab.com/3d-models/studio-headphones-2f04830fbf884632a89445db0d170ba8), [panneau de stand](https://sketchfab.com/3d-models/pit-board-42e680a0171246f8854918ac03e4c33c), [tabouret](https://sketchfab.com/3d-models/mechanic-stool-8bbe9eb987144c478e466a91f6eaea10). Poly Haven (CC0, téléchargement direct) n'a surtout que du matériel d'atelier usé ; seuls les câbles modulaires, les tubes fluorescents et quelques clés conviennent à un box propre. **Écartés :** les modèles en licence « NonCommercial » (cric, compresseur, flight cases) et ceux en « Free Standard » de Sketchfab, qui interdit de redistribuer le fichier tel quel.
+
+**Les ingénieurs et mécaniciens**
+
+| Modèles | Auteur | Licence | Avis |
 |---|---|---|---|
-| Humains réalistes (ingénieurs, mécaniciens) | [MakeHuman](https://static.makehumancommunity.org/about/license.html) ou son extension Blender [MPFB 2](https://www.cgchannel.com/2025/03/check-out-open-source-blender-character-generation-plugin-mpfb-2) | Exports en **CC0**, usage commercial permis ([FAQ](https://static.makehumancommunity.org/oldsite/faq/can_i_sell_models_created_with_makehuman.html)) | Corps, visages et squelettes réalistes. Tenues d'équipe (polo, pantalon, casque radio) à modéliser ou à choisir dans les vêtements CC0 fournis. La meilleure piste pour des personnages crédibles |
-| Animations (marcher, se pencher, porter, taper au clavier) | [Quaternius – Universal Animation Library](https://quaternius.com/packs/universalanimationlibrary.html) et [volume 2](https://quaternius.com/packs/universalanimationlibrary2.html) | **CC0**, glTF | 250 animations environ sur un squelette humanoïde standard, à recibler sur les personnages MakeHuman dans Blender |
-| Personnages prêts à animer | [Quaternius – Universal Base Characters](https://quaternius.com/packs/universalbasecharacters.html) | CC0, glTF | Style simplifié : utile pour des silhouettes au loin, pas pour des gros plans |
-| Décor d'atelier (référence) | [« Garage » (IUPUI, scans 3D)](https://sketchfab.com/3d-models/garage-de7a8dd4309e461cbc99be85f928b480), [« Minimalistic workshop environment »](https://sketchfab.com/3d-models/minimalistic-workshop-environment-64d6f92fc5d44770843782de76e03e61) | CC-BY (à vérifier sur la page) | Garages génériques, pas des box F1 ; 920 000 triangles pour le premier. À réserver aux accessoires (établis, outils) |
+| [Eric Rigged 001](https://sketchfab.com/3d-models/eric-rigged-001-rigged-3d-business-man-a46bc9f67aaa415bb4f3241eef900e7f), [Carla Rigged 001](https://sketchfab.com/3d-models/carla-rigged-001-rigged-3d-business-women-acf520f450d14dd799f98a6fede3edf5), [Claudia Rigged 002](https://sketchfab.com/3d-models/claudia-rigged-002-3d-rigged-business-women-c659bd0accab47c6bbe390cf822a2b92), Nathan Animated 003 (marche), Dennis Posed 004 | Renderpeople (compte officiel du studio) | CC-BY 4.0 | **Les plus crédibles avec une origine sûre** : scans 3D de vraies personnes, riggés, 20 000 triangles environ. Tenues de bureau : il faut repeindre chemises et gilets aux couleurs d'une équipe fictive. Animations à recibler depuis la [Universal Animation Library](https://quaternius.com/packs/universalanimationlibrary.html) de Quaternius (CC0) |
+| [Field Technician With Tablet](https://sketchfab.com/3d-models/field-technician-with-tablet-6ef4e0434f2144f1a96244a3c601ddfe), [Blue Overalls Technician](https://sketchfab.com/3d-models/blue-overalls-technician-5ff134cc3a8d4d99858964e1f2b4b0da), [Modern Service Technician](https://sketchfab.com/3d-models/modern-service-technician-18479da8b89d458893cc6f614cca01a6) | restore50 | CC-BY 4.0 | Les tenues les plus proches d'un box (polo et tablette, combinaison) et un rendu photoréaliste. Mais : poses figées, sans squelette, 120 000 à 190 000 sommets, compte créé en juin 2026 **sans aucune indication sur l'origine des modèles**. À n'utiliser qu'après avoir vérifié leur provenance |
+| [Microsoft Rocketbox](https://github.com/microsoft/Microsoft-Rocketbox) | Microsoft | MIT | 115 personnages riggés et 417 animations ; licence la plus simple, téléchargement direct. Modèles anciens et peu détaillés, aucune tenue d'écurie : pour l'arrière-plan seulement |
 
-**À ne pas utiliser :** les modèles de pilotes réels (par exemple un « George Russell rigged » vendu sur CGTrader), qui reproduisent une personne réelle, et Mixamo, dont la licence n'est pas une licence libre.
+**À ne pas utiliser :** les modèles de pilotes réels, Mixamo (licence non libre), les personnages MetaHuman (licence Epic) et les personnages de dessins animés.
 
-**Ce qu'il faut du porteur du projet :** télécharger les fichiers retenus et les déposer dans le dépôt, comme pour les voitures. Je ne télécharge pas moi-même depuis Sketchfab. Ensuite : vérification de la licence fichier par fichier, optimisation (gltf-transform), intégration à la place des silhouettes procédurales, mise à jour de `CREDITS.md`.
+**Pour télécharger :** Sketchfab exige un compte gratuit. Deux façons de faire :
+- tu télécharges les fichiers retenus au format glTF et tu les déposes dans le dépôt ;
+- tu crées un jeton d'API Sketchfab, enregistré par le formulaire sécurisé de la session et jamais écrit dans la conversation, et je télécharge moi-même.
+
+Ensuite : vérification de la licence fichier par fichier, allègement (gltf-transform), intégration dans l'acte I, mise à jour de `CREDITS.md`.
 
 ### 1.2 Le son
 
@@ -31,6 +46,17 @@
 - Mesure du coût processeur sur téléphone : quatre voitures audibles à la fois en qualité basse.
 - Option : une ambiance de foule enregistrée, depuis Freesound et en CC0 seulement, si la foule synthétique sonne trop comme un souffle.
 
+### 1.3 Retours du 11 décembre 2026
+
+| Retour | État |
+|---|---|
+| Logos des sponsors sur les voitures | **Gardés** (décision du porteur du projet) |
+| Le son des moteurs ne ressemble pas à une F1 actuelle : trouver de vrais enregistrements de F1 2026 | En cours |
+| Le défilement ralentit la course et empêche de regarder où l'on veut : visite libre du box à la souris, départ déclenché par le visiteur, course en temps réel, choix de la voiture suivie | En cours |
+| Les feux arrière flottent à côté de l'aileron arrière | En cours |
+| Les roues ne tournent pas | En cours |
+| Pas d'étincelles au Raidillon | En cours |
+
 ## 2. Défauts connus
 
 | Priorité | Défaut | Piste |
@@ -40,7 +66,6 @@
 | Moyenne | Performances jamais mesurées sur un vrai processeur graphique : tous les rendus de contrôle passent par SwiftShader | Mesurer FPS et mémoire sur un ordinateur portable et un téléphone |
 | Moyenne | Actes III à VII non vérifiés sur téléphone en portrait ni avec `prefers-reduced-motion` | Passe dédiée (Playwright, appareils émulés) |
 | Basse | La Ferrari SF-26 a un empattement hors règlement 2026 (3,52 m) | Gardée pour les plans éloignés (voir [asset-inventory.md](./asset-inventory.md)) |
-| Décision | Les livrées des quatre voitures CC-BY portent des logos d'écuries et de sponsors. La licence couvre la modélisation, pas les marques | Au porteur du projet de décider : garder, ou neutraliser les logos comme pour les panneaux du circuit |
 | Basse | Seuils de l'Overtake Mode et plafond d'énergie : les sources divergent | Les légendes n’en citent aucun ; à vérifier dans le règlement technique FIA (section C, unité de puissance) |
 | Basse | Avertissement `THREE.Clock` déprécié dans la console | Vient d'une dépendance ; à suivre aux mises à jour de R3F et de postprocessing |
 
