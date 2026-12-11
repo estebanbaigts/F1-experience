@@ -1,7 +1,7 @@
 import { CylinderGeometry, type BufferGeometry } from 'three'
 import { box, tube, type Vec3 } from '../../../cars/geometry/shapes'
 import { mergeAll } from '../../../lib/geometry'
-import { BLOWER, BOX, CABINETS, CHAIRS, DESK, SCREENS, TROLLEYS, TYRE_STACKS, WHEEL_GUNS } from './layout'
+import { BLOWER, BOX, CABINET_SIZE, CABINETS, CHAIRS, DESK, SCREENS, TROLLEYS, TYRE_STACKS, WHEEL_GUNS } from './layout'
 
 /** Upright cylinder (axis Y), centred on `center`. */
 function cylinderY(radius: number, height: number, center: Vec3, segments = 32): BufferGeometry {
@@ -207,10 +207,10 @@ function furniture() {
 
   // Lower cabinets along the side walls: body, drawer handles, metal worktop.
   for (const cab of CABINETS) {
-    const x = cab.side * (BOX.halfWidth - 0.36)
+    const x = cab.side * (BOX.halfWidth - CABINET_SIZE.offset)
     const length = cab.to - cab.from
-    panels.push(box([0.58, 0.9, length], [x, 0.47, (cab.from + cab.to) / 2]))
-    metal.push(box([0.62, 0.035, length + 0.02], [x, 0.935, (cab.from + cab.to) / 2]))
+    panels.push(box([CABINET_SIZE.depth, 0.9, length], [x, 0.47, (cab.from + cab.to) / 2]))
+    metal.push(box([CABINET_SIZE.depth + 0.04, 0.035, length + 0.02], [x, CABINET_SIZE.height - 0.015, (cab.from + cab.to) / 2]))
     for (let z = cab.from + 0.3; z < cab.to - 0.1; z += 0.6) {
       for (const y of [0.3, 0.58, 0.8]) metal.push(box([0.02, 0.02, 0.3], [x - cab.side * 0.3, y, z]))
     }

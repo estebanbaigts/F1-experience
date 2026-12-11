@@ -1,7 +1,7 @@
 import { CameraControls } from '@react-three/drei'
 import { useFrame, useThree } from '@react-three/fiber'
 import { useEffect, useMemo, useRef } from 'react'
-import { DoubleSide, MathUtils, Mesh, MeshBasicMaterial, PerspectiveCamera, PlaneGeometry } from 'three'
+import { BoxGeometry, DoubleSide, MathUtils, Mesh, MeshBasicMaterial, PerspectiveCamera, PlaneGeometry } from 'three'
 import { uiStore } from '../../app/ui-store'
 import { fitFov } from '../../cameras/lens'
 import { TeamCar } from '../../cars/TeamCar'
@@ -10,7 +10,7 @@ import { damp, directorStore } from '../../director/director'
 import { filmClock, filmStore, nextAct, slideHandler } from '../../director/film'
 import { useReducedMotion } from '../../lib/useMediaQuery'
 import { Ambience } from './box/Ambience'
-import { BOX } from './box/layout'
+import { BOX, CABINET_SIZE, CABINETS } from './box/layout'
 import { PitBox } from './box/PitBox'
 import { WheelStacks } from './box/WheelStacks'
 import { GARAGE } from './config'
@@ -44,8 +44,9 @@ const SHOT_MIN = 1.4
 const LOOK_AROUND_BACK = 6.5
 
 /**
- * The walls and ceiling of the box, invisible: the orbiting camera stops against them instead of
- * passing through. The front stays open onto the pit lane.
+ * The walls and ceiling of the box, and the cabinets standing out of the side walls, invisible:
+ * the orbiting camera stops against them instead of passing through. The front stays open onto
+ * the pit lane.
  */
 function walls(): Mesh[] {
   const material = new MeshBasicMaterial({ side: DoubleSide })
@@ -70,6 +71,15 @@ function walls(): Mesh[] {
     make(BOX.halfWidth * 2, depth, (m) => {
       m.position.set(0, BOX.height - inset, (BOX.front + BOX.back) / 2)
       m.rotation.x = Math.PI / 2
+    }),
+    ...CABINETS.map((cab) => {
+      // From the wall to the cabinet's front, a little higher and longer: the lens never grazes it.
+      const reach = CABINET_SIZE.offset + CABINET_SIZE.depth / 2 + inset
+      const height = CABINET_SIZE.height + inset
+      const mesh = new Mesh(new BoxGeometry(reach, height, cab.to - cab.from + 2 * inset), material)
+      mesh.position.set(cab.side * (BOX.halfWidth - reach / 2), height / 2, (cab.from + cab.to) / 2)
+      mesh.updateMatrixWorld(true)
+      return mesh
     }),
   ]
 }

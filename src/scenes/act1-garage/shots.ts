@@ -15,7 +15,7 @@ export const ACT1_SHOTS: readonly Shot[] = [
   { at: 0.6, position: [1.2, 2.1, 0.9], target: [0, 0.78, -0.1], fov: 32 },
   { at: 0.75, position: [-1.9, 1.35, -4.6], target: [0, 0.85, -2.3], fov: 30 },
   { at: 0.88, position: [-2.6, 0.3, -3.2], target: [-0.6, 0.3, -1.8], fov: 30 },
-  { at: 1, position: [-6.5, 0.9, -1.0], target: [0, 0.4, 0.1], fov: 22 },
+  { at: 1, position: [-5.9, 2.25, -1.2], target: [0, 0.3, 0.1], fov: 22 },
 ]
 
 /** Facts from the 2026 regulations (sources: docs/01-research.md), one per shot. */

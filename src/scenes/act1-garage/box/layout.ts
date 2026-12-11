@@ -74,6 +74,14 @@ export const SCREENS: readonly ScreenSpot[] = [
 ]
 
 /** Lower cabinets along the side walls: [z start, z end] on each side. */
+export const CABINET_SIZE = {
+  /** From the wall to the middle of a cabinet. */
+  offset: 0.36,
+  depth: 0.58,
+  /** Top of the worktop. */
+  height: 0.95,
+} as const
+
 export const CABINETS = [
   { side: -1, from: -3.6, to: 5.2 },
   { side: 1, from: -4.4, to: 4.6 },
